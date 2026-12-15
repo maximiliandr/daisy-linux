@@ -28,7 +28,7 @@ You can take a 12 MP photo with autofocus, switch to the front camera, record vi
 | Desktop | The interface felt sluggish in everyday use on our handset. | Our GTK and Phoc changes reduce redraws. Daisy Lab also lets you select CPU and GPU clock limits. |
 | Kernel | Linux 7.0.9 for MSM8953. | Linux 7.3.9 with the board and driver changes for this phone. |
 
-**Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN.
+**Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN. We'd welcome help exploring TEE-based fingerprint matching for a future release.
 
 **Current limits.** HD video clips are limited to 60 seconds and 4:3 clips to 120 seconds. Camera flash support is still on the to-do list. The 32 GB models and phones with other camera or fingerprint sensors still need testing. [Xiaomi specifications](https://www.mi.com/it/mi-a2-lite/specs/)
 

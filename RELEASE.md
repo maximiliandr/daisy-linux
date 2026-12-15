@@ -16,7 +16,7 @@ In a fixed GTK rendering test, the average time for one render call fell from **
 
 The implementation runs **locally in Linux, without a Trusted Execution Environment (TEE)**. A kernel driver reads the sensor over SPI. During enrollment, the app guides you through 30 touches and a separate confirmation touch. A userspace matcher compares fingerprint features and the unlock service uses the enabled profiles for the local Phosh session. Normal finger placement was reliable on the test phone. Edge-only contact was less consistent.
 
-The sensor interface and enrollment data have restricted Linux permissions. Someone with root access can still read or alter biometric data or the unlock service. Choose your own PIN on first boot. It remains available for screen unlock and is required for administrator access. The clean image starts with an empty fingerprint database and SSH disabled.
+The sensor interface and enrollment data have restricted Linux permissions. Someone with root access can still read or alter biometric data or the unlock service. Choose your own PIN on first boot. It remains available for screen unlock and is required for administrator access. The clean image starts with an empty fingerprint database and SSH disabled. We'd welcome help exploring TEE-based fingerprint matching for a future release.
 
 ## Kernel and security updates · 15 December 2026
 
