@@ -1,8 +1,10 @@
 # Daisy Linux RC2 r8 for the Xiaomi Mi A2 Lite
 
-Daisy Linux RC2 r8 is a Nura image for the Xiaomi Mi A2 Lite (`daisy`). Compared with stock Nura v26.06 on this phone, it adds rear-camera support and fingerprint unlock, fixes front-camera capture and reduces the work needed to redraw the Phosh desktop. It runs Linux 7.3.9. The Daisy apps follow the desktop language and include English and Russian.
+Daisy Linux is my personal experiment with Nura on the Xiaomi Mi A2 Lite (`daisy`). Compared with stock Nura v26.06 on this phone, RC2 r8 adds rear-camera support and fingerprint unlock, fixes front-camera capture and reduces the work needed to redraw the Phosh desktop. It runs Linux 7.3.9. The Daisy apps follow the desktop language and include English and Russian.
 
-The maintainer tested a clean install from internal storage on the 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md)
+I tested a clean install to internal storage on my 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md)
+
+I share this image as is, without warranty. If you try r8, I welcome successful test reports, bug reports and suggestions in this repository’s **Issues** tab. Please mention your phone’s RAM and storage sizes and what you tried.
 
 ## Cameras and desktop performance
 
@@ -33,6 +35,6 @@ The new stable base includes fixes for [TCP/IPv4 (CVE-2026-98432)](https://ubunt
 
 ## Open-source implementation
 
-The maintainer developed these Daisy-specific changes with OpenAI Codex and tested the image on a physical Mi A2 Lite. The source archive includes the Daisy apps, drivers, patches and build recipes. Start with `camera/` for the camera app and its libcamera changes, and `kernel/imx486/` for both complete rear driver variants. The register tables are included in the C files, with their origin in Xiaomi’s stock firmware documented in `kernel/imx486/README.md`. The Goodix driver, userspace matcher and profile generator are under `fingerprint/`. The generator takes a matching vendor firmware segment as a local build input.
+I developed these Daisy-specific changes with OpenAI Codex and tested the image on a physical Mi A2 Lite. The source archive includes the Daisy apps, drivers, patches and build recipes. Start with `camera/` for the camera app and its libcamera changes, and `kernel/imx486/` for both complete rear driver variants. The register tables are included in the C files, with their origin in Xiaomi’s stock firmware documented in `kernel/imx486/README.md`. The Goodix driver, userspace matcher and profile generator are under `fingerprint/`. The generator takes a matching vendor firmware segment as a local build input.
 
 The desktop changes are under `gtk/` and `phoc/`. See `BUILDING.md` for upstream revisions and required binary inputs, `VERIFICATION.md` for build and handset tests, and `system/packages.lock.tsv` for the package versions in the image.

@@ -1,12 +1,14 @@
 # Daisy Linux for the Xiaomi Mi A2 Lite
 
-Daisy Linux is an independent build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite, codenamed `daisy`. On my phone, stock Nura booted to the Phosh desktop, but I couldn't use the rear camera or unlock the screen with the fingerprint reader. This project adds support for both.
+Daisy Linux is my personal experiment with Nura (formerly postmarketOS) on the Xiaomi Mi A2 Lite (`daisy`). On my phone, stock Nura booted to the Phosh desktop, but I couldn't use the rear camera or unlock the screen with the fingerprint reader. This project adds support for both.
 
 You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. The build also includes desktop optimizations for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
 
 **RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md)
 
-**Installing r8 erases user data.** If the phone already runs Linux, start with the [existing lk2nd guide](INSTALL.md#start-with-an-existing-lk2nd). If it still runs Android, see the [factory Android guide](INSTALL.md#start-with-factory-android). The factory route has yet to be tested end to end on a stock handset.
+I share this build as is, without warranty. **Installing r8 erases user data.** If the phone already runs Linux, start with the [existing lk2nd guide](INSTALL.md#start-with-an-existing-lk2nd). If it still runs Android, see the [factory Android guide](INSTALL.md#start-with-factory-android). The factory route has yet to be tested end to end on a stock handset.
+
+If you try it on your Mi A2 Lite, I’d like to hear what worked, what broke, or what you’d change. Open an issue in this repository’s **Issues** tab. Include the release you tested and your phone’s RAM and storage sizes. If something went wrong, describe what you did and what happened.
 
 ## Photos from the test handset
 
