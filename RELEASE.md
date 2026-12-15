@@ -1,22 +1,14 @@
-# Xiaomi Mi A2 Lite (`daisy`) on Nura · Daisy Linux RC2 r8
+# Daisy Linux RC2 r8 for the Xiaomi Mi A2 Lite
 
-Daisy Linux brings the rear camera and fingerprint reader of the **Xiaomi Mi A2 Lite** into [Nura](https://nura.eco/) (formerly postmarketOS). It boots from internal storage into Phosh, a Linux desktop designed for touch. You can take photos with either camera, record a clip with sound, play it back, and enroll a finger to unlock the phone. The Daisy apps follow the desktop language and include English and Russian.
+Daisy Linux RC2 r8 is a Nura image for the Xiaomi Mi A2 Lite (`daisy`). Compared with stock Nura v26.06 on this phone, it adds rear-camera support and fingerprint unlock, fixes front-camera capture and reduces the work needed to redraw the Phosh desktop. It runs Linux 7.3.9. The Daisy apps follow the desktop language and include English and Russian.
 
-The comparison below describes the standard Nura **v26.06** setup we started with on our 4 GB / 64 GB handset. The owner also tested the clean r8 installation on that phone. Installations with different camera or fingerprint sensors, and the 32 GB variants, still need device tests. [Photos from the test handset](README.md#photos-from-the-test-handset)
-
-## Stock Nura and Daisy Linux on the Mi A2 Lite
-
-| Feature | Stock Nura on our handset | Daisy Linux RC2 r8 |
-| --- | --- | --- |
-| Rear camera · Sony IMX486 | The rear sensor was unavailable in the camera app. | Autofocus, 12 MP and faster 3 MP stills, photo and video denoising, and selectable video modes. |
-| Front camera · OmniVision OV5675 | Linux already had an OV5675 driver. | Corrected the sensor’s board configuration and adapted the capture path for full-frame 5 MP stills and fixed-focus video. Switch cameras in the same app. |
-| Phosh desktop | On this phone the stock interface felt sluggish in everyday use. | GTK can redraw just the changed part of a window and uses a cheaper shader for common gradients. Phoc coalesces frame callbacks for hidden windows and avoids redundant panel animations. |
-| Fingerprint reader · Goodix GF3258DN2 | There was no working enrollment or screen unlock for this reader. | Enroll and manage fingers in the Fingerprints app, unlock Phosh, and get a message and a short vibration after a rejected read. |
-| Kernel for Snapdragon 625 (MSM8953) | Nura v26.06 ships `7.0.9-r0`. | Linux stable **7.3.9**, with MSM8953 board support and Daisy’s device patches. |
+We tested a clean install from internal storage on the 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md)
 
 ## Cameras and desktop performance
 
-The rear camera offers a focus-area control, 4:3, 720p and 1080p video settings, and a 60 fps option at 720p. On the test handset, both cameras saved JPEGs and recorded **720p at 30 fps** with microphone audio. The clips played back on the phone. HD clips currently stop at 60 seconds and 4:3 clips at 120 seconds. **LED flash is a future task.**
+The rear camera takes 12 MP or 3 MP photos with autofocus. You can select the focus area and enable denoising for photos or video. The front camera takes full-frame 5 MP photos with fixed focus.
+
+Both cameras saved JPEGs and recorded **720p at 30 fps** with microphone audio. The clips played back on the phone. The rear camera also offers 4:3 and 1080p video modes and a 60 fps setting at 720p. HD clips currently stop at 60 seconds and 4:3 clips at 120 seconds. Support for the camera flash is planned.
 
 In a fixed GTK rendering test, the average time for one render call fell from **96 ms to 71 ms**. In a separate small animation, the median area reported for repaint fell from the whole buffer to **1.8%**. These measurements cover those two workloads. Daisy Lab also offers optional clock controls. Short hardware tests reached a 2.15 GHz CPU limit and GPU limits of 685 and 725 MHz, then restored the original settings. Sustained overclocking remains unverified.
 

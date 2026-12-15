@@ -1,30 +1,36 @@
-# Daisy Linux for Xiaomi Mi A2 Lite
+# Daisy Linux for the Xiaomi Mi A2 Lite
 
-A community build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). It brings the 12 MP rear camera and Goodix fingerprint reader to Linux, improves the front camera and makes the Phosh desktop smoother on the Snapdragon 625. RC2 r8 boots from internal storage and includes English and Russian interfaces.
+Daisy Linux is a Nura (formerly postmarketOS) image for the Xiaomi Mi A2 Lite, codenamed `daisy`. On our phone, stock Nura booted to the Phosh desktop, but we couldn't use the rear camera or unlock the screen with the fingerprint reader. This project adds support for both.
 
-| On our 4 GB / 64 GB Mi A2 Lite | What changes from stock Nura v26.06 |
-| --- | --- |
-| Rear camera | Daisy Camera supports the Sony IMX486 with autofocus, 12 MP and 3 MP photos, denoising and video with microphone audio. |
-| Front camera | A board configuration fix and changes to the capture path enable full-frame 5 MP photos and fixed-focus video with the existing OV5675 driver. Both cameras recorded 720p30 clips that played back on the phone. |
-| Fingerprint unlock | Enroll a finger, enable it for Phosh unlock and receive a message and a short vibration after a rejected touch. Matching runs locally in Linux without a TEE. Root access can expose or alter enrollment data. |
-| Desktop and clock controls | GTK and Phoc redraw less of the screen during small updates. Daisy Lab offers optional CPU and GPU limits. |
-| Kernel | Linux 7.3.9 with Daisy patches replaces the stock MSM8953 kernel based on Linux 7.0.9. |
+You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. We also tuned the desktop for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
 
-The tested phone has the 64 GB storage configuration and a Goodix GF3258DN2 reader. Xiaomi lists 3/32, 4/32 and 4/64 variants. Compatibility with the 32 GB units and with other camera or fingerprint modules still needs a device test. Video remains limited to 60 seconds in HD and 120 seconds in 4:3. [Xiaomi specifications](https://www.mi.com/it/mi-a2-lite/specs/)
-
-[Full release notes and security update coverage](RELEASE.md) · [Installation and recovery](INSTALL.md)
+**RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. [Release notes](RELEASE.md) · [Installation and recovery](INSTALL.md)
 
 ## Photos from the test handset
 
 | Daisy Camera | Fingerprint | Scanner |
 | --- | --- | --- |
 | <img src="docs/photos/rear-camera.jpg" width="300" alt="Daisy Camera showing the rear camera viewfinder and 12 MP photo mode"> | <img src="docs/photos/fingerprint-settings.jpg" width="300" alt="Fingerprint settings with one enrolled finger enabled for unlock"> | <img src="docs/photos/fingerprint-scanner.jpg" width="300" alt="Scanner showing a grayscale sensor frame above the Freeze frame control"> |
-| Live preview from the IMX486, with the focus area visible. | An enrolled finger enabled for screen unlock. | Live view from the Goodix reader during a touch. Tap **Freeze frame** to inspect a single frame. |
+| Rear camera in 12 MP photo mode. | One finger enrolled for screen unlock. | Live view from the Goodix reader during a touch. |
 
 | Phosh app drawer | Daisy Lab |
 | --- | --- |
 | <img src="docs/photos/phosh-apps.jpg" width="300" alt="Phosh app drawer with Daisy Camera, Daisy Video, Daisy Lab and Fingerprint"> | <img src="docs/photos/daisy-lab.jpg" width="300" alt="Daisy Lab with a 650 MHz GPU limit and 2.016 GHz CPU limit selected"> |
 | The project apps alongside the standard Nura apps. | The standard CPU and GPU limits are selected. Higher limits are optional. |
+
+## What changes from stock Nura?
+
+| Feature | Stock Nura v26.06 on our Mi A2 Lite | Daisy Linux |
+| --- | --- | --- |
+| Rear camera | The camera app could not use the Sony IMX486. | 12 MP or 3 MP photos, autofocus, focus-area selection, denoising and video recording. |
+| Front camera | Nura already included a driver for the OmniVision OV5675. | The corrected board configuration and capture code let Daisy Camera take full-frame 5 MP photos and record fixed-focus video. Both cameras recorded 720p at 30 fps with sound in our tests. |
+| Fingerprint reader | The Goodix GF3258DN2 had no working enrollment or screen unlock. | Enroll a finger in the Fingerprint app and touch the reader to unlock Phosh. A rejected touch gives a short vibration and a message. |
+| Desktop | The interface felt sluggish in everyday use on our handset. | Our GTK and Phoc changes reduce redraws. Daisy Lab also lets you select CPU and GPU clock limits. |
+| Kernel | Linux 7.0.9 for MSM8953. | Linux 7.3.9 with the board and driver changes for this phone. |
+
+**Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN.
+
+**Current limits.** HD video clips are limited to 60 seconds and 4:3 clips to 120 seconds. Camera flash support is still on the to-do list. The 32 GB models and phones with other camera or fingerprint sensors still need testing. [Xiaomi specifications](https://www.mi.com/it/mi-a2-lite/specs/)
 
 ## Find the sources
 
