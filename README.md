@@ -1,8 +1,8 @@
 # Daisy Linux for the Xiaomi Mi A2 Lite
 
-Daisy Linux is a Nura (formerly postmarketOS) image for the Xiaomi Mi A2 Lite, codenamed `daisy`. On our phone, stock Nura booted to the Phosh desktop, but we couldn't use the rear camera or unlock the screen with the fingerprint reader. This project adds support for both.
+Daisy Linux is an independent build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite, codenamed `daisy`. On my phone, stock Nura booted to the Phosh desktop, but I couldn't use the rear camera or unlock the screen with the fingerprint reader. This project adds support for both.
 
-You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. We also tuned the desktop for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
+You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. The build also includes desktop optimizations for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
 
 **RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md) · [Installation and recovery](INSTALL.md)
 
@@ -20,17 +20,23 @@ You can take a 12 MP photo with autofocus, switch to the front camera, record vi
 
 ## What changes from stock Nura?
 
-| Feature | Stock Nura v26.06 on our Mi A2 Lite | Daisy Linux |
+| Feature | Stock Nura v26.06 on the test phone | Daisy Linux |
 | --- | --- | --- |
 | Rear camera | The camera app could not use the Sony IMX486. | 12 MP or 3 MP photos, autofocus, focus-area selection, denoising and video recording. |
-| Front camera | Nura already included a driver for the OmniVision OV5675. | The corrected board configuration and capture code let Daisy Camera take full-frame 5 MP photos and record fixed-focus video. Both cameras recorded 720p at 30 fps with sound in our tests. |
+| Front camera | Nura already included a driver for the OmniVision OV5675. | The corrected board configuration and capture code let Daisy Camera take full-frame 5 MP photos and record fixed-focus video. Both cameras recorded 720p at 30 fps with sound on the test phone. |
 | Fingerprint reader | The Goodix GF3258DN2 had no working enrollment or screen unlock. | Enroll a finger in the Fingerprint app and touch the reader to unlock Phosh. A rejected touch gives a short vibration and a message. |
-| Desktop | The interface felt sluggish in everyday use on our handset. | Our GTK and Phoc changes reduce redraws. Daisy Lab also lets you select CPU and GPU clock limits. |
+| Desktop | The interface felt sluggish in everyday use on my handset. | The GTK and Phoc changes reduce redraws. Daisy Lab also lets you select CPU and GPU clock limits. |
 | Kernel | Linux 7.0.9 for MSM8953. | Linux 7.3.9 with the board and driver changes for this phone. |
 
-**Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN. We'd welcome help exploring TEE-based fingerprint matching for a future release.
+**Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN. I'd welcome help exploring TEE-based fingerprint matching for a future release.
 
 **Current limits.** HD video clips are limited to 60 seconds and 4:3 clips to 120 seconds. Camera flash support is still on the to-do list. The 32 GB models and phones with other camera or fingerprint sensors still need testing. [Xiaomi specifications](https://www.mi.com/it/mi-a2-lite/specs/)
+
+## Development and AI assistance
+
+I maintain Daisy Linux and test it on my own Mi A2 Lite. I worked with OpenAI Codex, an AI coding assistant, to write and debug the Daisy-specific drivers and apps, prepare builds and document the work. I tested camera capture, playback and fingerprint unlock on the phone and reported what worked and what needed fixing.
+
+The Daisy-specific patches are maintained in this independent repository. Nura prohibits submitting contributions created wholly or partly with generative AI and recommending these tools to solve problems in its community spaces. [Nura AI policy](https://docs.nura.eco/policies-and-processes/development/ai-policy.html)
 
 ## Find the sources
 
