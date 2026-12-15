@@ -1,16 +1,29 @@
 # Daisy Linux RC2 r8 for the Xiaomi Mi A2 Lite
 
-Daisy Linux is my personal experiment with Nura on the Xiaomi Mi A2 Lite (`daisy`). Compared with stock Nura v26.06 on this phone, RC2 r8 adds rear-camera support and fingerprint unlock, fixes front-camera capture and reduces the work needed to redraw the Phosh desktop. It runs Linux 7.3.9. The Daisy apps follow the desktop language and include English and Russian.
+Daisy Linux is my personal experiment with Nura on the Xiaomi Mi A2 Lite (`daisy`). Stock Nura v26.06 for this model supports the front camera. This release adds the Sony IMX486 rear camera and Goodix fingerprint unlock, improves front-camera capture and reduces redraws in Phosh. The Daisy apps follow the desktop language and include English and Russian.
 
-I tested a clean install to internal storage on my 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md) [Cameras and sensors on my Daisy](README.md#cameras-and-sensors-on-my-daisy)
+**RC2 r8** identifies the full image tested here. In the Daisy package version `1.0_rc2-r8`, RC2 means *release candidate 2* and r8 is the package revision.
+
+I tested a clean install to internal storage on my 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md) · [Cameras and sensors on my Daisy](README.md#cameras-and-sensors-on-my-daisy)
 
 I share this image as is, without warranty. If you try r8, I welcome successful test reports, bug reports and suggestions in this repository’s **Issues** tab. Please mention your phone’s RAM and storage sizes and what you tried.
 
+## Changes from the official Daisy port
+
+| Feature | Stock Nura v26.06 for Daisy | Daisy Linux r8 |
+| --- | --- | --- |
+| Main rear camera | ❌ Unsupported | ✅ 12 MP or 3 MP photos, autofocus, focus-area selection, denoising and video |
+| Front camera | ✅ Basic capture | ✅ Full-frame 5 MP photos and fixed-focus video with sound |
+| Fingerprint unlock | ❌ Unsupported | ✅ Enroll a finger and unlock Phosh |
+| Kernel | Linux 7.0.9 | Linux 7.3.9 with Daisy board and driver changes |
+
 ## Cameras and desktop performance
 
-The rear camera takes 12 MP or 3 MP photos with autofocus. You can select the focus area and enable denoising for photos or video. The front camera takes full-frame 5 MP photos with fixed focus.
+Both cameras saved JPEGs and recorded **720p at 30 fps** with microphone audio. The clips played back on the phone. The rear camera also offers 4:3 and 1080p video modes and a 60 fps setting at 720p. Camera flash support is planned.
 
-Both cameras saved JPEGs and recorded **720p at 30 fps** with microphone audio. The clips played back on the phone. The rear camera also offers 4:3 and 1080p video modes and a 60 fps setting at 720p. HD clips currently stop at 60 seconds and 4:3 clips at 120 seconds. Support for the camera flash is planned.
+Daisy Camera uses a timer to keep test recordings short. In r8 it stops **720p and 1080p after 60 seconds** and **4:3 video after 120 seconds**. The timer can be raised or removed in the app. Longer recordings still need testing on the phone.
+
+A separate **96 MiB** limit applies to the temporary video file when saving rear-camera **720p at 60 fps** or recovering an interrupted recording. Above that size, those operations can leave the clip without a playable MP4. Recovery also needs free storage for a second copy.
 
 In a fixed GTK rendering test, the average time for one render call fell from **96 ms to 71 ms**. In a separate small animation, the median area reported for repaint fell from the whole buffer to **1.8%**. These measurements cover those two workloads. Daisy Lab also offers optional clock controls. Short hardware tests reached a 2.15 GHz CPU limit and GPU limits of 685 and 725 MHz, then restored the original settings. Sustained overclocking remains unverified.
 
