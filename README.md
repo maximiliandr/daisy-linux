@@ -4,7 +4,7 @@ Daisy Linux is my personal experiment with Nura (formerly postmarketOS) on the X
 
 You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. The build also includes desktop optimizations for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
 
-**RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md)
+I distribute **RC2 r8** as a full system image. I tested it from internal storage on my 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md)
 
 I share this build as is, without warranty. **Installing r8 erases user data.** If the phone already runs Linux, start with the [existing lk2nd guide](INSTALL.md#start-with-an-existing-lk2nd). If it still runs Android, see the [factory Android guide](INSTALL.md#start-with-factory-android). The factory route has yet to be tested end to end on a stock handset.
 
@@ -62,6 +62,8 @@ I maintain Daisy Linux and test it on my own Mi A2 Lite. I worked with OpenAI Co
 The Daisy-specific patches are maintained in this independent repository. Nura prohibits submitting contributions created wholly or partly with generative AI and recommending these tools to solve problems in its community spaces. [Nura AI policy](https://docs.nura.eco/policies-and-processes/development/ai-policy.html)
 
 ## Find the sources
+
+You can build individual components without assembling the system image. For example, Daisy Camera builds in an ARM64 development environment, and the IMX486 drivers build against the matching configured kernel. The component guides below list their dependencies and how to check the result.
 
 | Area | Entry points |
 | --- | --- |
