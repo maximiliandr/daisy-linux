@@ -22,6 +22,6 @@ The tested phone has the 64 GB storage configuration and a Goodix GF3258DN2 read
 | Rendering and translations | [GTK patches](gtk), [Phoc patches](phoc), [Russian catalog](po/ru.po) |
 | Image and packages | [Build instructions](BUILDING.md), [input manifest](system/payload.json), [installation and recovery](INSTALL.md) |
 
-The complete r7 image remains a local hardware reference. Review the [distribution notes](NOTICES.md) before sharing any system image or compiled sensor module. The [build instructions](BUILDING.md) identify components still supplied as intermediate binaries. A clean r8 build needs its own on-device acceptance run.
+Both rear-camera drivers include the complete register programs. The [driver notes](kernel/imx486/README.md) identify Xiaomi's source firmware and explain how to verify each table. The [build instructions](BUILDING.md) list the binary inputs for the image, and the [component notices](NOTICES.md) identify their origins. The r7 image remains the reference for on-device comparisons.
 
 [Build and image verification](VERIFICATION.md) · [Кратко по-русски](README.ru.md)

@@ -34,5 +34,4 @@ The project offers any original changes to it under `GPL-2.0-only`.
 Existing rights and notices in upstream material remain in effect.
 The license documents themselves retain their own terms.
 
-See [source notes](NOTICES.md) for attribution and scope. Local IMX486 and Goodix module builds use register sequences and profiles from factory firmware. Redistribution terms for those inputs and the derived sequences remain unverified. This file grants no additional
-rights in those sequences, external firmware or third-party programs.
+The [source notes](NOTICES.md) document the factory origin of the register sequences included in both IMX486 drivers, the Goodix profile input, and third-party firmware. Existing third-party terms remain in effect.

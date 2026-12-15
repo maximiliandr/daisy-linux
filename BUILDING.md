@@ -23,10 +23,10 @@ The reference compressed kernel also depends on the absolute source and output p
 
 The release string is `7.3.9-msm8953-daisy-rc1`. Standard and lab-clock DTBs are generated separately. The camera supervisor checks module identities at runtime. Changing the kernel or modules requires rebuilding the matched set and verifying it on the phone.
 
-For external modules supply local copies of the camera library from Daisy `V11.0.21.0.QDLMIXM` and the Goodix segment from `V9.6.11.0.ODLMIFF`. The generators verify the file digests. The build directory contains private derived data. See the [sensor table provenance](kernel/imx486/README.md) and [Goodix profile instructions](fingerprint/driver/README.md).
+Both IMX486 drivers build with the register programs in their C sources. The build checks their order and timing. For the Goodix modules supply the local segment from `V9.6.11.0.ODLMIFF` and the generator checks its digest. See the [sensor table provenance](kernel/imx486/README.md) and [Goodix profile instructions](fingerprint/driver/README.md).
 
 ```sh
-bash kernel/modules.sh build-kernel/out "$IMX486_LIBRARY" "$GOODIX_B03" build-external
+bash kernel/modules.sh build-kernel/out "$GOODIX_B03" build-external
 ```
 
 For the second-stage bootloader, put GNU Arm Embedded GCC 13.2.1 (`arm-none-eabi-gcc`) on PATH and install make, dtc, gzip, cpio, Python and the normal lk2nd host build tools. Use the tag archive with its original compressed bytes.

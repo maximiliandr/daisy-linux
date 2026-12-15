@@ -33,14 +33,14 @@ Use the 36 MiB lk2nd image whose checksum appears in [BUILDING.md](BUILDING.md).
 
 ## Reference installation
 
-With the correct phone, backups and checksums confirmed, flash the verified sparse image in OEM fastboot. Transfer size can be limited to 64 MiB. The next command temporarily boots the matching loader. Wait for the first PIN screen, complete setup and reach the desktop before changing persistent boot data.
+On the reference Daisy, flash the verified sparse image to `userdata` from **Xiaomi OEM fastboot**. Wait for fastboot to report success for every chunk and return successfully.
 
 ```sh
 fastboot -s "$SERIAL" -S 64M flash userdata daisy.sparse.img
-fastboot -s "$SERIAL" boot lk2nd-daisy-36m.img
 ```
 
-If the current boot slot already contains the verified 36 MiB loader, an ordinary reboot is enough. For the reference upgrade from the older lk2nd, the project replaced only the prefix in its own saved full boot_a, verified that every following byte still matched the backup, wrote the full result and compared a full on-device readback. The original slot and its SHA-256 are handset-specific. There is no validated public boot-slot patcher for other starting layouts.
+* **Daisy with the verified 36 MiB loader already installed in slot A (r7 to r8).** Run `fastboot -s "$SERIAL" reboot` and wait for the first-boot PIN screen.
+* **Reference Daisy upgrading from the older lk2nd.** Temporarily boot the matching loader with `fastboot -s "$SERIAL" boot lk2nd-daisy-36m.img`. Complete first login and reach the desktop before changing persistent boot data. The project replaced only the prefix in its saved full `boot_a`, verified that every following byte matched the backup, and compared the full on-device readback after writing. The saved slot and its digest are handset-specific. Other starting layouts require separate verification.
 
 ## Recovery and first boot
 

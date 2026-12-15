@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+subprocess.run(["python3", "-I", "-B", root / "kernel/imx486/check_modes.py"], check=True)
 manifest = json.loads((root / "system/payload.json").read_text())
 files = root / "system/files"
 sources = {name for name, row in manifest.items() if row.get("kind") == "source"}

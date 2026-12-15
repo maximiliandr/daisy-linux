@@ -1,7 +1,7 @@
 # Daisy IMX486 rear camera
 
 These two Linux V4L2 drivers target the Sony IMX486 with the Ofilm actuator
-on the reference Xiaomi Mi A2 Lite. Generate the sensor table includes at build time from the pinned local Android sensor library. The Linux drivers use the resulting data at runtime.
+on the reference Xiaomi Mi A2 Lite. Both C sources include their complete, ordered register programs and build directly from this checkout.
 
 | Source | Role on the development phone | Link frequencies in device-tree order |
 | --- | --- | --- |
@@ -22,8 +22,7 @@ and `KERNEL_OUT`. From this directory run
 
 ```sh
 set -eu
-python3 -B prepare.py "$IMX486_LIBRARY"
-python3 -I -B check_modes.py --stock "$IMX486_LIBRARY"
+python3 -I -B check_modes.py
 for path in "$PWD" "$PWD/baseline"
 do
     make -C "${KERNEL_SRC:?}" O="${KERNEL_OUT:?}" ARCH=arm64 LLVM=1 M="$path" -j2 modules
@@ -63,9 +62,8 @@ not been loaded on the phone.
   (580376 bytes, SHA-256
   `1390a6996c34411c9cb3d44995f7829d0a394c21a4a1deee066090544969d15c`).
   We read the data in this ARM ELF file and converted the register pairs to
-  Linux CCI writes. The project does not ship the library or its executable
-  code. We have not verified separate redistribution terms for the ordered
-  sensor tables. See [source notices](../../NOTICES.md).
+  Linux CCI writes. The C arrays contain those writes. The original Android
+  library remains in the stock firmware. See [source notices](../../NOTICES.md).
 * **Lens.** The focus limits 262–524 come from the reference Ofilm module's
   calibration. The default 393 is the midpoint. The 0.9 driver uses the
   lab's actuator initialization, positioning and parking path at address

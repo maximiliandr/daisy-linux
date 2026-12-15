@@ -73,13 +73,6 @@ def check(source, baseline, stock=None):
     print("Both drivers agree with the reference" + (" and the supplied file." if stock else "."))
 
 
-def expand(path):
-    def include(match):
-        return (path.parent / "factory" / match[1]).read_text(encoding="ascii").rstrip()
-    return re.sub(r'^#include "factory/(\w+\.inc)"$', include,
-                  path.read_text(encoding="utf-8"), flags=re.M)
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock", type=Path, help="optional local factory library, read only")
@@ -89,4 +82,5 @@ if __name__ == "__main__":
         require(args.stock.is_file() and args.stock.stat().st_size == 580376, "factory file size")
         data = args.stock.read_bytes()
         require(hashlib.sha256(data).hexdigest() == LIBRARY_SHA, "factory file version")
-    check(expand(HERE / SOURCE), expand(HERE / "baseline" / SOURCE), data)
+    check((HERE / SOURCE).read_text(encoding="utf-8"),
+          (HERE / "baseline" / SOURCE).read_text(encoding="utf-8"), data)
