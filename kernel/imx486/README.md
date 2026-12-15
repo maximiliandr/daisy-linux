@@ -1,8 +1,7 @@
 # Daisy IMX486 rear camera
 
 These two Linux V4L2 drivers target the Sony IMX486 with the Ofilm actuator
-on the reference Xiaomi Mi A2 Lite. All sensor tables are in the C sources.
-Building and using the modules requires no Android sensor library.
+on the reference Xiaomi Mi A2 Lite. Generate the sensor table includes at build time from the pinned local Android sensor library. The Linux drivers use the resulting data at runtime.
 
 | Source | Role on the development phone | Link frequencies in device-tree order |
 | --- | --- | --- |
@@ -10,20 +9,21 @@ Building and using the modules requires no Android sensor library.
 | [0.3, baseline](baseline/daisy_imx486_capture.c) | Single preview mode restored after the session | 252 MHz |
 
 Both builds produce `daisy_imx486_capture.ko`. Keep them in separate directories.
-Only one can be bound at a time. The [link helper and session sequence](../README.md)
+Only one can be bound at a time. The [link helper and session sequence](../../BUILDING.md)
 describe the endpoint transition. The service on the phone checks specific
 build IDs. These sources alone do not install or switch the modules.
 
 ## Build and verify
 
 Use a disposable copy of this directory and the reference Linux source tree
-with its matching kernel output and `Module.symvers`. The [kernel notes](../README.md)
+with its matching kernel output and `Module.symvers`. The [kernel notes](../../BUILDING.md)
 identify the revision and configuration. Export absolute paths in `KERNEL_SRC`
 and `KERNEL_OUT`. From this directory run
 
 ```sh
 set -eu
-python3 -I -B check_modes.py
+python3 -B prepare.py "$IMX486_LIBRARY"
+python3 -I -B check_modes.py --stock "$IMX486_LIBRARY"
 for path in "$PWD" "$PWD/baseline"
 do
     make -C "${KERNEL_SRC:?}" O="${KERNEL_OUT:?}" ARCH=arm64 LLVM=1 M="$path" -j2 modules

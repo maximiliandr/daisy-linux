@@ -1,5 +1,6 @@
 """Exercise the installed GTK screen inside a disposable headless Phoc session."""
 from pathlib import Path
+import os
 import runpy
 import secrets
 
@@ -15,6 +16,8 @@ passed = []
 def exercise():
     if not getattr(app, "window", None) or not app.window.get_mapped():
         return GLib.SOURCE_CONTINUE
+    expected_ru = os.environ.get("LANGUAGE") == "ru"
+    assert app.title.get_text() == ("Создайте PIN" if expected_ru else "Create your PIN")
     pad = app.next.get_parent()
 
     def tap(key):
@@ -34,7 +37,7 @@ def exercise():
     for digit in pin[::-1] + "1":
         tap(digit)
     tap("→")
-    assert "различаются" in app.message.get_text()
+    assert ("различаются" if expected_ru else "PINs differ") in app.message.get_text()
     app.reset.emit("clicked")
     assert app.first is None and not app.digits
     for _ in range(2):

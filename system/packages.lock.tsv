@@ -1,0 +1,1204 @@
+package	version	architecture	origin	source_commit	license
+a52dec	0.8.0-r11	aarch64	a52dec	176a2b903cac9d3e8c4127f81afe53b4bd43d627	GPL-2.0-or-later
+abseil-cpp-base	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-city	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-cord	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-cord-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-cordz-functions	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-cordz-handle	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-cordz-info	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-crc-cord-state	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-crc-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-crc32c	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-debugging-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-die-if-null	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-examine-stack	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-exponential-biased	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-hash	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-hashtablez-sampler	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-int128	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-kernel-timeout-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-leak-check	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-globals	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-initialize	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-check-op	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-conditions	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-format	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-globals	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-log-sink-set	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-message	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-nullguard	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-proto	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-internal-structured-proto	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-log-sink	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-malloc-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-raw-hash-set	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-raw-logging-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-spinlock-wait	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-stacktrace	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-status	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-statusor	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-str-format-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-strerror	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-strings	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-strings-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-symbolize	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-synchronization	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-throw-delegate	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-time	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-time-zone	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+abseil-cpp-tracing-internal	20250814.1-r0	aarch64	abseil-cpp	68b166903c9439e617b4208635153c7a647dc9f0	Apache-2.0
+accountsservice	999923.13.9-r0	aarch64	accountsservice	-dirty	GPL-3.0-or-later
+accountsservice-lang	999923.13.9-r0	aarch64	accountsservice	-dirty	GPL-3.0-or-later
+acl-libs	2.3.2-r1	aarch64	acl	8bac74716d06c84627ab02d101fd9d2bafd0a34c	LGPL-2.1-or-later AND GPL-2.0-or-later
+adwaita-fonts	50.0-r0	aarch64	adwaita-fonts	b4f0590773788cde0df58f4aef035be023277464	GPL-3.0-or-later
+adwaita-fonts-mono	50.0-r0	aarch64	adwaita-fonts	b4f0590773788cde0df58f4aef035be023277464	GPL-3.0-or-later
+adwaita-fonts-sans	50.0-r0	aarch64	adwaita-fonts	b4f0590773788cde0df58f4aef035be023277464	GPL-3.0-or-later
+adwaita-icon-theme	50.0-r1	aarch64	adwaita-icon-theme	2702d8eeb05f2b8ada1c204f2415e6e0b071ef4c	LGPL-3.0-or-later OR CC-BY-SA-3.0
+agetty	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	Public-Domain
+alpine-appstream-downloader	0.6-r4	aarch64	alpine-appstream-downloader	877425ccfe0cec9f14c413bd5d3e419de651b980	GPL-3.0-or-later
+alpine-baselayout	3.7.2-r1	aarch64	alpine-baselayout	60a7585bbab2fa0f762504eb617dbca90216e31f	GPL-2.0-only
+alpine-baselayout-data	3.7.2-r1	aarch64	alpine-baselayout	60a7585bbab2fa0f762504eb617dbca90216e31f	GPL-2.0-only
+alpine-keys	2.6-r0	aarch64	alpine-keys	b9f23becced4d7b3ccc0fa0f28530243ccd314a0	MIT
+alpine-release	3.24.4-r0	aarch64	alpine-base	105b835acd9971b9770fb61f5a1ddcc133c180dc	MIT
+alsa-lib	1.2.15.3-r0	aarch64	alsa-lib	2939b0cfc6acaf6eeb012f4e371d46c537d4e9f9	LGPL-2.1-or-later
+alsa-plugins-pulse	1.2.12-r2	aarch64	alsa-plugins	a09825449dc82baee0073965af1703e826977b8c	GPL-2.0-or-later LGPL-2.1-or-later
+alsa-utils	1.2.15.2-r1	aarch64	alsa-utils	30b1881b443299df053faa024bf4cc7abc95ea77	GPL-2.0-or-later
+alsa-utils-systemd	1.2.15.2-r1	aarch64	alsa-utils	30b1881b443299df053faa024bf4cc7abc95ea77	GPL-2.0-or-later
+alsa-utils-udev	1.2.15.2-r1	aarch64	alsa-utils	30b1881b443299df053faa024bf4cc7abc95ea77	GPL-2.0-or-later
+anthy	9100h-r4	aarch64	anthy	37b33da6292a8f0c31b8f64ca00f754b880f35fb	LGPL-2.1-or-later
+aom-libs	3.14.1-r0	aarch64	aom	ca6a710df98ad5e2b596cf06b44cd82a5ceefc4e	BSD-2-Clause AND custom
+apache2	2.4.72-r0	aarch64	apache2	4640d43e999997a884e37da05c0385f44351ce64	Apache-2.0
+apache2-webdav	2.4.72-r0	aarch64	apache2	4640d43e999997a884e37da05c0385f44351ce64	Apache-2.0
+apk-polkit-rs	3.0.2-r0	aarch64	apk-polkit-rs	134a57705eed6c849b09cc91f2d797bd1991c027	GPL-3.0-or-later
+apk-polkit-rs-systemd	3.0.2-r0	aarch64	apk-polkit-rs	134a57705eed6c849b09cc91f2d797bd1991c027	GPL-3.0-or-later
+apk-tools	3.0.12-r0	aarch64	apk-tools	73569f2a42a87e75f6b6c78ac0531680e1272188	GPL-2.0-only
+appstream	1.1.2-r0	aarch64	appstream	198e6d5ec6bfa07fcdb28a32f9622bbbee69ff0b	LGPL-2.1-or-later
+appstream-lang	1.1.2-r0	aarch64	appstream	198e6d5ec6bfa07fcdb28a32f9622bbbee69ff0b	LGPL-2.1-or-later
+apr	1.7.6-r0	aarch64	apr	7e2d21929a13a06ce7a68c5f74349b065faa43d9	Apache-2.0
+apr-util	1.6.4-r0	aarch64	apr-util	2ffee3cf719a8db9fdcd116148d62f1c89666548	Apache-2.0
+at-spi2-core	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+at-spi2-core-lang	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+at-spi2-core-libs	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+at-spi2-core-systemd	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+audit-libs	4.1.2-r6	aarch64	audit	92a89b25f588b9343e35f3282d195366a23ccde0	LGPL-2.1-or-later
+avahi	0.9_rc4-r0	aarch64	avahi	c8147a84799898ff9780bc4f3c179ccc141e8e67	LGPL-2.1-or-later
+avahi-glib	0.9_rc4-r0	aarch64	avahi	c8147a84799898ff9780bc4f3c179ccc141e8e67	LGPL-2.1-or-later
+avahi-lang	0.9_rc4-r0	aarch64	avahi	c8147a84799898ff9780bc4f3c179ccc141e8e67	LGPL-2.1-or-later
+avahi-libs	0.9_rc4-r0	aarch64	avahi	c8147a84799898ff9780bc4f3c179ccc141e8e67	LGPL-2.1-or-later
+avahi-systemd	0.9_rc4-r0	aarch64	avahi	c8147a84799898ff9780bc4f3c179ccc141e8e67	LGPL-2.1-or-later
+axc	0.3.7-r2	aarch64	axc	33283848034c9885d984c8e8697c645c57324938	GPL-3.0-or-later
+bash	5.3.9-r1	aarch64	bash	1522c3193610902d8493f9790a2755c11f21f26d	GPL-3.0-or-later
+basu	0.2.1-r2	aarch64	basu	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.1-or-later
+beebzzr	0_git20251214-r0	aarch64	beebzzr	-dirty	BSD-3-Clause
+blkid	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	LGPL-1.0-only
+bluez	5.86-r2	aarch64	bluez	89c57e4f72fc601ca91d40a0bb98615f3b4c7b1f	GPL-2.0-or-later AND BSD-2-Clause AND MIT
+bluez-systemd	5.86-r2	aarch64	bluez	89c57e4f72fc601ca91d40a0bb98615f3b4c7b1f	GPL-2.0-or-later AND BSD-2-Clause AND MIT
+boot-deploy	0.23.0-r0	aarch64	boot-deploy	-dirty	GPL-2.0-or-later
+brotli-libs	1.2.1-r0	aarch64	brotli	8313352127992a9d82e2c2024494f6c38a4dffb4	MIT
+btrfs-progs	6.17.1-r1	aarch64	btrfs-progs	0de8f5fdfa9f69b4ef3f92f1d764d7725666a534	GPL-2.0-or-later
+btrfs-progs-udev	6.17.1-r1	aarch64	btrfs-progs	0de8f5fdfa9f69b4ef3f92f1d764d7725666a534	GPL-2.0-or-later
+bubblewrap	0.12.0-r0	aarch64	bubblewrap	21ce0edacfd8b359eeb3abc29fbd0b49b023ca1b	LGPL-2.1-or-later
+buffyboard	3.2.0-r1	aarch64	buffyboard	a70f02a1172c743d64f7b97ee5dec37835d041f1	GPL-3.0-or-later
+busybox	1.37.0-r32	aarch64	busybox	b52cea3aa8201f39769a614bd1a3d422eafc8a1c	GPL-2.0-only
+busybox-binsh	1.37.0-r32	aarch64	busybox	b52cea3aa8201f39769a614bd1a3d422eafc8a1c	GPL-2.0-only
+busybox-extras	1.37.0-r32	aarch64	busybox	b52cea3aa8201f39769a614bd1a3d422eafc8a1c	GPL-2.0-only
+bzip2	1.0.8-r6	aarch64	bzip2	33283848034c9885d984c8e8697c645c57324938	bzip2-1.0.6
+c-ares	1.34.9-r0	aarch64	c-ares	50f178d7a4c30ea44b54b7d4731ab58558c38b14	MIT
+ca-certificates	20261020-r0	aarch64	ca-certificates	e78f5987166c6ffbe23f6472e2e8f040298fe2da	MPL-2.0 AND MIT
+ca-certificates-bundle	20261020-r0	aarch64	ca-certificates	e78f5987166c6ffbe23f6472e2e8f040298fe2da	MPL-2.0 AND MIT
+cairo	1.18.4-r1	aarch64	cairo	e54632f6ef658146c2393a8cbd0368a3707d4991	LGPL-2.1-or-later OR MPL-1.1
+cairo-gobject	1.18.4-r1	aarch64	cairo	e54632f6ef658146c2393a8cbd0368a3707d4991	LGPL-2.1-or-later OR MPL-1.1
+callaudiocli	0.1.99-r0	aarch64	callaudiod	b23ed25f2a13347ecbfe6c7d9c28d66a68dc85c2	GPL-3.0-or-later
+callaudiod	0.1.99-r0	aarch64	callaudiod	b23ed25f2a13347ecbfe6c7d9c28d66a68dc85c2	GPL-3.0-or-later
+callaudiod-libs	0.1.99-r0	aarch64	callaudiod	b23ed25f2a13347ecbfe6c7d9c28d66a68dc85c2	GPL-3.0-or-later
+calls	50.0-r0	aarch64	calls	7dced6ed1d6a16cb38be19aba3f03c6706642e40	GPL-3.0-or-later
+calls-lang	50.0-r0	aarch64	calls	7dced6ed1d6a16cb38be19aba3f03c6706642e40	GPL-3.0-or-later
+calls-systemd	50.0-r0	aarch64	calls	7dced6ed1d6a16cb38be19aba3f03c6706642e40	GPL-3.0-or-later
+cdparanoia-libs	10.2-r14	aarch64	cdparanoia	c878341873168fef6b5c91c8f5c924a1af67c7c3	LGPL-2.1-or-later
+cellbroadcastd	0.0.3-r2	aarch64	cellbroadcastd	9a4d674c5ad9cac7ffec0d815e397a0bc835ed2e	LGPL-2.1-or-later
+cellbroadcastd-libs	0.0.3-r2	aarch64	cellbroadcastd	9a4d674c5ad9cac7ffec0d815e397a0bc835ed2e	LGPL-2.1-or-later
+cellbroadcastd-systemd	0.0.3-r2	aarch64	cellbroadcastd	9a4d674c5ad9cac7ffec0d815e397a0bc835ed2e	LGPL-2.1-or-later
+cfdisk	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+chatty	0.8.9-r9	aarch64	chatty	bbd7a95fab9cdb4c694d7895e83c044ad1163657	GPL-3.0-or-later
+chatty-lang	0.8.9-r9	aarch64	chatty	bbd7a95fab9cdb4c694d7895e83c044ad1163657	GPL-3.0-or-later
+chatty-systemd	0.8.9-r9	aarch64	chatty	bbd7a95fab9cdb4c694d7895e83c044ad1163657	GPL-3.0-or-later
+chrony	4.8-r7	aarch64	chrony	933158c24d6c3fd15531b4427ce9696f706b0b71	GPL-2.0-or-later
+chrony-common	4.8-r7	aarch64	chrony	933158c24d6c3fd15531b4427ce9696f706b0b71	GPL-2.0-or-later
+cjson	1.7.19-r1	aarch64	cjson	635e41d25a7606d9f72c0ea5be747f133e7baa9d	MIT
+colord	1.4.8-r4	aarch64	colord	a7c11fb75debe853e13fc2f6599506a001365611	GPL-2.0-or-later
+colord-gtk	0.3.1-r0	aarch64	colord-gtk	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.1-or-later
+colord-gtk-lang	0.3.1-r0	aarch64	colord-gtk	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.1-or-later
+colord-lang	1.4.8-r4	aarch64	colord	a7c11fb75debe853e13fc2f6599506a001365611	GPL-2.0-or-later
+colord-systemd	1.4.8-r4	aarch64	colord	a7c11fb75debe853e13fc2f6599506a001365611	GPL-2.0-or-later
+colord-udev	1.4.8-r4	aarch64	colord	a7c11fb75debe853e13fc2f6599506a001365611	GPL-2.0-or-later
+confuse	3.3-r4	aarch64	confuse	fc95c59998285564fbcb0bfb2443898c62e10171	ISC
+cracklib	2.10.3-r1	aarch64	cracklib	46ead21b854fbb678528bd02e9773167ffcaf9ab	LGPL-2.1-or-later
+cracklib-words	2.10.3-r1	aarch64	cracklib	46ead21b854fbb678528bd02e9773167ffcaf9ab	Public-Domain
+cryptsetup	2.8.6-r0	aarch64	cryptsetup	d2f0440960e65952ee22c6b840faecb14d9f0173	GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception
+cryptsetup-libs	2.8.6-r0	aarch64	cryptsetup	d2f0440960e65952ee22c6b840faecb14d9f0173	GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception
+cups-libs	99992.4.19-r1	aarch64	cups	-dirty	Apache-2.0
+cups-pk-helper	0.2.7-r3	aarch64	cups-pk-helper	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	GPL-2.0-or-later
+cups-pk-helper-lang	0.2.7-r3	aarch64	cups-pk-helper	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	GPL-2.0-or-later
+cyrus-sasl	2.1.28-r9	aarch64	cyrus-sasl	fac808c0fddf93e8980ec1f55972e6f69b78ba6f	BSD-3-Clause-Attribution AND BSD-4-Clause
+daisy-first-login	1.0_rc1-r2	aarch64			GPL-2.0-or-later
+daisy-full-test	1.0_rc2-r8	aarch64			LicenseRef-Daisy-Internal
+daisy-hardware-test	1_rc1-r0	aarch64			custom
+daisy-release-info	1.0_rc1-r0	noarch			GPL-2.0-or-later
+dbus	99991.16.2-r1	aarch64	dbus	-dirty	AFL-2.1 OR GPL-2.0-or-later
+dbus-broker	999937-r1	aarch64	dbus-broker	-dirty	Apache-2.0
+dbus-broker-systemd	999937-r1	aarch64	dbus-broker	-dirty	Apache-2.0
+dbus-daemon-launch-helper	99991.16.2-r1	aarch64	dbus	-dirty	AFL-2.1 OR GPL-2.0-or-later
+dbus-glib	0.114-r0	aarch64	dbus-glib	9dfedf96896b0bf875b131ef43d758431490dddf	AFL-2.1 OR GPL-2.0-or-later
+dbus-libs	99991.16.2-r1	aarch64	dbus	-dirty	AFL-2.1 OR GPL-2.0-or-later
+dbus-systemd	99991.16.2-r1	aarch64	dbus	-dirty	AFL-2.1 OR GPL-2.0-or-later
+dbus-x11	99991.16.2-r1	aarch64	dbus	-dirty	AFL-2.1 OR GPL-2.0-or-later
+dconf	0.49.0-r1	aarch64	dconf	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.1-or-later
+dconf-systemd	0.49.0-r1	aarch64	dconf	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.1-or-later
+decibels	49.6.1-r0	aarch64	decibels	6820e289e43d9e8573bc65aaa74adaaf31f6ce87	GPL-3.0-or-later
+decibels-lang	49.6.1-r0	aarch64	decibels	6820e289e43d9e8573bc65aaa74adaaf31f6ce87	GPL-3.0-or-later
+desktop-file-utils	0.28-r0	aarch64	desktop-file-utils	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	GPL-2.0-or-later
+device-mapper	2.03.35-r3	aarch64	device-mapper	a9f462dee63c7d522585e53f5c04b71eab563ec7	GPL-2.0-or-later AND LGPL-2.1-or-later
+device-mapper-libs	2.03.35-r3	aarch64	device-mapper	a9f462dee63c7d522585e53f5c04b71eab563ec7	GPL-2.0-or-later AND LGPL-2.1-or-later
+device-mapper-udev	2.03.35-r3	aarch64	device-mapper	a9f462dee63c7d522585e53f5c04b71eab563ec7	GPL-2.0-or-later AND LGPL-2.1-or-later
+device-qcom-msm8953	13-r0	aarch64	device-qcom-msm8953	-dirty	MIT
+device-qcom-msm8953-udev	13-r0	aarch64	device-qcom-msm8953	-dirty	MIT
+devicepkg-utils	0.3.2-r0	aarch64	devicepkg-utils	-dirty	MIT
+dialog	1.3.20260107-r1	aarch64	dialog	a9e2a2dc46f377eb25884f7fea9834492de7f518	LGPL-2.1-only
+directfb	1.7.7-r8	aarch64	directfb	81718313f55b85e4727ef421addae5a8e3b0004e	LGPL-2.0-or-later
+djvulibre-libs	3.5.30-r0	aarch64	djvulibre	40e250cfec435d633139c6f73bd5c6269b418268	GPL-2.0-only
+dmesg	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain
+dnsmasq-common	2.92_p2-r0	aarch64	dnsmasq	e07ee66304113d2d316dd9946b6e68d90a87b972	GPL-2.0-or-later
+dnsmasq-dnssec-dbus	2.92_p2-r0	aarch64	dnsmasq	e07ee66304113d2d316dd9946b6e68d90a87b972	GPL-2.0-or-later
+dnsmasq-systemd	122-r0	aarch64	systemd-services	-dirty	BSD-3-Clause
+dosfstools	4.2-r2	aarch64	dosfstools	9024026ee6838388f8b87e52a17495786ed85d4e	GPL-3.0-or-later
+duktape-libs	2.7.0-r3	aarch64	duktape	a9e2a2dc46f377eb25884f7fea9834492de7f518	MIT
+e2fsprogs	1.47.4-r0	aarch64	e2fsprogs	8683a6972cb245fbbdb535dad6435a9930bb9374	GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
+e2fsprogs-extra	1.47.4-r0	aarch64	e2fsprogs	8683a6972cb245fbbdb535dad6435a9930bb9374	GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
+e2fsprogs-libs	1.47.4-r0	aarch64	e2fsprogs	8683a6972cb245fbbdb535dad6435a9930bb9374	GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
+enchant2-libs	2.8.15-r0	aarch64	enchant2	29f5e8636649b9b1bd07d694fe8fe3a9b5e0e0e9	LGPL-2.1-or-later
+encodings	1.1.0-r0	noarch	encodings	c690d2215724c06db60faa7a7de4b8f0d2720682	Public Domain
+ethtool	7.0-r0	aarch64	ethtool	b9e1d64563797f21b5e69238e9129f27c1cea25f	GPL-2.0-only
+evince-libs	48.4-r0	aarch64	evince	ca24ffec6aa72bff8af732f440a67e70863f13b2	GPL-2.0-or-later
+evolution-data-server	3.60.2-r2	aarch64	evolution-data-server	7967e5fdbe549156807b3aa3982cef3d999f82d8	GPL-2.0-or-later
+evolution-data-server-lang	3.60.2-r2	aarch64	evolution-data-server	7967e5fdbe549156807b3aa3982cef3d999f82d8	GPL-2.0-or-later
+evolution-data-server-systemd	3.60.2-r2	aarch64	evolution-data-server	7967e5fdbe549156807b3aa3982cef3d999f82d8	GPL-2.0-or-later
+exempi-libs	2.6.6-r0	aarch64	exempi	d6568173609952590b6173874f61620052e23a87	BSD-3-Clause
+exiv2-libs	0.28.9-r0	aarch64	exiv2	71b88d268a4bbe4eec59306a8edc14e00c00da2f	GPL-2.0-or-later
+f2fs-tools	1.16.0-r4	aarch64	f2fs-tools	10eb4f0168edfceeafef1f374b87502b31ca8f67	GPL-2.0-or-later OR LGPL-2.1-or-later
+f2fs-tools-libs	1.16.0-r4	aarch64	f2fs-tools	10eb4f0168edfceeafef1f374b87502b31ca8f67	GPL-2.0-or-later OR LGPL-2.1-or-later
+faac	1.31.1-r0	aarch64	faac	fd133eb9c5bdad4ab8aa2bda85a4b1a0ff18837b	GPL-3.0-or-later
+faad2-libs	2.11.2-r0	aarch64	faad2	333c64f70965994ccb525551c617af7974e39fc8	GPL-2.0-or-later
+fdk-aac	2.0.2-r4	aarch64	fdk-aac	80739e9ec0682399ed55876d26966ea77d6242fb	FDK-AAC
+feedbackd	0.8.9-r2	aarch64	feedbackd	1e14fb21989b945042fccd5a9cc3e9cad7071a9c	GPL-3.0-or-later
+feedbackd-device-themes	0.8.9-r0	aarch64	feedbackd-device-themes	549e84793b0f66ebd7b0912411a9daab563c5cd2	GPL-3.0-or-later
+feedbackd-systemd	0.8.9-r2	aarch64	feedbackd	1e14fb21989b945042fccd5a9cc3e9cad7071a9c	GPL-3.0-or-later
+feedbackd-udev	0.8.9-r2	aarch64	feedbackd	1e14fb21989b945042fccd5a9cc3e9cad7071a9c	GPL-3.0-or-later
+ffmpeg	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libavcodec	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libavdevice	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libavfilter	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libavformat	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libavutil	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libswresample	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg-libswscale	8.1.4-r0	aarch64	ffmpeg	ef6414a7c503e2caa8afb933bc598b7861aea1db	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg7-libavcodec	7.1.5-r0	aarch64	ffmpeg7	ae7a35e3b07a2c112b54e3bbe8a0ca0d338dc8cf	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg7-libavutil	7.1.5-r0	aarch64	ffmpeg7	ae7a35e3b07a2c112b54e3bbe8a0ca0d338dc8cf	GPL-2.0-or-later AND LGPL-2.1-or-later
+ffmpeg7-libswresample	7.1.5-r0	aarch64	ffmpeg7	ae7a35e3b07a2c112b54e3bbe8a0ca0d338dc8cf	GPL-2.0-or-later AND LGPL-2.1-or-later
+fftw-double-libs	3.3.11-r0	aarch64	fftw	961fdd748f4623133dcddb51b1169967b1657175	GPL-2.0-or-later
+fftw-single-libs	3.3.11-r0	aarch64	fftw	961fdd748f4623133dcddb51b1169967b1657175	GPL-2.0-or-later
+file	5.47-r2	aarch64	file	a05d36fa86411cd0ce86d756f818e525d0eee1c3	BSD-2-Clause
+findmnt	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+firefox-esr	153.8.0-r0	aarch64	firefox-esr	a348eb207a68a234146d0c9b302f80495b99bc5c	GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND MPL-2.0
+firmware-qcom-adreno-a530	20260110-r1	aarch64	firmware-qcom-adreno	-dirty	custom
+firmware-qcom-msm8953	4-r0	aarch64	firmware-qcom-msm8953	-dirty	proprietary
+flashrom-libs	1.6.0-r0	aarch64	flashrom	9246b9c22d168562bb2d80f38ddd58a42dcbd8e0	GPL-2.0-or-later
+flatpak	1.16.6_git20261120-r0	aarch64	flatpak	a0277457b8498ba17702e401b8fa4ee48909d808	LGPL-2.1-or-later
+flatpak-lang	1.16.6_git20261120-r0	aarch64	flatpak	a0277457b8498ba17702e401b8fa4ee48909d808	LGPL-2.1-or-later
+flatpak-libs	1.16.6_git20261120-r0	aarch64	flatpak	a0277457b8498ba17702e401b8fa4ee48909d808	LGPL-2.1-or-later
+flatpak-polkit	1.16.6_git20261120-r0	aarch64	flatpak	a0277457b8498ba17702e401b8fa4ee48909d808	LGPL-2.1-or-later
+flatpak-systemd	1.16.6_git20261120-r0	aarch64	flatpak	a0277457b8498ba17702e401b8fa4ee48909d808	LGPL-2.1-or-later
+flite	2.2-r6	aarch64	flite	a9e2a2dc46f377eb25884f7fea9834492de7f518	BSD-4-Clause
+flock	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	MIT
+folks	0.15.12-r1	aarch64	folks	e36588e0e82b1aaa20d042f68449857eaea084ff	LGPL-2.1-or-later
+folks-lang	0.15.12-r1	aarch64	folks	e36588e0e82b1aaa20d042f68449857eaea084ff	LGPL-2.1-or-later
+font-dejavu	2.37-r6	noarch	font-dejavu	59420f440b2e664f7be1a6e135a3175aab56cd51	Bitstream-Vera
+font-droid	20200215-r5	aarch64	font-droid	b01c471c954a054e703baee3fa242df2cea570c1	Apache-2.0
+font-droid-nonlatin	20200215-r5	aarch64	font-droid	b01c471c954a054e703baee3fa242df2cea570c1	Apache-2.0
+font-terminus	4.49.1-r4	aarch64	font-terminus	abec7d40d0a7660e575f18f6625e6d74f742ecf0	OFL-1.1
+font-twemoji	16.0.1-r0	aarch64	font-twemoji	a2122b90ea5d0ac4079ed58623974cb9fcf09374	CC-BY-4.0
+fontconfig	2.17.1-r1	aarch64	fontconfig	07061cb5a28861b108b09adc09ebd4fd962e549f	MIT
+fprintd	1.94.5-r1	aarch64	fprintd	4dd64eb5a6309c1310a595c3021b1b5906e10c46	GPL-2.0-or-later
+fprintd-lang	1.94.5-r1	aarch64	fprintd	4dd64eb5a6309c1310a595c3021b1b5906e10c46	GPL-2.0-or-later
+fprintd-pam	1.94.5-r1	aarch64	fprintd	4dd64eb5a6309c1310a595c3021b1b5906e10c46	GPL-2.0-or-later
+fprintd-systemd	1.94.5-r1	aarch64	fprintd	4dd64eb5a6309c1310a595c3021b1b5906e10c46	GPL-2.0-or-later
+freetype	2.14.3-r0	aarch64	freetype	ad16b0afc1a315c4095a75ff72ebbe3cfa29b671	FTL OR GPL-2.0-or-later
+fribidi	1.0.16-r3	aarch64	fribidi	5c9b8291bfb31116907f54dad1c7e03fec51eddb	LGPL-2.1-or-later
+fstrim	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+fuse-common	3.18.3-r0	aarch64	fuse3	0adb5f52202c5e2d5029f50a27a972479b3d98b5	GPL-2.0-only AND LGPL-2.1-only
+fuse3	3.18.3-r0	aarch64	fuse3	0adb5f52202c5e2d5029f50a27a972479b3d98b5	GPL-2.0-only AND LGPL-2.1-only
+fuse3-libs	3.18.3-r0	aarch64	fuse3	0adb5f52202c5e2d5029f50a27a972479b3d98b5	GPL-2.0-only AND LGPL-2.1-only
+fuse3-udev	3.18.3-r0	aarch64	fuse3	0adb5f52202c5e2d5029f50a27a972479b3d98b5	GPL-2.0-only AND LGPL-2.1-only
+fwupd	2.0.20-r4	aarch64	fwupd	aba07fba955a45fc0d0ba51ccd6d1074665ff8b2	LGPL-2.1-or-later
+fwupd-lang	2.0.20-r4	aarch64	fwupd	aba07fba955a45fc0d0ba51ccd6d1074665ff8b2	LGPL-2.1-or-later
+fwupd-polkit	2.0.20-r4	aarch64	fwupd	aba07fba955a45fc0d0ba51ccd6d1074665ff8b2	LGPL-2.1-or-later
+g4music	4.6-r0	aarch64	g4music	094ff2886b4264e14f37a4954de39b00738922c2	GPL-3.0-only
+g4music-lang	4.6-r0	aarch64	g4music	094ff2886b4264e14f37a4954de39b00738922c2	GPL-3.0-only
+gcr	3.41.2-r2	aarch64	gcr	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gcr-base	3.41.2-r2	aarch64	gcr	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gcr-lang	3.41.2-r2	aarch64	gcr	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gcr-ssh-agent	4.4.0.1-r1	aarch64	gcr4	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gcr4	4.4.0.1-r1	aarch64	gcr4	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gcr4-base	4.4.0.1-r1	aarch64	gcr4	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gcr4-lang	4.4.0.1-r1	aarch64	gcr4	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.0-or-later
+gdbm	1.26-r0	aarch64	gdbm	1ea03990396db618edfcc8a9a0bc6b72662bac8f	GPL-3.0-or-later
+gdk-pixbuf	2.44.7-r1	aarch64	gdk-pixbuf	a21007f809f4d279cbce1345fb3c29af0887ffdc	LGPL-2.1-or-later
+gdk-pixbuf-lang	2.44.7-r1	aarch64	gdk-pixbuf	a21007f809f4d279cbce1345fb3c29af0887ffdc	LGPL-2.1-or-later
+generate-kernel-cmdline	1.0-r0	aarch64	generate-kernel-cmdline	17f4df4481b0d57f12d659df1447c9267ec1ac26	GPL-3.0-or-later
+geoclue	2.8.1-r0	aarch64	geoclue	8ca2388d2fc38fb54b5d05e69ae66a18913f2e74	LGPL-2.1-or-later
+geoclue-systemd	2.8.1-r0	aarch64	geoclue	8ca2388d2fc38fb54b5d05e69ae66a18913f2e74	LGPL-2.1-or-later
+geocode-glib	3.26.4-r5	aarch64	geocode-glib	094c05697f01caa52310f362ffa2acf5f9a0e106	LGPL-2.0-or-later
+gexiv2-0.16	0.16.1-r0	aarch64	gexiv2-0.16	555a7a48df0d0a445751da1993a4bb9a07b0810f	GPL-2.0-or-later
+giflib	5.2.2-r2	aarch64	giflib	167ec6ebf8ead4ee64c5c5a6ac681d0d6cf2b4ca	MIT
+gjs	1.88.1-r0	aarch64	gjs	596bb51ff7fa2eb700aefa65c3e6277f3931a7fa	MIT AND LGPL-2.0-or-later
+glib	2.88.4-r0	aarch64	glib	d76eb1f5547d1294ea66305d592337d246c5a62e	LGPL-2.1-or-later
+glib-lang	2.88.4-r0	aarch64	glib	d76eb1f5547d1294ea66305d592337d246c5a62e	LGPL-2.1-or-later
+glib-networking	2.80.1-r2	aarch64	glib-networking	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.0-or-later
+glib-networking-lang	2.80.1-r2	aarch64	glib-networking	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.0-or-later
+glib-networking-systemd	2.80.1-r2	aarch64	glib-networking	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.0-or-later
+glslang-libs	1.4.341.0-r0	aarch64	glslang	805ebd1e54659ce36afdb54d3eb38efd072dbf00	BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-2.0 AND GPL-3.0-or-later
+glycin-heif	2.1.5-r0	aarch64	glycin	78ed74f69dc1a13b83b66986968d454e415acf9a	MPL-2.0 OR LGPL-2.0-or-later
+glycin-image-rs	2.1.5-r0	aarch64	glycin	78ed74f69dc1a13b83b66986968d454e415acf9a	MPL-2.0 OR LGPL-2.0-or-later
+glycin-jxl	2.1.5-r0	aarch64	glycin	78ed74f69dc1a13b83b66986968d454e415acf9a	MPL-2.0 OR LGPL-2.0-or-later
+glycin-loaders-all	2.1.5-r0	aarch64	glycin	78ed74f69dc1a13b83b66986968d454e415acf9a	MPL-2.0 OR LGPL-2.0-or-later
+glycin-svg	2.1.5-r0	aarch64	glycin	78ed74f69dc1a13b83b66986968d454e415acf9a	MPL-2.0 OR LGPL-2.0-or-later
+glycin-thumbnailer	2.1.5-r0	aarch64	glycin	78ed74f69dc1a13b83b66986968d454e415acf9a	MPL-2.0 OR LGPL-2.0-or-later
+gmobile	0.7.2-r0	aarch64	gmobile	e5e49f8c66f452b60e74fcec0971cd667d9b81dc	GPL-3.0-only
+gmobile-udev	0.7.2-r0	aarch64	gmobile	e5e49f8c66f452b60e74fcec0971cd667d9b81dc	GPL-3.0-only
+gmp	6.3.0-r4	aarch64	gmp	206e7b39f7884d62a174aba4d33a42454518c1c2	LGPL-3.0-or-later OR GPL-2.0-or-later
+gnome-app-list	3.0-r1	aarch64	gnome-app-list	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.1-or-later
+gnome-autoar	0.4.5-r1	aarch64	gnome-autoar	276916c106d105d0c6190f6797738c060d5df61a	LGPL-2.1-only
+gnome-backgrounds	50.0-r0	aarch64	gnome-backgrounds	927f48a71542b0809f7be1644254039527dd1e9c	GPL-2.0-or-later AND CC-BY-2.0 AND CC-BY-SA-2.0 AND CC-BY-SA-3.0
+gnome-bluetooth	47.2-r0	aarch64	gnome-bluetooth	aa5f85d16ddde8bb77f70c6bbd6571c97580fcf2	GPL-2.0-or-later AND LGPL-2.1-or-later
+gnome-bluetooth-lang	47.2-r0	aarch64	gnome-bluetooth	aa5f85d16ddde8bb77f70c6bbd6571c97580fcf2	GPL-2.0-or-later AND LGPL-2.1-or-later
+gnome-bluetooth-libs	47.2-r0	aarch64	gnome-bluetooth	aa5f85d16ddde8bb77f70c6bbd6571c97580fcf2	GPL-2.0-or-later AND LGPL-2.1-or-later
+gnome-bluetooth-udev	47.2-r0	aarch64	gnome-bluetooth	aa5f85d16ddde8bb77f70c6bbd6571c97580fcf2	GPL-2.0-or-later AND LGPL-2.1-or-later
+gnome-calculator	50.0-r0	aarch64	gnome-calculator	900dbdfaf3108c737d5723d01db4d079fd0901ce	GPL-3.0-or-later
+gnome-calculator-lang	50.0-r0	aarch64	gnome-calculator	900dbdfaf3108c737d5723d01db4d079fd0901ce	GPL-3.0-or-later
+gnome-calendar	50.0-r0	aarch64	gnome-calendar	1cce2de2aa24cc388be52271093b68dfd0a5b462	GPL-3.0-or-later
+gnome-calendar-lang	50.0-r0	aarch64	gnome-calendar	1cce2de2aa24cc388be52271093b68dfd0a5b462	GPL-3.0-or-later
+gnome-clocks	50.0-r0	aarch64	gnome-clocks	207060cb1c015127f6b7f11b1e6bf189d58056ef	GPL-2.0-or-later
+gnome-clocks-lang	50.0-r0	aarch64	gnome-clocks	207060cb1c015127f6b7f11b1e6bf189d58056ef	GPL-2.0-or-later
+gnome-clocks-systemd	122-r0	aarch64	systemd-services	-dirty	BSD-3-Clause
+gnome-console	50.0-r0	aarch64	gnome-console	d499fb65df35c9c3ddea1f9c1314fd81a7b07ba0	GPL-3.0-only
+gnome-console-lang	50.0-r0	aarch64	gnome-console	d499fb65df35c9c3ddea1f9c1314fd81a7b07ba0	GPL-3.0-only
+gnome-contacts	50.0-r0	aarch64	gnome-contacts	0e955239200614a3b06794e020e32c3c16fb903e	GPL-2.0-or-later
+gnome-contacts-lang	50.0-r0	aarch64	gnome-contacts	0e955239200614a3b06794e020e32c3c16fb903e	GPL-2.0-or-later
+gnome-control-center	50.3-r0	aarch64	gnome-control-center	e94b130a7b220527066108d0a335576a25c41dcb	GPL-2.0-or-later
+gnome-control-center-lang	50.3-r0	aarch64	gnome-control-center	e94b130a7b220527066108d0a335576a25c41dcb	GPL-2.0-or-later
+gnome-keyring	999950.0-r1	aarch64	gnome-keyring	-dirty	GPL-2.0-only LGPL-2.0-only
+gnome-keyring-lang	999950.0-r1	aarch64	gnome-keyring	-dirty	GPL-2.0-only LGPL-2.0-only
+gnome-keyring-pam	999950.0-r1	aarch64	gnome-keyring	-dirty	GPL-2.0-only LGPL-2.0-only
+gnome-keyring-systemd	999950.0-r1	aarch64	gnome-keyring	-dirty	GPL-2.0-only LGPL-2.0-only
+gnome-maps	50.2-r0	aarch64	gnome-maps	96f0571ae71ad8c5be54a8617e3861b9dc10cd18	GPL-2.0-or-later
+gnome-maps-lang	50.2-r0	aarch64	gnome-maps	96f0571ae71ad8c5be54a8617e3861b9dc10cd18	GPL-2.0-or-later
+gnome-online-accounts	3.58.1-r0	aarch64	gnome-online-accounts	23c0b6111451a76df7f12b9115e3ef80ced7d7e8	GPL-2.0-or-later
+gnome-online-accounts-lang	3.58.1-r0	aarch64	gnome-online-accounts	23c0b6111451a76df7f12b9115e3ef80ced7d7e8	GPL-2.0-or-later
+gnome-session	999950.1-r0	aarch64	gnome-session	-dirty	GPL-2.0-or-later
+gnome-session-lang	999950.1-r0	aarch64	gnome-session	-dirty	GPL-2.0-or-later
+gnome-session-systemd	999950.1-r0	aarch64	gnome-session	-dirty	GPL-2.0-or-later
+gnome-settings-daemon	50.1-r0	aarch64	gnome-settings-daemon	f736fcb32e65016a3dc0f1731ef6c7464141e33e	GPL-2.0-only AND LGPL-2.1-only
+gnome-settings-daemon-lang	50.1-r0	aarch64	gnome-settings-daemon	f736fcb32e65016a3dc0f1731ef6c7464141e33e	GPL-2.0-only AND LGPL-2.1-only
+gnome-settings-daemon-systemd	50.1-r0	aarch64	gnome-settings-daemon	f736fcb32e65016a3dc0f1731ef6c7464141e33e	GPL-2.0-only AND LGPL-2.1-only
+gnome-settings-daemon-udev	50.1-r0	aarch64	gnome-settings-daemon	f736fcb32e65016a3dc0f1731ef6c7464141e33e	GPL-2.0-only AND LGPL-2.1-only
+gnome-shell-schemas	999950.2-r0	aarch64	gnome-shell	-dirty	GPL-2.0-or-later
+gnome-software	50.3-r0	aarch64	gnome-software	617a3f430b11bae788c978d535ad1da4d1497307	GPL-2.0-or-later
+gnome-software-lang	50.3-r0	aarch64	gnome-software	617a3f430b11bae788c978d535ad1da4d1497307	GPL-2.0-or-later
+gnome-software-lib	50.3-r0	aarch64	gnome-software	617a3f430b11bae788c978d535ad1da4d1497307	GPL-2.0-or-later
+gnome-software-plugin-apk2	0.0.3-r1	aarch64	gnome-software-plugin-apk2	839f74b417a991403a204b3cfa8293f0bf060219	GPL-2.0-or-later
+gnome-software-plugin-flatpak	50.3-r0	aarch64	gnome-software	617a3f430b11bae788c978d535ad1da4d1497307	GPL-2.0-or-later
+gnome-software-systemd	50.3-r0	aarch64	gnome-software	617a3f430b11bae788c978d535ad1da4d1497307	GPL-2.0-or-later
+gnome-text-editor	50.1-r0	aarch64	gnome-text-editor	9fb728c019bf09e1c0eae6fa794fdb620c80bf08	GPL-3.0-or-later
+gnome-text-editor-lang	50.1-r0	aarch64	gnome-text-editor	9fb728c019bf09e1c0eae6fa794fdb620c80bf08	GPL-3.0-or-later
+gnome-user-share	48.3-r0	aarch64	gnome-user-share	6b54b4aa7b6adc5cad0ddfe2bfeecefb08067cb9	GPL-2.0-or-later
+gnome-user-share-lang	48.3-r0	aarch64	gnome-user-share	6b54b4aa7b6adc5cad0ddfe2bfeecefb08067cb9	GPL-2.0-or-later
+gnome-user-share-systemd	48.3-r0	aarch64	gnome-user-share	6b54b4aa7b6adc5cad0ddfe2bfeecefb08067cb9	GPL-2.0-or-later
+gnome-weather	50.0-r0	aarch64	gnome-weather	397c1572d8ab2c98d3c49c877a0a4a90d69e00bd	GPL-2.0-only
+gnome-weather-lang	50.0-r0	aarch64	gnome-weather	397c1572d8ab2c98d3c49c877a0a4a90d69e00bd	GPL-2.0-only
+gnupg-dirmngr	2.4.9-r1	aarch64	gnupg	d71dde667049817d90cb84fe7b1e21630784b52f	GPL-3.0-or-later
+gnupg-gpgconf	2.4.9-r1	aarch64	gnupg	d71dde667049817d90cb84fe7b1e21630784b52f	GPL-3.0-or-later
+gnupg-keyboxd	2.4.9-r1	aarch64	gnupg	d71dde667049817d90cb84fe7b1e21630784b52f	GPL-3.0-or-later
+gnutls	3.8.14-r0	aarch64	gnutls	2ddf7f7a12d7c11b6ced9c174508b9cce9879e32	LGPL-2.1-or-later
+gobject-introspection	1.86.0-r1	aarch64	gobject-introspection	f48701aa97c725aaabe89f85bb040ce56954d0bd	LGPL-2.0-or-later AND GPL-2.0-or-later AND MIT
+gojq	0.12.19-r4	aarch64	gojq	c02e0c037b032adc0301e2027ad0f3a1c0b98a7a	MIT
+gom	0.5.4-r1	aarch64	gom	e6d7ef8d8a1e16791b0eb0f888068bf6409582d1	LGPL-2.1-or-later
+gpg	2.4.9-r1	aarch64	gnupg	d71dde667049817d90cb84fe7b1e21630784b52f	GPL-3.0-or-later
+gpg-agent	2.4.9-r1	aarch64	gnupg	d71dde667049817d90cb84fe7b1e21630784b52f	GPL-3.0-or-later
+gpgme	2.3.1-r0	aarch64	gpgme	722f3eb2cacfe7c445abff1144e6617184d7e974	LGPL-2.1-or-later AND GPL-3.0-or-later
+gpgsm	2.4.9-r1	aarch64	gnupg	d71dde667049817d90cb84fe7b1e21630784b52f	GPL-3.0-or-later
+graphene	1.10.8-r5	aarch64	graphene	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	MIT
+graphite2	1.3.14-r6	aarch64	graphite2	0016c47e531622da02431c8958156d300ba3ec12	LGPL-2.1-or-later OR MPL-1.1
+greetd	0.10.3-r11	aarch64	greetd	5edf592e27af4e1252d2c00f53cf16356aaf4f26	GPL-3.0-only
+greetd-phrog	0.50.0-r2	aarch64	greetd-phrog	6b0aadc8a792d5b53889d7b736c19aa3fc5f761d	GPL-3.0-only
+greetd-phrog-schemas	0.50.0-r2	aarch64	greetd-phrog	6b0aadc8a792d5b53889d7b736c19aa3fc5f761d	GPL-3.0-only
+greetd-phrog-systemd	0.50.0-r2	aarch64	greetd-phrog	6b0aadc8a792d5b53889d7b736c19aa3fc5f761d	GPL-3.0-only
+greetd-systemd	0.10.3-r11	aarch64	greetd	5edf592e27af4e1252d2c00f53cf16356aaf4f26	GPL-3.0-only
+gsettings-desktop-schemas	50.1-r0	aarch64	gsettings-desktop-schemas	131179669e5ce505b216e8a3e2de16f67c98caa7	LGPL-2.0-or-later
+gsettings-desktop-schemas-lang	50.1-r0	aarch64	gsettings-desktop-schemas	131179669e5ce505b216e8a3e2de16f67c98caa7	LGPL-2.0-or-later
+gsm	1.0.23-r0	aarch64	gsm	aa638de6f94994a5d6f56238d52795988df90778	TU-Berlin-2.0
+gsound	1.0.3-r3	aarch64	gsound	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.1-or-later
+gspell	1.14.4-r0	aarch64	gspell	5096e84ddd90092e38118640a17e2e9bbb16640f	LGPL-2.1-or-later
+gspell-lang	1.14.4-r0	aarch64	gspell	5096e84ddd90092e38118640a17e2e9bbb16640f	LGPL-2.1-or-later
+gssdp	1.6.6-r0	aarch64	gssdp	28420f2dfbfa3460d993c2350b1c11afef7b85ba	LGPL-2.1-or-later
+gst-audio-thumbnailer	1.0.0-r0	aarch64	gst-thumbnailers	bb624dd203ea2bd5dd48b6d8df6ea4aac355e810	GPL-3.0-only
+gst-editing-services	1.28.3-r0	aarch64	gst-editing-services	6aa1c224a8ec5f4293f9880ffa06cc856d4ed09f	LGPL-2.0-or-later
+gst-editing-services-pyc	1.28.3-r0	aarch64	gst-editing-services	6aa1c224a8ec5f4293f9880ffa06cc856d4ed09f	LGPL-2.0-or-later
+gst-libav	1.28.3-r0	aarch64	gst-libav	40338013a27bd86cc474626e4071a43395d0031a	GPL-2.0-or-later LGPL-2.0-or-later
+gst-plugin-pipewire	1.6.8-r4	aarch64	pipewire	ad5814b3ee6f1aef1ec86c64c973948d7869511d	MIT
+gst-plugins-bad	1.28.3-r0	aarch64	gst-plugins-bad	3a9f73115455709c59f4d4895c3562fecbb78c59	GPL-2.0-or-later LGPL-2.0-or-later
+gst-plugins-bad-lang	1.28.3-r0	aarch64	gst-plugins-bad	3a9f73115455709c59f4d4895c3562fecbb78c59	GPL-2.0-or-later LGPL-2.0-or-later
+gst-plugins-base	1.28.3-r0	aarch64	gst-plugins-base	5b722a808deeaaf6cb437c7ff6617e2e7adec0d1	GPL-2.0-or-later AND LGPL-2.0-or-later
+gst-plugins-base-lang	1.28.3-r0	aarch64	gst-plugins-base	5b722a808deeaaf6cb437c7ff6617e2e7adec0d1	GPL-2.0-or-later AND LGPL-2.0-or-later
+gst-plugins-good	1.28.3-r0	aarch64	gst-plugins-good	74b7f4d73e1235f6184ca8094b9336cb8b117293	GPL-2.0-or-later LGPL-2.0-or-later
+gst-plugins-good-lang	1.28.3-r0	aarch64	gst-plugins-good	74b7f4d73e1235f6184ca8094b9336cb8b117293	GPL-2.0-or-later LGPL-2.0-or-later
+gst-plugins-rs-dav1d	0.15.2-r0	aarch64	gst-plugins-rs	bebdc38573ea55fb525d000c958a551f942d03b6	MIT AND Apache-2.0 AND MPL-2.0 AND LGPL-2.1-or-later
+gst-plugins-rs-gtk4	0.15.2-r0	aarch64	gst-plugins-rs	bebdc38573ea55fb525d000c958a551f942d03b6	MIT AND Apache-2.0 AND MPL-2.0 AND LGPL-2.1-or-later
+gst-plugins-ugly	1.28.3-r0	aarch64	gst-plugins-ugly	9eb1dd35a7011cfef88c53a17c197ce3fae90e3f	GPL-2.0-or-later LGPL-2.0-or-later
+gst-plugins-ugly-lang	1.28.3-r0	aarch64	gst-plugins-ugly	9eb1dd35a7011cfef88c53a17c197ce3fae90e3f	GPL-2.0-or-later LGPL-2.0-or-later
+gst-thumbnailers	1.0.0-r0	aarch64	gst-thumbnailers	bb624dd203ea2bd5dd48b6d8df6ea4aac355e810	GPL-3.0-only
+gst-video-thumbnailer	1.0.0-r0	aarch64	gst-thumbnailers	bb624dd203ea2bd5dd48b6d8df6ea4aac355e810	GPL-3.0-only
+gstreamer	1.28.3-r0	aarch64	gstreamer	b9a0c60026b2d5cce0b74d5469ea49a2208c4a58	LGPL-2.0-or-later
+gstreamer-lang	1.28.3-r0	aarch64	gstreamer	b9a0c60026b2d5cce0b74d5469ea49a2208c4a58	LGPL-2.0-or-later
+gstreamer-ptp-helper	1.28.3-r0	aarch64	gstreamer	b9a0c60026b2d5cce0b74d5469ea49a2208c4a58	LGPL-2.0-or-later
+gtk+3.0	3.24.52-r0	aarch64	gtk+3.0	81ac3343fbf0ae01ce4105c13ae592294cad8843	LGPL-2.1-or-later
+gtk+3.0-lang	3.24.52-r0	aarch64	gtk+3.0	81ac3343fbf0ae01ce4105c13ae592294cad8843	LGPL-2.1-or-later
+gtk-update-icon-cache	3.24.52-r0	aarch64	gtk+3.0	81ac3343fbf0ae01ce4105c13ae592294cad8843	LGPL-2.1-or-later
+gtk4.0	4.22.4-r0	aarch64	gtk4.0	c697330c5aef79c143b47481cce5e5b7eb1d2b42	LGPL-2.1-or-later
+gtk4.0-lang	4.22.4-r0	aarch64	gtk4.0	c697330c5aef79c143b47481cce5e5b7eb1d2b42	LGPL-2.1-or-later
+gtksourceview5	5.20.0-r0	aarch64	gtksourceview5	a88af7a218ccc7f9a726743b7f75c542967a009d	GPL-2.0-or-later
+gtksourceview5-lang	5.20.0-r0	aarch64	gtksourceview5	a88af7a218ccc7f9a726743b7f75c542967a009d	GPL-2.0-or-later
+gupnp	1.6.10-r0	aarch64	gupnp	ae2e3595c4ba7f15e89ce5d529816db7eb3b1602	LGPL-2.1-or-later
+gupnp-av	0.14.5-r0	aarch64	gupnp-av	6de9336ee488bc954e9ee3f62d7a696d1d061778	LGPL-2.1-or-later
+gupnp-dlna	0.12.0-r1	aarch64	gupnp-dlna	af1c9bcd5a497cf5ccd9fb308480aaa29bd27c33	LGPL-2.1-or-later
+gvfs	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-afc	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-afp	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-archive	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-avahi	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-cdda	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-dav	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-full	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-fuse	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-goa	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-gphoto2	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-lang	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-mtp	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-nfs	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-smb	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gvfs-systemd	1.60.1-r0	aarch64	gvfs	767f3a9c6b41b86bd727372bb0ae7e50bf247464	LGPL-2.0-or-later
+gweather-locations	2026.2-r0	aarch64	gweather-locations	fc1d27a999b312e6dc136fa3852e91581c7b3c43	GPL-2.0-or-later
+gweather-locations-lang	2026.2-r0	aarch64	gweather-locations	fc1d27a999b312e6dc136fa3852e91581c7b3c43	GPL-2.0-or-later
+harfbuzz	13.2.1-r0	aarch64	harfbuzz	0e23da21a00fc68f2e5ddc352354a9d11d12ee24	MIT
+harfbuzz-icu	13.2.1-r0	aarch64	harfbuzz	0e23da21a00fc68f2e5ddc352354a9d11d12ee24	MIT
+harfbuzz-subset	13.2.1-r0	aarch64	harfbuzz	0e23da21a00fc68f2e5ddc352354a9d11d12ee24	MIT
+haveged	1.9.21-r0	aarch64	haveged	8b21d4bf892eb846cb67c57617be72075029ca31	GPL-3.0-or-later
+hdparm	9.65-r2	aarch64	hdparm	84a227baf001b6e0208e3352b294e4d7a40e93de	BSD-2-Clause OR GPL-2.0-only
+heimdal-libs	7.8.0-r5	aarch64	heimdal	de5eeae31578f5a1bb1435d21b7afb3d458bf420	BSD-3-Clause
+hexdump	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	BSD-4-Clause-UC
+hicolor-icon-theme	0.18-r0	aarch64	hicolor-icon-theme	0d5b763d2fa803e7d71b4d2272a138842e4966fa	GPL-2.0-or-later
+hidapi	0.15.0-r0	aarch64	hidapi	a255ed0fa9f4570e9356934632439e3dd03b3e5b	GPL-3.0-only OR BSD-3-Clause
+hkdm	0.3.2-r0	aarch64	hkdm	46f9d913b13b6b8d22d09cf4a8fff0287419bc9b	GPL-3.0-only
+hkdm-systemd	0.3.2-r0	aarch64	hkdm	46f9d913b13b6b8d22d09cf4a8fff0287419bc9b	GPL-3.0-only
+hunspell-en-us	2020.12.07-r4	aarch64	hunspell-en	ad7f441a1b07a6e51fadd495b96790f67b459565	custom
+hwdata	0.408-r0	aarch64	hwdata	6f27b0b36ae7a3874f59cedf8c361b4016ee30ac	GPL-2.0-or-later OR XFree86-1.1
+hwdata-net	0.408-r0	aarch64	hwdata	6f27b0b36ae7a3874f59cedf8c361b4016ee30ac	GPL-2.0-or-later OR XFree86-1.1
+hwdata-pci	0.408-r0	aarch64	hwdata	6f27b0b36ae7a3874f59cedf8c361b4016ee30ac	GPL-2.0-or-later OR XFree86-1.1
+hwdata-pnp	0.408-r0	aarch64	hwdata	6f27b0b36ae7a3874f59cedf8c361b4016ee30ac	GPL-2.0-or-later OR XFree86-1.1
+hwdata-usb	0.408-r0	aarch64	hwdata	6f27b0b36ae7a3874f59cedf8c361b4016ee30ac	GPL-2.0-or-later OR XFree86-1.1
+hwloc	2.12.2-r0	aarch64	hwloc	f2a27e57078cab586b58041de66d1d909b13911d	BSD-3-Clause
+hyphen	2.8.8-r3	aarch64	hyphen	3994b45b6a9e37fd106a57e0f7ab05c2fc04d2d5	GPL-2.0-or-later LGPL-2.0-or-later MPL-1.1
+ibus	1.5.35-r0	aarch64	ibus	83de1c1b2310ca8206d6d31653d75c4f7c46d85d	LGPL-2.1-or-later
+ibus-gtk3	1.5.35-r0	aarch64	ibus	83de1c1b2310ca8206d6d31653d75c4f7c46d85d	LGPL-2.1-or-later
+ibus-gtk4	1.5.35-r0	aarch64	ibus	83de1c1b2310ca8206d6d31653d75c4f7c46d85d	LGPL-2.1-or-later
+ibus-lang	1.5.35-r0	aarch64	ibus	83de1c1b2310ca8206d6d31653d75c4f7c46d85d	LGPL-2.1-or-later
+ibus-pyc	1.5.35-r0	aarch64	ibus	83de1c1b2310ca8206d6d31653d75c4f7c46d85d	LGPL-2.1-or-later
+icu-data-en	78.1-r0	aarch64	icu	6755fdb21483ba250d374c3244f0f48bc63447e2	ICU
+icu-libs	78.1-r0	aarch64	icu	6755fdb21483ba250d374c3244f0f48bc63447e2	ICU
+iio-sensor-proxy	3.9-r2	aarch64	iio-sensor-proxy	5e69b3dafcf7b7ebab9026c0690b9c2f255b1cd1	GPL-2.0-or-later
+iio-sensor-proxy-systemd	3.9-r2	aarch64	iio-sensor-proxy	5e69b3dafcf7b7ebab9026c0690b9c2f255b1cd1	GPL-2.0-or-later
+iio-sensor-proxy-udev	3.9-r2	aarch64	iio-sensor-proxy	5e69b3dafcf7b7ebab9026c0690b9c2f255b1cd1	GPL-2.0-or-later
+imath	3.2.2-r1	aarch64	imath	ba80e98e4c18b25ca0d02269b2248abc4f039a10	BSD-3-Clause
+inih	62-r0	aarch64	inih	f62350e037a6e8cc2e4f21bd918862859b6169fd	BSD-3-Clause
+inih-inireader	62-r0	aarch64	inih	f62350e037a6e8cc2e4f21bd918862859b6169fd	BSD-3-Clause
+iskey	1-r2	aarch64	iskey	-dirty	GPL-2.0
+iso-codes	4.20.1-r0	aarch64	iso-codes	3a49dfeacdd77c88349f55632e5f14195bd16cd5	LGPL-2.1-or-later
+iso-codes-lang	4.20.1-r0	aarch64	iso-codes	3a49dfeacdd77c88349f55632e5f14195bd16cd5	LGPL-2.1-or-later
+jack	1.9.22-r4	aarch64	jack	f55d8d2dd5f289f1b8c5f069f00c830666d5625d	GPL-2.0-or-later
+jansson	2.15.0-r0	aarch64	jansson	88919740865a31680e7f1c4cb568dfd7a87e9f08	MIT
+json-c	0.18-r1	aarch64	json-c	8e0faa63c91abd41feb359ce5fe4299a88a57ef1	MIT
+json-glib	1.10.8-r0	aarch64	json-glib	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.1-or-later
+json-glib-lang	1.10.8-r0	aarch64	json-glib	2941f70a86453446dd4b7c66c09f9aea5aa7c402	LGPL-2.1-or-later
+kbd	2.8.0-r0	aarch64	kbd	8b9313df10ed04f8840a6437d3187341a1cbdaa5	GPL-2.0-or-later
+kbd-misc	2.8.0-r0	aarch64	kbd	8b9313df10ed04f8840a6437d3187341a1cbdaa5	GPL-2.0-or-later
+keyutils	1.6.3-r4	aarch64	keyutils	8bac74716d06c84627ab02d101fd9d2bafd0a34c	GPL-2.0-or-later AND LGPL-2.0-or-later
+keyutils-libs	1.6.3-r4	aarch64	keyutils	8bac74716d06c84627ab02d101fd9d2bafd0a34c	GPL-2.0-or-later AND LGPL-2.0-or-later
+kmod	34.2-r1	aarch64	kmod	206e7b39f7884d62a174aba4d33a42454518c1c2	GPL-2.0-or-later
+kmod-libs	34.2-r1	aarch64	kmod	206e7b39f7884d62a174aba4d33a42454518c1c2	LGPL-2.1-or-later
+krb5-conf	1.0-r2	aarch64	krb5-conf	4a46b2cb955e25fd6d6f913794d35bc6d876aea9	MIT
+krb5-libs	1.22.4-r0	aarch64	krb5	7b9e5436b766118ff171909b4f3be78d4feb58ab	MIT
+lame-libs	3.100-r5	aarch64	lame	ffd76e0bae9921b604c4d3fab6e236e6c7b4039a	LGPL-2.0-or-later
+lang	0.1-r2	aarch64	lang	8bac74716d06c84627ab02d101fd9d2bafd0a34c	GPL-2.0-only
+lcms2	2.19-r0	aarch64	lcms2	b103184b887bd33a5672484a96704363084b2901	MIT
+ldb	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+less	702-r0	aarch64	less	58c8a1ed3dcfa0680c6ad25e2edd6512bcb0ff93	GPL-3.0-or-later OR BSD-2-Clause
+libSvtAv1Enc	4.1.0-r0	aarch64	svt-av1	a75bcf7a688f62f2576d62a1ecfa3a1a67df6e3b	BSD-3-Clause-Clear
+libaccountsservice	999923.13.9-r0	aarch64	accountsservice	-dirty	GPL-3.0-or-later
+libadwaita	1.9.2-r0	aarch64	libadwaita	02a4b71e1b777e514e4215b26843d86f8b0f4fb6	LGPL-2.1-or-later
+libadwaita-lang	1.9.2-r0	aarch64	libadwaita	02a4b71e1b777e514e4215b26843d86f8b0f4fb6	LGPL-2.1-or-later
+libapk	3.0.12-r0	aarch64	apk-tools	73569f2a42a87e75f6b6c78ac0531680e1272188	GPL-2.0-only
+libapparmor	4.1.7-r1	aarch64	apparmor	17d54557fbb2a14001f618e406180fe545e287ec	GPL-2.0-or-later
+libarchive	3.8.11-r0	aarch64	libarchive	931582d4d89b89606f5dbecc5d3824efcd2fb8a1	BSD-2-Clause AND BSD-3-Clause AND Public-Domain
+libass	0.17.4-r1	aarch64	libass	18b069a4afa2e455d2e4fe5e5bc7565855c09f96	ISC
+libassuan	3.0.2-r0	aarch64	libassuan	dc3fc2d94931a406ff0810e5fb276e289d771d99	LGPL-2.1-or-later
+libasyncns	0.8-r5	aarch64	libasyncns	a9e2a2dc46f377eb25884f7fea9834492de7f518	LGPL-2.0-or-later
+libatasmart	0.19-r4	aarch64	libatasmart	66c5c73000ac3bcb005e252f9dcc7cd840847edc	LGPL-2.1-or-later
+libatk-1.0	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+libatk-bridge-2.0	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+libauth-samba	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+libavc1394	0.5.4-r3	aarch64	libavc1394	6867e384dbfbd0b8efadbca989e9778190e89496	GPL-2.0-or-later LGPL-2.0-or-later
+libavif	1.4.1-r0	aarch64	libavif	7c091e42619c47958002c5de53dd7f02dd4c83ac	BSD-2-Clause
+libblkid	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	LGPL-2.1-or-later
+libblockdev	3.4.0-r1	aarch64	libblockdev	bb42d5c65a7e3b0312d76dce2babe65cf664845b	LGPL-2.1-or-later
+libbluray	1.4.0-r0	aarch64	libbluray	7d7242f055a0d08650c36930a6a361366426c3b0	LGPL-2.1-or-later
+libbpf	1.7.0-r1	aarch64	libbpf	4e52d88ee66dfb8d4fa39818b4dc9c3325bbfe06	LGPL-2.1-only OR BSD-2-Clause
+libbsd	0.12.2-r0	aarch64	libbsd	02365e78d654a7beb23fd35d7d69f4a649009ede	BSD-3-Clause
+libbytesize	2.12-r1	aarch64	libbytesize	7e317a56dcb73220146364471fd24ab4749d82c5	LGPL-2.1-or-later
+libbytesize-lang	2.12-r1	aarch64	libbytesize	7e317a56dcb73220146364471fd24ab4749d82c5	LGPL-2.1-or-later
+libbz2	1.0.8-r6	aarch64	bzip2	33283848034c9885d984c8e8697c645c57324938	bzip2-1.0.6
+libcaca	0.99_beta20-r5	aarch64	libcaca	176fb8daf23f55c7d9b479e49cce26461ef0ab8f	WTFPL
+libcamera	99990.7.1-r0	aarch64	libcamera	-dirty	LGPL-2.1-or-later AND GPL-2.0-or-later
+libcamera-ipa	99990.7.1-r0	aarch64	libcamera	-dirty	LGPL-2.1-or-later AND GPL-2.0-or-later
+libcanberra	0.30-r12	aarch64	libcanberra	bbbd9f6db61180d55bdd725c97b7cd15f3efb202	LGPL-2.1-or-later
+libcanberra-gstreamer	0.30-r12	aarch64	libcanberra	bbbd9f6db61180d55bdd725c97b7cd15f3efb202	LGPL-2.1-or-later
+libcanberra-gtk3	0.30-r12	aarch64	libcanberra	bbbd9f6db61180d55bdd725c97b7cd15f3efb202	LGPL-2.1-or-later
+libcanberra-pulse	0.30-r12	aarch64	libcanberra	bbbd9f6db61180d55bdd725c97b7cd15f3efb202	LGPL-2.1-or-later
+libcap-getcap	2.78-r0	aarch64	libcap	0c35848136c4c16a1b1672cb812efa88fffef1c2	BSD-3-Clause OR GPL-2.0-only
+libcap-ng	0.8.5-r2	aarch64	libcap-ng	5218322ff9abeee315a9a19f9be7a1440f89d042	GPL-2.0-or-later AND LGPL-2.1-or-later
+libcap-setcap	2.78-r0	aarch64	libcap	0c35848136c4c16a1b1672cb812efa88fffef1c2	BSD-3-Clause OR GPL-2.0-only
+libcap-utils	2.78-r0	aarch64	libcap	0c35848136c4c16a1b1672cb812efa88fffef1c2	BSD-3-Clause OR GPL-2.0-only
+libcap2	2.78-r0	aarch64	libcap	0c35848136c4c16a1b1672cb812efa88fffef1c2	BSD-3-Clause OR GPL-2.0-only
+libcbor	0.13.0-r0	aarch64	libcbor	4c2c3ed5a28b29590474baffbedc0e1c9ec6fae9	MIT
+libcdio	2.3.0-r0	aarch64	libcdio	bca1e6ac02e2780a3ce8fbd9b8dc97d69c2efb10	GPL-3.0-or-later
+libcdio-paranoia	10.2.2.0.2_git20260227-r0	aarch64	libcdio-paranoia	10c1499ee4419bc4a50f5b5a269e9473e5bee7dd	GPL-2.0-or-later AND LGPL-2.0-or-later
+libcloudproviders	0.4.0-r0	aarch64	libcloudproviders	e994d0195e2f94ba07aeaed2422d362349da2b6c	LGPL-3.0-or-later
+libcmatrix	0.0.4-r0	aarch64	libcmatrix	e78f12fcaa0b36743b03d4c6f8ad1833dff264e0	LGPL-2.1-or-later
+libcolord	1.4.8-r4	aarch64	colord	a7c11fb75debe853e13fc2f6599506a001365611	GPL-2.0-or-later
+libcom_err	1.47.4-r0	aarch64	e2fsprogs	8683a6972cb245fbbdb535dad6435a9930bb9374	GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT
+libcrypto3	3.5.10-r0	aarch64	openssl	cfb6d6707229d0229667025f983ba271d3c02bec	Apache-2.0
+libcurl	8.23.0-r0	aarch64	curl	c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce	curl
+libdaemon	0.14-r6	aarch64	libdaemon	f8d62aa6b1bf91ade408013dde5995156561903c	MIT
+libdav1d	1.5.3-r0	aarch64	dav1d	6a13170ddff8fdf27712aa7d0e5437aa2407ff56	BSD-2-Clause
+libdbusmenu-glib	16.04.0-r6	aarch64	libdbusmenu-glib	80739e9ec0682399ed55876d26966ea77d6242fb	GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+libdbusmenu-gtk3	16.04.0-r6	aarch64	libdbusmenu-glib	80739e9ec0682399ed55876d26966ea77d6242fb	GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+libdc1394	2.2.7-r0	aarch64	libdc1394	6867e384dbfbd0b8efadbca989e9778190e89496	LGPL-2.1-or-later
+libde265	1.1.3-r0	aarch64	libde265	c91a404808a54ac43837f3e459595fb868d5d6e1	LGPL-3.0-or-later
+libdeflate	1.25-r0	aarch64	libdeflate	8bb1666230b293a8b2e27408be4731194b57a4ee	MIT
+libdisplay-info	0.3.0-r0	aarch64	libdisplay-info	5c472425b8443bb2d7ee40589f4b3365496eb747	MIT
+libdovi	3.3.2-r0	aarch64	libdovi	80739e9ec0682399ed55876d26966ea77d6242fb	MIT
+libdrm	2.4.134-r0	aarch64	libdrm	2015800769b781bef45917b668d10bffe2ac538f	MIT
+libdv	1.0.0-r8	aarch64	libdv	6867e384dbfbd0b8efadbca989e9778190e89496	LGPL-2.0-or-later
+libdvdcss	1.4.3-r0	aarch64	libdvdcss	3add37f3a9a86b35717f2cf7187158d28b328c2b	GPL-2.0-or-later
+libdvdnav	6.1.1-r1	aarch64	libdvdnav	be0f852b928313f12250ef38f4f68e62f73308cc	GPL-2.0-or-later
+libdvdread	6.1.3-r2	aarch64	libdvdread	4f8157b2e125ac222cade929bb25bda16305fefc	GPL-2.0-or-later
+libdw	0.195-r0	aarch64	elfutils	8f13294206888f3dd44ed74a8eb3dd9934499e81	GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )
+libeconf	0.8.3-r0	aarch64	libeconf	62db33049768522f381410614d59c7d732f72c3a	MIT
+libedit	20260508.3.1-r1	aarch64	libedit	7c805161e588c028cdee3f19f500849fb2c75d42	BSD-3-Clause
+libeditorconfig	0.12.11-r0	aarch64	editorconfig	38b5ddec1e6910d1cfcd7a5bc144b86f9004378b	BSD-2-Clause
+libelf	0.195-r0	aarch64	elfutils	8f13294206888f3dd44ed74a8eb3dd9934499e81	GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )
+libelogind	255.24-r0	aarch64	elogind	f7e4c2c1ed47d57461b9cb50cd11cc2bc8168ad3	GPL-2.0-or-later LGPL-2.1-or-later
+libepoxy	1.5.10-r1	aarch64	libepoxy	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	MIT
+libevdev	1.13.6-r0	aarch64	libevdev	2af4dd0082956420a61fe680bb3da04034e67e34	MIT
+libevent	2.1.13-r0	aarch64	libevent	7c5a7049c5779d87b9b4fa1c7d416056f7e30298	BSD-3-Clause
+libexif	0.6.26-r0	aarch64	libexif	a23b258858b29698b59c0f7b09cef0df1f8345dc	LGPL-2.0-or-later
+libexpat	2.11.0-r0	aarch64	expat	e3335f476c69ffe92817447e265ce2f18323e4ae	MIT
+libfdisk	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	LGPL-2.1-or-later
+libffi	3.8.3-r0	aarch64	libffi	45a0d26f95d0df04a333893536665219275ad52f	MIT
+libfido2	1.16.0-r4	aarch64	libfido2	6031470f4d713c6ffa6c02c3dead996996cf13a9	BSD-2-Clause
+libfido2-udev	1.16.0-r4	aarch64	libfido2	6031470f4d713c6ffa6c02c3dead996996cf13a9	BSD-2-Clause
+libflac	1.4.3-r2	aarch64	flac	253ee9b07f7696cc02f7dda9df81793e506a6c2d	BSD-3-Clause AND GPL-2.0-or-later
+libfontenc	1.1.10-r0	aarch64	libfontenc	3e53bd76bd7f05f1bc160f31a3055253e2572660	MIT
+libformw	6.6_p20260516-r0	aarch64	ncurses	2cee8a7328d061418336ad327b512d96bcd7bc5e	X11
+libfprint	1.94.9-r1	aarch64	libfprint	7831ef13a9d4ad46cbf4962aa573f81225e8220d	LGPL-2.1-or-later
+libfprint-udev	1.94.9-r1	aarch64	libfprint	7831ef13a9d4ad46cbf4962aa573f81225e8220d	LGPL-2.1-or-later
+libfreeaptx	0.2.2-r0	aarch64	libfreeaptx	dda0b5a100ff8cb4bd50d64de0fc75157b33ca48	LGPL-2.1-or-later
+libftdi1	1.5-r5	aarch64	libftdi1	6a33eae24cde8b04f2916b432167dd07d4101c8e	LGPL-2.1-or-later AND GPL-2.0-only
+libftdi1-udev	1.5-r5	aarch64	libftdi1	6a33eae24cde8b04f2916b432167dd07d4101c8e	LGPL-2.1-or-later AND GPL-2.0-only
+libfyaml	0.9.5-r1	aarch64	libfyaml	3fd230f49885791cccc2c8b072a4205f4ea20883	MIT
+libgcc	15.2.0-r5	aarch64	gcc	423a8ad043d07f2c7546c8ec3e2b0384cda360ae	GPL-2.0-or-later AND LGPL-2.1-or-later
+libgcrypt	1.12.2-r0	aarch64	libgcrypt	0ae860b01c54e362509a5b1354f3dd2369b9dffc	LGPL-2.1-or-later AND GPL-2.0-or-later
+libgee	0.20.8-r1	aarch64	libgee	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.1-or-later
+libgfortran	15.2.0-r5	aarch64	gcc	423a8ad043d07f2c7546c8ec3e2b0384cda360ae	GPL-2.0-or-later AND LGPL-2.1-or-later
+libglycin	2.1.5-r0	aarch64	libglycin	ce376ccfea45bbc2bede2c6646f170c477c383c1	MPL-2.0 OR LGPL-2.0-or-later
+libglycin-gtk4	2.1.5-r0	aarch64	libglycin-gtk4	4e6cebab96fa1d749ad97d06f68756a266dc8fae	MPL-2.0 OR LGPL-2.0-or-later
+libgnome-bg-4	999944.5-r0	aarch64	gnome-desktop	-dirty	GPL-2.0-or-later AND LGPL-2.1-or-later
+libgnome-desktop-3	999944.5-r0	aarch64	gnome-desktop	-dirty	GPL-2.0-or-later AND LGPL-2.1-or-later
+libgnome-desktop-4	999944.5-r0	aarch64	gnome-desktop	-dirty	GPL-2.0-or-later AND LGPL-2.1-or-later
+libgomp	15.2.0-r5	aarch64	gcc	423a8ad043d07f2c7546c8ec3e2b0384cda360ae	GPL-2.0-or-later AND LGPL-2.1-or-later
+libgpg-error	1.61-r0	aarch64	libgpg-error	8caf2102b9e8f0d9189cc11ad1069060d8a10f53	GPL-2.0-or-later AND LGPL-2.1-or-later
+libgphoto2	2.5.33-r1	aarch64	libgphoto2	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	LGPL-2.1-or-later
+libgphoto2-udev	2.5.33-r1	aarch64	libgphoto2	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	LGPL-2.1-or-later
+libgsf	1.14.58-r0	aarch64	libgsf	61b0c26700e1b15408be8b6cb56eb8998e6f4929	LGPL-2.1-only
+libgsf-lang	1.14.58-r0	aarch64	libgsf	61b0c26700e1b15408be8b6cb56eb8998e6f4929	LGPL-2.1-only
+libgtop	2.41.3-r1	aarch64	libgtop	6313b174fa1e738932aebfc3caea2a24b0a5970e	LGPL-2.1-or-later
+libgtop-lang	2.41.3-r1	aarch64	libgtop	6313b174fa1e738932aebfc3caea2a24b0a5970e	LGPL-2.1-or-later
+libgudev	238-r1	aarch64	libgudev	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.1-or-later
+libgusb	0.4.9-r1	aarch64	libgusb	485a588713bef3f5766842121aba78282220b01f	LGPL-2.1-or-later
+libgweather4	4.6.0-r0	aarch64	libgweather4	cde6d7ca31cc8f68c3c04a9a1088e7b9db021cbe	LGPL-2.1-or-later
+libgweather4-lang	4.6.0-r0	aarch64	libgweather4	cde6d7ca31cc8f68c3c04a9a1088e7b9db021cbe	LGPL-2.1-or-later
+libhandy1	1.8.3-r0	aarch64	libhandy1	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.0-or-later
+libhandy1-lang	1.8.3-r0	aarch64	libhandy1	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.0-or-later
+libheif	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-aom	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-dav1d	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-ffmpeg	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-jpeg	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-libde265	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-openh264	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-openjpeg	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-rav1e	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-svtenc	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-x264	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libheif-x265	1.23.7-r0	aarch64	libheif	1e0f09ea95199c8eee2d2965cd900c7caf0ce831	LGPL-3.0-or-later
+libhunspell	1.7.3-r0	aarch64	hunspell	88fe9d7d1000629d4fe6548ca4e1bfea2e333218	GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1
+libhwy	1.3.0-r0	aarch64	highway	880de784cce25ae5d10a1b63b05e8c30f6d1b61a	Apache-2.0
+libical	3.0.20-r1	aarch64	libical	6d66ec17fd088cad0ccb815ed1a6c748e0e45ab3	LGPL-2.1-only OR MPL-2.0
+libice	1.1.2-r0	aarch64	libice	d4941e833167c30aa1172e6d8420d084698254ab	X11
+libidn	1.43-r0	aarch64	libidn	cb3663f52a4034257b812f68bb6e143e2bb77eb2	LGPL-2.1-or-later
+libidn2	2.3.8-r0	aarch64	libidn2	8240e09aa2fdd8f9979b2016be082273965aff0c	GPL-2.0-or-later OR LGPL-3.0-or-later
+libiec61883	1.2.0-r4	aarch64	libiec61883	6867e384dbfbd0b8efadbca989e9778190e89496	LGPL-2.1-or-later
+libimobiledevice	1.4.0-r0	aarch64	libimobiledevice	c3b29c905c069938f05eb07394d3abeb9942a0ff	LGPL-2.1-or-later
+libimobiledevice-glue	1.3.2-r0	aarch64	libimobiledevice-glue	26d57a5bb8ab5e8331e79f21f5ddcf224a4945a5	LGPL-2.1-or-later
+libinput-libs	1.31.3-r0	aarch64	libinput	3241f28bdb5504c76850ce79362f9f38d44d4fa6	MIT
+libinput-udev	1.31.3-r0	aarch64	libinput	3241f28bdb5504c76850ce79362f9f38d44d4fa6	MIT
+libintl	1.0-r0	aarch64	gettext	a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391	LGPL-2.1-or-later
+libjcat	0.2.3-r2	aarch64	libjcat	05628e9db7d0fd279ce5aea644b3dae0f976e73e	LGPL-2.1-or-later
+libjpeg-turbo	3.1.3-r0	aarch64	libjpeg-turbo	5fe6bebf850fc964a8525c81548397c39cb6f7cd	BSD-3-Clause AND IJG AND Zlib
+libjxl	0.11.2-r1	aarch64	libjxl	9ec8d4495d91ae682e932d82d9b1218aaff453e0	Apache-2.0
+libksba	1.7.0-r0	aarch64	libksba	a753c0e07020a12107aaf290e8e9b02e149f6666	LGPL-3.0-only AND GPL-2.0-only AND GPL-3.0-only
+liblastlog2	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	BSD-2-Clause
+libldac	2.0.2.3-r1	aarch64	libldac	a7ec97e438d943083c5e7ffb0c7a20b546c60d31	Apache-2.0
+libldap	2.6.15-r0	aarch64	openldap	dff61c85c6c68e2c5fb8abac65f0dd97d4ad8763	OLDAP-2.8
+libltdl	2.6.0-r1	aarch64	libtool	21b05914806e37e3e9de9d1e5a037fc688cbebd6	LGPL-2.0-or-later AND GPL-2.0-or-later
+libmagic	5.47-r2	aarch64	file	a05d36fa86411cd0ce86d756f818e525d0eee1c3	BSD-2-Clause
+libmanette	0.2.12-r0	aarch64	libmanette	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.1-or-later
+libmbim	1.34.0-r1	aarch64	libmbim	fe23dc0458c5ddb03514e2cb75f3c5e8fa919115	GPL-2.0-or-later AND LGPL-2.1-or-later
+libmbim-udev	1.34.0-r1	aarch64	libmbim	fe23dc0458c5ddb03514e2cb75f3c5e8fa919115	GPL-2.0-or-later AND LGPL-2.1-or-later
+libmd	1.2.0-r0	aarch64	libmd	87b78bc6890645c317d3167bdbb0187502d0cda9	BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain
+libmediaart	1.9.7-r1	aarch64	libmediaart	624117f2905d88a8553a3a995838676593e0c7c1	LGPL-2.1-or-later
+libmenuw	6.6_p20260516-r0	aarch64	ncurses	2cee8a7328d061418336ad327b512d96bcd7bc5e	X11
+libmm-glib	1.25.95_git20260527-r1	aarch64	modemmanager	c17ec2f14e8e3e294abca534fb4b34a62c80fd30	GPL-2.0-or-later AND LGPL-2.1-or-later
+libmnl	1.0.5-r2	aarch64	libmnl	fc95c59998285564fbcb0bfb2443898c62e10171	LGPL-2.1-or-later
+libmodplug	0.8.9.0-r3	aarch64	libmodplug	33283848034c9885d984c8e8697c645c57324938	custom
+libmount	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	LGPL-2.1-or-later
+libmtp	1.1.22-r1	aarch64	libmtp	5be57b896a8a47457d5a481e64fdbe06a06bac15	LGPL-2.0-or-later
+libmtp-udev	1.1.22-r1	aarch64	libmtp	5be57b896a8a47457d5a481e64fdbe06a06bac15	LGPL-2.0-or-later
+libncursesw	6.6_p20260516-r0	aarch64	ncurses	2cee8a7328d061418336ad327b512d96bcd7bc5e	X11
+libndp	1.9-r1	aarch64	libndp	00406a9c697d88f531962cb63e5343488a959b93	LGPL-2.1-or-later
+libnfs	5.0.3-r0	aarch64	libnfs	0a43dd3bc53273045cb94d1ebd7a8816e94c9d76	LGPL-2.1-or-later
+libnftnl	1.3.1-r0	aarch64	libnftnl	80fae26950fd406b1645cfa15aa6eba0b850ecef	GPL-2.0-or-later
+libnl3	3.11.0-r0	aarch64	libnl3	4084996615c2a6601e26eedde99e3ae66e7d6ab7	LGPL-2.1-or-later
+libnm	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+libnma-common	1.10.6-r4	aarch64	libnma	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.1-or-later
+libnma-gtk4	1.10.6-r4	aarch64	libnma	c97799aa548f601eb43cfd276ba52f1a9da85d48	LGPL-2.1-or-later
+libnotify	0.8.8-r0	aarch64	libnotify	25517fad2ccae8578a3adceddc305d9718913ab9	LGPL-2.1-or-later
+libnvme	1.16.2-r0	aarch64	libnvme	a8b6bd75a8683403a6b772b39f7d562dee27d840	LGPL-2.1-or-later
+libogg	1.3.6-r0	aarch64	libogg	c17e8cd839de47006a648ae64294616569946b3f	BSD-3-Clause
+libomemo	0.8.1-r0	aarch64	libomemo	44ce39a091100c59a3bd90df6c0312d302be3171	MIT
+libopencv_core	4.12.0-r7	aarch64	opencv	297ee291edcac9ed01bc8a33a6fe1d0d99e03586	Apache-2.0
+libopencv_features2d	4.12.0-r7	aarch64	opencv	297ee291edcac9ed01bc8a33a6fe1d0d99e03586	Apache-2.0
+libopencv_flann	4.12.0-r7	aarch64	opencv	297ee291edcac9ed01bc8a33a6fe1d0d99e03586	Apache-2.0
+libopencv_imgproc	4.12.0-r7	aarch64	opencv	297ee291edcac9ed01bc8a33a6fe1d0d99e03586	Apache-2.0
+libopenmpt	0.8.10-r0	aarch64	libopenmpt	58a88f3b7c7e5c38176ddb290e34b33a01fff748	BSD-3-Clause
+libosinfo	1.12.0-r0	aarch64	libosinfo	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.0-or-later
+libosinfo-lang	1.12.0-r0	aarch64	libosinfo	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.0-or-later
+libpanelw	6.6_p20260516-r0	aarch64	ncurses	2cee8a7328d061418336ad327b512d96bcd7bc5e	X11
+libpciaccess	0.19-r0	aarch64	libpciaccess	d5de88aad8098d25c1b9e53d4ca5e6ff6c90e234	X11
+libpeas2	2.2.0-r2	aarch64	libpeas2	4082f8b00c507a808cd54480cf0c3ad41d6f9fe8	LGPL-2.1-or-later
+libpeas2-lang	2.2.0-r2	aarch64	libpeas2	4082f8b00c507a808cd54480cf0c3ad41d6f9fe8	LGPL-2.1-or-later
+libphonenumber	9.0.32-r0	aarch64	libphonenumber	b0cb881834d16868ae4c24e632cd6092386be6f2	Apache-2.0
+libphosh	99990.55.0-r3	aarch64	phosh	-dirty	GPL-3.0-only
+libpisp	1.5.0-r0	aarch64	libpisp	06dcfbef45b43580db1a0ad37a4c76087d3c18a4	BSD-2-Clause
+libplacebo	7.360.1-r0	aarch64	libplacebo	ce0bd206278044a400beea5ebc757fa9988712a8	LGPL-2.1-or-later
+libplist	2.7.0-r1	aarch64	libplist	72946efb83c838351806fc2ff8f08e4b958a8a02	GPL-2.0-or-later AND LGPL-2.1-or-later
+libpng	1.6.59-r0	aarch64	libpng	8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b	Libpng
+libportal	0.9.1-r10	aarch64	libportal	a2b7707a6af0f85d0972f69566312cf1f245ffc3	LGPL-3.0-or-later
+libportal-gtk4	0.9.1-r10	aarch64	libportal	a2b7707a6af0f85d0972f69566312cf1f245ffc3	LGPL-3.0-or-later
+libprotobuf	31.1-r1	aarch64	protobuf	376203ab3c643835e4a1e5e0de31076e8a429b37	BSD-3-Clause
+libprotobuf-lite	31.1-r1	aarch64	protobuf	376203ab3c643835e4a1e5e0de31076e8a429b37	BSD-3-Clause
+libprotoc	31.1-r1	aarch64	protobuf	376203ab3c643835e4a1e5e0de31076e8a429b37	BSD-3-Clause
+libproxy	0.5.12-r0	aarch64	libproxy	851c5e6677e09a71066d12f6585699453fd3d245	LGPL-2.0-or-later
+libpsl	0.21.5-r3	aarch64	libpsl	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	MIT
+libpulse	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+libpulse-mainloop-glib	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+libpurple	2.14.14-r0	aarch64	pidgin	f8ff738539ede1cb6516214b1d4522c4a6cd49e6	GPL-2.0-or-later
+libpwquality	1.4.5-r6	aarch64	libpwquality	edcbd2cf71534ecf3230a154da3dad25fcc369ac	BSD-3-Clause
+libpwquality-lang	1.4.5-r6	aarch64	libpwquality	edcbd2cf71534ecf3230a154da3dad25fcc369ac	BSD-3-Clause
+libqmi	1.38.0_git20260414-r0	aarch64	libqmi	4506dd91d3dc3cb2002cd2bcade6487a87809f4c	GPL-2.0-or-later AND LGPL-2.1-or-later
+libqrencode	4.1.1-r3	aarch64	libqrencode	8a658ab8b9cce9bb9194a558afa19bed43df0118	LGPL-2.1-or-later
+libqrtr-glib	1.4.0-r0	aarch64	libqrtr-glib	2e7f17adb91f65d9dd620f699e46d59de744fd93	LGPL-2.1-or-later
+libraw1394	2.1.2-r5	aarch64	libraw1394	4f8157b2e125ac222cade929bb25bda16305fefc	LGPL-2.1-or-later
+librist	0.2.15-r0	aarch64	librist	d9adfca901be95a0c4203f2770ee9730b47db3a6	BSD-2-Clause
+librsvg	2.62.3-r0	aarch64	librsvg	c760246e855451fa4c2a2d77c1938ce51d9d1c77	LGPL-2.1-or-later
+librtmp	2.4_git20190330-r5	aarch64	rtmpdump	a96a8227c86de32ad8f0c600abcf7d3469a8ff88	GPL-2.0-or-later
+libsamplerate	0.2.2-r3	aarch64	libsamplerate	33283848034c9885d984c8e8697c645c57324938	BSD-2-Clause
+libsasl	2.1.28-r9	aarch64	cyrus-sasl	fac808c0fddf93e8980ec1f55972e6f69b78ba6f	BSD-3-Clause-Attribution AND BSD-4-Clause
+libseat	0.9.3-r0	aarch64	seatd	493aed10300970781e9df821a418b91cf3aa6af2	MIT
+libseccomp	2.6.2-r0	aarch64	libseccomp	a5e691a7a99db6e621b1e45e37021167eca028ed	LGPL-2.1-or-later
+libsecret	0.21.7-r0	aarch64	libsecret	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.1-or-later
+libsecret-lang	0.21.7-r0	aarch64	libsecret	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.1-or-later
+libselinux	3.10-r1	aarch64	libselinux	215273e1b5cfe31b90c643ddd09f311cce026d3a	Public-Domain
+libsharpyuv	1.6.0-r0	aarch64	libwebp	af8b48fabd19b69b00f5efe192f461896a38cf74	BSD-3-Clause
+libshout	2.4.6-r4	aarch64	libshout	2bd4bf529a3f2bbf9719a02adc858c3073515291	GPL-2.0-only
+libshumate	1.6.2-r0	aarch64	libshumate	9c6cae1e192ef8cc888827a52a3db319baa0cbfa	LGPL-2.1-or-later
+libshumate-lang	1.6.2-r0	aarch64	libshumate	9c6cae1e192ef8cc888827a52a3db319baa0cbfa	LGPL-2.1-or-later
+libsignal-protocol-c	2.3.3-r3	aarch64	libsignal-protocol-c	1d3309e8b216ba0ad47070eac7ebf97876d2252e	GPL-3.0-only
+libsixel	1.10.5-r0	aarch64	libsixel	e87270af5dd0ac66f9c8ff209f09094ea133f6c4	MIT
+libsm	1.2.6-r0	aarch64	libsm	4eaa957537767ad0344894ad0e609068b26bf85d	MIT
+libsmartcols	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	LGPL-2.1-or-later
+libsmbclient	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+libsndfile	1.2.2-r2	aarch64	libsndfile	3acdcc403bf369664fa1f448972400bc9e79cb98	LGPL-2.1-or-later
+libsodium	1.0.22-r0	aarch64	libsodium	43738991b7e88248fb76a2009103a27e0b52b2ee	ISC
+libsoup3	3.6.6-r0	aarch64	libsoup3	6ac0d65df9dcb0c66d5ba608f73e36586059762e	LGPL-2.0-or-later
+libsoup3-lang	3.6.6-r0	aarch64	libsoup3	6ac0d65df9dcb0c66d5ba608f73e36586059762e	LGPL-2.0-or-later
+libspelling	0.4.10-r0	aarch64	libspelling	09f4815e24e1a7de27554ec4e787c81447aec870	LGPL-2.1-or-later
+libspelling-lang	0.4.10-r0	aarch64	libspelling	09f4815e24e1a7de27554ec4e787c81447aec870	LGPL-2.1-or-later
+libsrt	1.5.3-r1	aarch64	libsrt	2d9f0a6490c47e67a952cab2584fb5ae0531094f	MPL-2.0
+libsrtp	2.7.0-r0	aarch64	libsrtp	49d5e530d0a021d96900b50de673d87b748a0dfd	BSD-3-Clause
+libssc	0.4.3-r0	aarch64	libssc	31df693bc25d2ce14b7ca171d9499738abfb4c50	GPL-3.0-or-later
+libssc-pyc	0.4.3-r0	aarch64	libssc	31df693bc25d2ce14b7ca171d9499738abfb4c50	GPL-3.0-or-later
+libssh	0.12.2-r0	aarch64	libssh	16037a8794a4aab8a46dbf64ef11a9c5f6ce4d4a	LGPL-2.1-or-later BSD-2-Clause
+libssl3	3.5.10-r0	aarch64	openssl	cfb6d6707229d0229667025f983ba271d3c02bec	Apache-2.0
+libstdc++	15.2.0-r5	aarch64	gcc	423a8ad043d07f2c7546c8ec3e2b0384cda360ae	GPL-2.0-or-later AND LGPL-2.1-or-later
+libstemmer	2.2.0-r0	aarch64	snowball	ae1167526869d2cbb13460e9418db7a26e23ce0d	BSD-3-Clause
+libtag	2.2.1-r0	aarch64	taglib	7c95d685415bb367508db28c6af781eea79fba4e	LGPL-2.1-only OR MPL-1.1
+libtasn1	4.21.0-r0	aarch64	libtasn1	771f180774aa0d9d3783d7f4eb9e3788c615658b	LGPL-2.1-or-later
+libtheora	1.2.0-r1	aarch64	libtheora	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	BSD-3-Clause
+libtinysparql	3.11.1-r0	aarch64	tinysparql	e8aa346ca99075dd6852d8ea2b2b9b9c388895bc	GPL-2.0-or-later
+libtirpc-conf	1.3.5-r1	aarch64	libtirpc	4519a8c0bafdd843397d13a9146c906ff64a6c2f	BSD-3-Clause
+libtirpc-nokrb	1.3.5-r1	aarch64	libtirpc	4519a8c0bafdd843397d13a9146c906ff64a6c2f	BSD-3-Clause
+libucontext	1.5.1-r0	aarch64	libucontext	a141eb73d03406651da092ec035ebb2fe89abe9b	ISC
+libudfread	1.2.0-r1	aarch64	libudfread	5c9b8291bfb31116907f54dad1c7e03fec51eddb	LGPL-2.1-or-later
+libunibreak	6.1-r0	aarch64	libunibreak	80739e9ec0682399ed55876d26966ea77d6242fb	Zlib
+libunistring	1.4.2-r0	aarch64	libunistring	30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c	GPL-2.0-or-later OR LGPL-3.0-or-later
+libunwind	1.8.3-r0	aarch64	libunwind	1789f1e1e73cb18ef6050b7cbb544fc5cfcd65be	MIT
+libusb	1.0.30-r0	aarch64	libusb	01432283613d87d80efdd9f78362a4c58c895439	LGPL-2.1-or-later
+libusbmuxd	2.1.1-r0	aarch64	libusbmuxd	ea1e8731e92e6a067391891aa2da6ae4876a08df	LGPL-2.1-or-later
+libuuid	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	BSD-3-Clause
+libuv	1.52.1-r0	aarch64	libuv	8d19451845edceeab46dad1dbb903e55f5b918d5	MIT
+libva	2.23.0-r0	aarch64	libva	217e378f7609433dab89ca791cf5dd01f59a5667	MIT
+libvdpau	1.5-r4	aarch64	libvdpau	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	MIT
+libverto	0.3.2-r2	aarch64	libverto	84a227baf001b6e0208e3352b294e4d7a40e93de	MIT
+libvorbis	1.3.7-r2	aarch64	libvorbis	fc95c59998285564fbcb0bfb2443898c62e10171	BSD-3-Clause
+libvpx	1.15.2-r1	aarch64	libvpx	c4a9322622d7178e31e297af8edd72c1410ad044	BSD-3-Clause
+libwacom	2.17.0-r1	aarch64	libwacom	b6c2cc073518062c4e98c7c137063b2469d21fab	MIT
+libwacom-udev	2.17.0-r1	aarch64	libwacom	b6c2cc073518062c4e98c7c137063b2469d21fab	MIT
+libwbclient	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+libwebp	1.6.0-r0	aarch64	libwebp	af8b48fabd19b69b00f5efe192f461896a38cf74	BSD-3-Clause
+libwebpdemux	1.6.0-r0	aarch64	libwebp	af8b48fabd19b69b00f5efe192f461896a38cf74	BSD-3-Clause
+libwebpmux	1.6.0-r0	aarch64	libwebp	af8b48fabd19b69b00f5efe192f461896a38cf74	BSD-3-Clause
+libwoff2common	1.0.2-r4	aarch64	woff2	80739e9ec0682399ed55876d26966ea77d6242fb	GPL-3.0-or-later
+libwoff2enc	1.0.2-r4	aarch64	woff2	80739e9ec0682399ed55876d26966ea77d6242fb	GPL-3.0-or-later
+libx11	1.8.14-r0	aarch64	libx11	e129d974905f6cf078e41390b58241a73519f572	X11
+libxau	1.0.12-r0	aarch64	libxau	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	MIT
+libxcb	1.17.0-r2	aarch64	libxcb	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	MIT
+libxcomposite	0.4.7-r0	aarch64	libxcomposite	c0827d5370257f42994fa6711c985015efdf9037	MIT
+libxcursor	1.2.3-r0	aarch64	libxcursor	1d6d12ed6f5cc1fc2e382d0bdc6fc90712745e8a	MIT
+libxcvt	0.1.3-r0	aarch64	libxcvt	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	custom
+libxdamage	1.1.7-r0	aarch64	libxdamage	5ef54777a8564f6c7515d1e0b04883cbd11ffa32	MIT
+libxdmcp	1.1.5-r1	aarch64	libxdmcp	614e9166706cec427fc3d907b8d981390a42e088	MIT
+libxext	1.3.7-r0	aarch64	libxext	4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942	MIT
+libxfixes	6.0.2-r0	aarch64	libxfixes	9d33b3af389f39ad78c80e3274aaf5adbbdb8150	MIT
+libxfont2	2.0.10-r0	aarch64	libxfont2	b37d58b902854b6b88d816c7df82f5ebbc1e4fe0	MIT
+libxft	2.3.9-r0	aarch64	libxft	9a4062b0f278b43370faa58195206c5ef94e7899	MIT
+libxi	1.8.4-r0	aarch64	libxi	d7f98a7160b7857b74d67d052ae0cc56c833a90c	MIT AND X11
+libxinerama	1.1.6-r0	aarch64	libxinerama	4b83e9a57e623461c4173c3cf261045b7f225b44	MIT
+libxkbcommon	1.13.1-r0	aarch64	libxkbcommon	76aa0b70442b4172a6770da5875b1bcbe38f3965	MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation
+libxkbcommon-x11	1.13.1-r0	aarch64	libxkbcommon	76aa0b70442b4172a6770da5875b1bcbe38f3965	MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation
+libxkbfile	1.2.0-r0	aarch64	libxkbfile	4caf66685895cb1db7bfdfc9f63c1dbf726712fd	MIT
+libxml2	2.13.9-r5	aarch64	libxml2	ec25eb188b4f924b346a39bbb40c15c5d384459f	MIT
+libxml2-utils	2.13.9-r5	aarch64	libxml2	ec25eb188b4f924b346a39bbb40c15c5d384459f	MIT
+libxmlb	0.3.27-r0	aarch64	libxmlb	ebb42b61da25be90819922d8341222f7ceec2110	LGPL-2.1-or-later
+libxmu	1.3.1-r0	aarch64	libxmu	6975763371783f76ea45b6a55d224ca72b73d090	MIT
+libxpresent	1.0.2-r0	aarch64	libxpresent	98ac3e31d3e99c79ecb358e6e56d59e7fe7d2ac6	MIT
+libxrandr	1.5.5-r0	aarch64	libxrandr	4a608248a9e09710a60f3d9027f19a14a5971dac	MIT
+libxrender	0.9.13-r0	aarch64	libxrender	5ccdccc7a1dbc47bea804a77db56dfecf31b10ad	MIT
+libxscrnsaver	1.2.5-r0	aarch64	libxscrnsaver	7af1732d369eb26a4588f1f4945a105b113937a3	MIT
+libxshmfence	1.3.3-r0	aarch64	libxshmfence	8bac74716d06c84627ab02d101fd9d2bafd0a34c	MIT
+libxslt	1.1.43-r4	aarch64	libxslt	e85ecba78539486bd0a685963ca5da3e1652fbd0	X11
+libxt	1.3.1-r0	aarch64	libxt	60222ebeadec75e483e49194130c6963d0fcbf75	MIT
+libxtst	1.2.6-r0	aarch64	libxtst	9b53c2882fa653cbe6c1df82ac18a7b7f511aa06	MIT
+libxv	1.0.13-r0	aarch64	libxv	9ce32dfd15fa7aa84849ad3f5ec8e8044ac93b07	MIT
+libxxf86vm	1.1.7-r0	aarch64	libxxf86vm	ac89fbb35d37756385378e461847c2b0a61613dd	MIT
+libyuv	0.0.1928-r0	aarch64	libyuv	6d055fa770a2fbbd807ee496c4dc8c69d00fbee4	BSD-3-Clause
+libzbar	0.23.93-r2	aarch64	zbar	f3b3b20c95cbbcaf4f81fd1d083352a541c597fa	LGPL-2.0-or-later
+libzmq	4.3.5-r2	aarch64	zeromq	03fe9a0a61940d07592e897e7a5983e2c7d91fff	MPL-2.0
+lilv-libs	0.24.26-r1	aarch64	lilv	d70e64dd3579040a499625eddc453a5380df31f8	ISC
+linux-pam	1.7.1-r2	aarch64	linux-pam	b30bac94ff81d73cc5038f795cf60d82c2497a93	BSD-3-Clause
+linux-pam-systemd	1.7.1-r2	aarch64	linux-pam	b30bac94ff81d73cc5038f795cf60d82c2497a93	BSD-3-Clause
+linux-postmarketos-qcom-msm8953	7.3.9_rc1-r0	aarch64			GPL-2.0-only
+lk2nd-msm8953	22.0-r0	aarch64	lk2nd	-dirty	MIT AND BSD-3-Clause AND GPL-2.0-only
+llvm22-libs	22.1.3-r1	aarch64	llvm22	7d10bc6cb2ec4d1202cc140ecc753d3200d84fc2	Apache-2.0
+lm-sensors-libs	3.6.0-r5	aarch64	lm-sensors	736f51d295eb3e934f768a0ed0dcefe1d69753d1	LGPL-2.1-or-later AND GPL-2.0-or-later
+lmdb	0.9.35-r0	aarch64	lmdb	231c77559d5aacbe78b7b385f2645836fcf4ea45	OLDAP-2.8
+localsearch	3.11.1-r0	aarch64	localsearch	13428a1e8b8d22d8f136d53a15041c5b41383160	GPL-2.0-or-later
+localsearch-lang	3.11.1-r0	aarch64	localsearch	13428a1e8b8d22d8f136d53a15041c5b41383160	GPL-2.0-or-later
+localsearch-systemd	3.11.1-r0	aarch64	localsearch	13428a1e8b8d22d8f136d53a15041c5b41383160	GPL-2.0-or-later
+logger	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	BSD-4-Clause-UC
+losetup	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+loupe	50.0-r0	aarch64	loupe	28717a0bd7e9784b601ecf2a4a0e688dc0f5251f	GPL-3.0-or-later
+loupe-lang	50.0-r0	aarch64	loupe	28717a0bd7e9784b601ecf2a4a0e688dc0f5251f	GPL-3.0-or-later
+lsblk	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+lscpu	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+lua5.4-libs	5.4.8-r0	aarch64	lua5.4	51396ae87f96ef4c5ca1f85a058eca0ebebb48be	MIT
+luajit	2.1_p20251030-r0	aarch64	luajit	3d4f2edabc7cca3a16b88a2d3795f584ae40aff5	MIT
+lz4	1.10.0-r1	aarch64	lz4	1f16962f34234a77fab0f4651459c4381b4a0cd6	BSD-2-Clause AND GPL-2.0-or-later
+lz4-libs	1.10.0-r1	aarch64	lz4	1f16962f34234a77fab0f4651459c4381b4a0cd6	BSD-2-Clause AND GPL-2.0-or-later
+lzo	2.10-r5	aarch64	lzo	03fe9a0a61940d07592e897e7a5983e2c7d91fff	GPL-2.0-or-later
+malcontent-libs	0.14.0-r0	aarch64	malcontent	8d69c8cc11f4170016834fb8c9f5577b516118c1	LGPL-2.1-or-later
+mbedtls3	3.6.8-r0	aarch64	mbedtls3	6080c9a477494fecff4193db24e78d13c7a0d135	Apache-2.0 OR GPL-2.0-or-later
+mcookie	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	Public-Domain
+merge-usr	1.0.3_git20260218-r0	aarch64	merge-usr	ae8135838ff02b71172806492d78392922749c0b	GPL-2.0-or-later
+mesa	26.1.6-r0	aarch64	mesa	b94e73658216f4e91c701bfdeb420e6874910a74	MIT AND SGI-B-2.0 AND BSL-1.0
+mesa-dri-gallium	26.1.6-r0	aarch64	mesa	b94e73658216f4e91c701bfdeb420e6874910a74	MIT AND SGI-B-2.0 AND BSL-1.0
+mesa-egl	26.1.6-r0	aarch64	mesa	b94e73658216f4e91c701bfdeb420e6874910a74	MIT AND SGI-B-2.0 AND BSL-1.0
+mesa-gbm	26.1.6-r0	aarch64	mesa	b94e73658216f4e91c701bfdeb420e6874910a74	MIT AND SGI-B-2.0 AND BSL-1.0
+mesa-gl	26.1.6-r0	aarch64	mesa	b94e73658216f4e91c701bfdeb420e6874910a74	MIT AND SGI-B-2.0 AND BSL-1.0
+mesa-gles	26.1.6-r0	aarch64	mesa	b94e73658216f4e91c701bfdeb420e6874910a74	MIT AND SGI-B-2.0 AND BSL-1.0
+mkbootimg-osm0sis	2021.08.06-r1	aarch64	mkbootimg-osm0sis	-dirty	Apache-2.0
+mkfontscale	1.2.4-r0	aarch64	mkfontscale	e4301c788920ece9e1cd96dfa9d0ea6e7875e755	MIT
+mmsd-tng	2.6.4-r25	aarch64	mmsd-tng	7967e5fdbe549156807b3aa3982cef3d999f82d8	GPL-2.0-only
+mmsd-tng-systemd	2.6.4-r25	aarch64	mmsd-tng	7967e5fdbe549156807b3aa3982cef3d999f82d8	GPL-2.0-only
+mobile-broadband-provider-info	20251101-r1	aarch64	mobile-broadband-provider-info	542c1d4b2bdebb381b6017b5045e1c430525fee6	CC-PDDC
+mobile-config-firefox	5.4.1-r0	aarch64	mobile-config-firefox	71a0b0e576b4ea0d9bbc3f6854d976a620f9bbee	GPL-3.0-or-later
+mod_dnssd	0.6-r1	aarch64	mod_dnssd	bc99bc778a42cb820f1d9f08027e9d4729e91927	Apache-2.0
+modemmanager	1.25.95_git20260527-r1	aarch64	modemmanager	c17ec2f14e8e3e294abca534fb4b34a62c80fd30	GPL-2.0-or-later AND LGPL-2.1-or-later
+modemmanager-lang	1.25.95_git20260527-r1	aarch64	modemmanager	c17ec2f14e8e3e294abca534fb4b34a62c80fd30	GPL-2.0-or-later AND LGPL-2.1-or-later
+modemmanager-systemd	1.25.95_git20260527-r1	aarch64	modemmanager	c17ec2f14e8e3e294abca534fb4b34a62c80fd30	GPL-2.0-or-later AND LGPL-2.1-or-later
+modemmanager-udev	1.25.95_git20260527-r1	aarch64	modemmanager	c17ec2f14e8e3e294abca534fb4b34a62c80fd30	GPL-2.0-or-later AND LGPL-2.1-or-later
+mount	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain
+mozjs	140.17.0-r0	aarch64	mozjs	80372a06d400900ae48cdb911ece26be2cae57f4	MPL-2.0
+mpc1	1.3.1-r1	aarch64	mpc1	84a227baf001b6e0208e3352b294e4d7a40e93de	LGPL-3.0-or-later
+mpdecimal	4.0.1-r0	aarch64	mpdecimal	c0519b85456e9b838e3142e1d233aab0b433b476	BSD-2-Clause
+mpfr4	4.2.2-r0	aarch64	mpfr4	011955c827a3e7545ea82225e1f20c6a06617c7a	LGPL-3.0-or-later
+mpg123-libs	1.33.5-r0	aarch64	mpg123	017919108b432743fd6862fb290980809c9cf60f	LGPL-2.1-only
+mpv	0.41.0-r2	aarch64	mpv	58165463f1a19bd4c0bbe70e461460a4981822ae	GPL-2.0-or-later
+msgraph	0.3.4-r0	aarch64	msgraph	3b6de3a742479941d8d6ddba09c4a0921c183066	LGPL-3.0-or-later
+msm-firmware-loader	1.8.0-r2	aarch64	msm-firmware-loader	-dirty	MIT
+msm-firmware-loader-systemd	1.8.0-r2	aarch64	msm-firmware-loader	-dirty	MIT
+msm-modem-uim-selection	13-r1	aarch64	msm-modem	323eed651902526b7a342e3f90f1d458305976dc	GPL-3.0-or-later
+msm-modem-uim-selection-systemd	13-r1	aarch64	msm-modem	323eed651902526b7a342e3f90f1d458305976dc	GPL-3.0-or-later
+mtdev	1.1.7-r0	aarch64	mtdev	6867e384dbfbd0b8efadbca989e9778190e89496	MIT
+musl	1.2.6-r3	aarch64	musl	8f79d39391b46d6dbf1800fb68b8212a21d5ee2e	MIT
+musl-fts	1.2.7-r7	aarch64	musl-fts	4e8cdf57b4b8e4d2ce691447ea0dc2fcf7c4e281	BSD-3-Clause
+musl-locales	0.1.0-r1	aarch64	musl-locales	9d08c5ee0a6eebc55988bd2973d34d7e4b22fbcc	LGPL-3.0-only
+musl-locales-lang	0.1.0-r1	aarch64	musl-locales	9d08c5ee0a6eebc55988bd2973d34d7e4b22fbcc	MIT
+musl-utils	1.2.6-r3	aarch64	musl	8f79d39391b46d6dbf1800fb68b8212a21d5ee2e	MIT AND BSD-2-Clause AND GPL-2.0-or-later
+mutter-schemas	999950.2-r0	aarch64	mutter	-dirty	GPL-2.0-or-later
+mxml	3.3.1-r0	aarch64	mxml	f3eacdfc95792239ca353e29b48cfe0c0f0a3957	Apache-2.0
+nautilus	50.1-r0	aarch64	nautilus	207b02ab33ef136ef7809874ff87247220ee7a3b	GPL-2.0-or-later
+nautilus-lang	50.1-r0	aarch64	nautilus	207b02ab33ef136ef7809874ff87247220ee7a3b	GPL-2.0-or-later
+ncurses-terminfo-base	6.6_p20260516-r0	aarch64	ncurses	2cee8a7328d061418336ad327b512d96bcd7bc5e	X11
+ndctl-libs	80-r1	aarch64	ndctl	0a96d24b16d66af7d36e0c91969a634a717ed8bf	GPL-2.0-only AND LGPL-2.1-only
+neon	0.36.0-r0	aarch64	neon	932473be5945fbbc94d2932d0d9408a142e6aaf7	LGPL-2.0-or-later
+nettle	3.10.2-r0	aarch64	nettle	bf898e6d067c1c0ecc0f5ff39c79fc893399acd8	GPL-2.0-or-later OR LGPL-3.0-or-later
+networkmanager	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-bluetooth	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-cli	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-dnsmasq	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-lang	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-systemd	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-tui	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-wifi	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+networkmanager-wwan	99991.52.2-r1	aarch64	networkmanager	-dirty	GPL-2.0-or-later
+newt	0.52.25-r1	aarch64	newt	003f2e072d794d33c8234a236e1d5f3fae28fce9	LGPL-2.0-only
+newt-lang	0.52.25-r1	aarch64	newt	003f2e072d794d33c8234a236e1d5f3fae28fce9	LGPL-2.0-only
+nftables	1.1.6-r1	aarch64	nftables	e0326a8ae770e02742daadffe8a8e64d8290ce06	GPL-2.0-or-later
+nftables-systemd	1.1.6-r1	aarch64	nftables	e0326a8ae770e02742daadffe8a8e64d8290ce06	GPL-2.0-or-later
+nghttp2-libs	1.70.0-r0	aarch64	nghttp2	d5a34efc88bbe8d18737fda28125071c4aef8517	MIT
+npth	1.8-r0	aarch64	npth	bf86ff2a6bc3bc18850fada852dc3653434f2d41	LGPL-2.0-or-later
+nspr	4.38.2-r0	aarch64	nspr	4e10628e0ece580cd8f88bec18b55ddbd0be249a	MPL-2.0
+nss	3.133-r0	aarch64	nss	44c2406adf5fc57ec177dadd295b897743b7a8eb	MPL-2.0
+numactl	2.0.19-r0	aarch64	numactl	ac972e48bfad3673dd72e92890f04ffd879215be	LGPL-2.1-only
+obex-capabilities	0.2.1-r9	aarch64	obex-capabilities	f6bc0a8dbcfdee6970ab771e52841024de70a0e3	GPL-3.0-or-later
+obex-capabilities-pyc	0.2.1-r9	aarch64	obex-capabilities	f6bc0a8dbcfdee6970ab771e52841024de70a0e3	GPL-3.0-or-later
+obexd-enhanced	5.86-r1	aarch64	obexd-enhanced	945c4dc518f893f0c0ee9ab10923f11cf9e8021f	GPL-2.0-or-later
+olm	3.2.16-r2	aarch64	olm	82cf7682a505a2b17c2f0647f6dd05352286c842	Apache-2.0
+onetbb	2022.3.0-r1	aarch64	onetbb	93c512833293af9cefcbd6cf246ec3a365134765	GPL-2.0-only
+openal-soft-libs	1.25.2-r0	aarch64	openal-soft	095a01c525c5b68543ae82ffa1a4ec4c94d987d2	LGPL-2.0-or-later
+openblas	0.3.30-r2	aarch64	openblas	2999d76115d643bfc87ed25f3e241b7d7f3f27f1	BSD-3-Clause
+opencore-amr	0.1.6-r1	aarch64	opencore-amr	2477b2996cfc5d8908d04db97bf2cd876da39e22	Apache-2.0
+openexr-libiex	3.4.15-r0	aarch64	openexr	75e07796e3e41455a6ec7575766d5f03fb38df53	BSD-3-Clause
+openexr-libilmthread	3.4.15-r0	aarch64	openexr	75e07796e3e41455a6ec7575766d5f03fb38df53	BSD-3-Clause
+openexr-libopenexr	3.4.15-r0	aarch64	openexr	75e07796e3e41455a6ec7575766d5f03fb38df53	BSD-3-Clause
+openexr-libopenexrcore	3.4.15-r0	aarch64	openexr	75e07796e3e41455a6ec7575766d5f03fb38df53	BSD-3-Clause
+openh264	2.6.0-r0	aarch64	openh264	3e3fa0ef3b551ddcd1db850617252696ef8b092a	BSD-2-Clause
+openjpeg	2.5.4-r2	aarch64	openjpeg	b6d19fe5cb62ff83b899e224cd2408868fc21e5e	BSD-2-Clause
+openssh-keygen	10.3_p1-r2	aarch64	openssh	384e25e6bd1f2e7b30095900e48b570d46953510	SSH-OpenSSH
+openssh-nftrules	10.3_p1-r2	aarch64	openssh	384e25e6bd1f2e7b30095900e48b570d46953510	SSH-OpenSSH
+openssh-server-common	10.3_p1-r2	aarch64	openssh	384e25e6bd1f2e7b30095900e48b570d46953510	SSH-OpenSSH
+openssh-server-pam	10.3_p1-r2	aarch64	openssh	384e25e6bd1f2e7b30095900e48b570d46953510	SSH-OpenSSH
+openssh-server-pam-systemd	122-r0	aarch64	systemd-services	-dirty	BSD-3-Clause
+opus	1.6.1-r0	aarch64	opus	6664b23b1c7a2d0887ff2cb0edc93fccb1474c8b	BSD-3-Clause
+orc	0.4.41-r0	aarch64	orc	35fe4add84d7a6b772d1780cc3e3d7b4ab337bd3	BSD-2-Clause
+osinfo-db	20251212-r1	aarch64	osinfo-db	44667c4488ee927e97b4a48da1f5a97dd20ce703	LGPL-2.0-or-later
+ostree	2025.7-r1	aarch64	ostree	34ecdac2b99b3520c96e821645115a26dab45af6	LGPL-2.0-or-later
+p11-kit	0.26.2-r0	aarch64	p11-kit	922ca1ffc9cc326f7d95b093b365e31da5cba1a9	BSD-3-Clause
+pango	1.57.1-r0	aarch64	pango	18857621f16b29e66140dace710d0ad4016d9a90	LGPL-2.1-or-later
+papers	50.2-r0	aarch64	papers	218ffbe2478226425806b63ccae1dcb44b6a925b	GPL-2.0-or-later
+papers-lang	50.2-r0	aarch64	papers	218ffbe2478226425806b63ccae1dcb44b6a925b	GPL-2.0-or-later
+papers-libs	50.2-r0	aarch64	papers	218ffbe2478226425806b63ccae1dcb44b6a925b	GPL-2.0-or-later
+papers-nautilus	50.2-r0	aarch64	papers	218ffbe2478226425806b63ccae1dcb44b6a925b	GPL-2.0-or-later
+parted	3.7-r0	aarch64	parted	e98b87fc087ad8a95585b3b00045cfc7e0972e92	GPL-3.0-or-later
+partx	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+pciutils-libs	3.15.0-r0	aarch64	pciutils	6f2cdac966e30da20250e59cb11b899fbc03a957	GPL-2.0-or-later
+pcre2	10.49-r0	aarch64	pcre2	3d497cbb3217749c4fb85f90f3b6f7908b0c1f95	BSD-3-Clause
+pcsc-lite-libs	2.4.0-r4	aarch64	pcsc-lite	8f98e20b3b5b924d266d168b453e0a8467849572	BSD-3-Clause AND BSD-2-Clause AND ISC
+phoc	0.55.1-r0	aarch64	phoc	c5e2a9a9f1ea60acbe8ed29f28578477773d9be1	GPL-3.0-only
+phoc-lang	0.55.1-r0	aarch64	phoc	c5e2a9a9f1ea60acbe8ed29f28578477773d9be1	GPL-3.0-only
+phoc-schemas	0.55.1-r0	aarch64	phoc	c5e2a9a9f1ea60acbe8ed29f28578477773d9be1	GPL-3.0-only
+phosh	99990.55.0-r3	aarch64	phosh	-dirty	GPL-3.0-only
+phosh-lang	99990.55.0-r3	aarch64	phosh	-dirty	GPL-3.0-only
+phosh-mobile-settings	0.55.0-r0	aarch64	phosh-mobile-settings	5856b3e11b9257f382b1505ef1d215a18ed8990e	GPL-3.0-or-later
+phosh-mobile-settings-lang	0.55.0-r0	aarch64	phosh-mobile-settings	5856b3e11b9257f382b1505ef1d215a18ed8990e	GPL-3.0-or-later
+phosh-mobile-settings-libs	0.55.0-r0	aarch64	phosh-mobile-settings	5856b3e11b9257f382b1505ef1d215a18ed8990e	GPL-3.0-or-later
+phosh-portalsconf	99990.55.0-r3	aarch64	phosh	-dirty	GPL-3.0-only
+phosh-schemas	99990.55.0-r3	aarch64	phosh	-dirty	GPL-3.0-only
+phosh-systemd	99990.55.0-r3	aarch64	phosh	-dirty	GPL-3.0-only
+phosh-tour	0.55.0-r0	aarch64	phosh-tour	eb0d2e8caa122419705fa7f49197f74e663a0bd0	GPL-3.0-or-later
+phosh-tour-lang	0.55.0-r0	aarch64	phosh-tour	eb0d2e8caa122419705fa7f49197f74e663a0bd0	GPL-3.0-or-later
+phosh-tour-systemd	0.55.0-r0	aarch64	phosh-tour	eb0d2e8caa122419705fa7f49197f74e663a0bd0	GPL-3.0-or-later
+phosh-wallpapers	0.55.0-r0	aarch64	phosh-wallpapers	616357d695f4f07fefb5ac4c69d0d58c3541e1f4	GPL-3.0-or-later AND CC-BY-SA-4.0 AND CC0-1.0
+pinentry	1.3.2-r0	aarch64	pinentry	0c05b7bd82c7560340de5c02bf96db417366b697	GPL-2.0-or-later
+pipewire	1.6.8-r4	aarch64	pipewire	ad5814b3ee6f1aef1ec86c64c973948d7869511d	MIT
+pipewire-lang	1.6.8-r4	aarch64	pipewire	ad5814b3ee6f1aef1ec86c64c973948d7869511d	MIT
+pipewire-libs	1.6.8-r4	aarch64	pipewire	ad5814b3ee6f1aef1ec86c64c973948d7869511d	MIT AND LGPL-2.1-or-later
+pipewire-spa-libcamera	0-r0	aarch64	pipewire-dummy-subpackages	-dirty	MIT
+pipewire-systemd	1.6.8-r4	aarch64	pipewire	ad5814b3ee6f1aef1ec86c64c973948d7869511d	MIT
+pipewire-udev	1.6.8-r4	aarch64	pipewire	ad5814b3ee6f1aef1ec86c64c973948d7869511d	MIT
+pipewire-webrtc	0-r0	aarch64	pipewire-dummy-subpackages	-dirty	MIT
+pixman	0.46.4-r0	aarch64	pixman	9337ac809a431f004386ea3e279e3d55f770e7d3	MIT
+pkgconf	2.5.1-r0	aarch64	pkgconf	c6f80aa8e59c70d19e2d556c526f151656058536	ISC
+plymouth	26.134.222-r1	aarch64	plymouth	aa6094808ac6c3aa0fbf8d5fa8b8bc195ff86d69	GPL-2.0-or-later
+plymouth-drm	26.134.222-r1	aarch64	plymouth	aa6094808ac6c3aa0fbf8d5fa8b8bc195ff86d69	GPL-2.0-or-later
+plymouth-lang	26.134.222-r1	aarch64	plymouth	aa6094808ac6c3aa0fbf8d5fa8b8bc195ff86d69	GPL-2.0-or-later
+plymouth-systemd	26.134.222-r1	aarch64	plymouth	aa6094808ac6c3aa0fbf8d5fa8b8bc195ff86d69	GPL-2.0-or-later
+polkit	9999127-r2	aarch64	polkit	-dirty	GPL-2.0-or-later
+polkit-lang	9999127-r2	aarch64	polkit	-dirty	GPL-2.0-or-later
+polkit-libs	9999127-r2	aarch64	polkit	-dirty	GPL-2.0-or-later
+polkit-systemd	9999127-r2	aarch64	polkit	-dirty	GPL-2.0-or-later
+poppler	25.12.0-r1	aarch64	poppler	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	GPL-2.0-or-later
+poppler-glib	25.12.0-r1	aarch64	poppler	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	GPL-2.0-or-later
+popt	1.19-r4	aarch64	popt	d3abe30d43524bed75a29a3006e703ab51836548	MIT
+postmarketos-artwork-icons	26.06-r0	aarch64	postmarketos-artwork	-dirty	CC-BY-SA-4.0
+postmarketos-artwork-wallpapers	26.06-r0	aarch64	postmarketos-artwork	-dirty	CC-BY-SA-4.0
+postmarketos-artwork-wallpapers-gnome	26.06-r0	aarch64	postmarketos-artwork	-dirty	CC-BY-SA-4.0
+postmarketos-base	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-base-apk	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-base-mesa	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-base-nftables	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-base-nofde	62-r0	aarch64	postmarketos-base-nofde	-dirty	GPL-3.0-or-later
+postmarketos-base-ssh	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-base-sudo-rs	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-base-systemd	77-r0	aarch64	postmarketos-base-systemd	-dirty	GPL-3.0-or-later
+postmarketos-base-ui	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-audio	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-audio-backend-pulseaudio	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-flatpak	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-flatpak-systemd	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-gnome	12-r0	aarch64	postmarketos-base-ui-gnome	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-gnome-mobile	1-r2	aarch64	postmarketos-base-ui-gnome-mobile	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-modemmanager	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-modemmanager-systemd	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-networkmanager	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-networkmanager-usb-tethering	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-qt-tweaks	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-qt-wayland	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-base-ui-wifi-wpa_supplicant	51-r0	aarch64	postmarketos-base-ui	-dirty	GPL-3.0-or-later
+postmarketos-baselayout	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-bootsplash	2-r0	aarch64	postmarketos-bootsplash	-dirty	CC-BY-SA-3.0
+postmarketos-config-nftables	1-r2	aarch64	postmarketos-config-nftables	-dirty	MIT
+postmarketos-config-nftables-networkmanager	1-r2	aarch64	postmarketos-config-nftables	-dirty	MIT
+postmarketos-initramfs	3.11.0-r1	aarch64	postmarketos-initramfs	-dirty	GPL-2.0-or-later
+postmarketos-keys	1-r1	aarch64	postmarketos-keys	-dirty	MIT
+postmarketos-mkinitfs	2.11.0-r0	aarch64	postmarketos-mkinitfs	-dirty	GPL-2.0-or-later
+postmarketos-plymouth-themes	1.2.3-r0	aarch64	postmarketos-plymouth-themes	-dirty	GPL-3.0-or-later
+postmarketos-release	62-r0	aarch64	postmarketos-base	-dirty	GPL-3.0-or-later
+postmarketos-tweaks-setting-definitions	1.1.0-r0	aarch64	postmarketos-tweaks-setting-definitions	-dirty	GPL-3.0-or-later
+postmarketos-tweaks-setting-definitions-lang	1.1.0-r0	aarch64	postmarketos-tweaks-setting-definitions	-dirty	GPL-3.0-or-later
+postmarketos-tweaks-setting-definitions-phosh	1.1.0-r0	aarch64	postmarketos-tweaks-setting-definitions	-dirty	GPL-3.0-or-later
+postmarketos-ui-phosh	30-r0	aarch64	postmarketos-ui-phosh	-dirty	GPL-3.0-or-later
+postmarketos-ui-phosh-default-osk	30-r0	aarch64	postmarketos-ui-phosh	-dirty	GPL-3.0-or-later
+postmarketos-ui-phosh-systemd	30-r0	aarch64	postmarketos-ui-phosh	-dirty	GPL-3.0-or-later
+postmarketos-zram	3-r0	aarch64	postmarketos-zram	-dirty	GPL-3.0-or-later
+postmarketos-zram-systemd	3-r0	aarch64	postmarketos-zram	-dirty	GPL-3.0-or-later
+presage	0.9.1-r3	aarch64	presage	33283848034c9885d984c8e8697c645c57324938	GPL-3.0-or-later
+protobuf	31.1-r1	aarch64	protobuf	376203ab3c643835e4a1e5e0de31076e8a429b37	BSD-3-Clause
+protobuf-c	1.5.2-r2	aarch64	protobuf-c	376203ab3c643835e4a1e5e0de31076e8a429b37	BSD-2-Clause
+protoc	31.1-r1	aarch64	protobuf	376203ab3c643835e4a1e5e0de31076e8a429b37	BSD-3-Clause
+pulseaudio	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+pulseaudio-alsa	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+pulseaudio-bluez	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+pulseaudio-lang	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+pulseaudio-utils	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+pulseaudio-wireplumber	17.0-r7	aarch64	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later
+purple-carbons	0.2.3-r0	aarch64	purple-carbons	199418d4d02381fefd8dd4629cd244ebf7455039	GPL-3.0-or-later
+purple-lurch	0.7.0-r2	aarch64	purple-lurch	9c6bf11261d3d852a4b1b53465f2e8216763abe2	GPL-3.0-or-later
+purple-xmpp	2.14.14-r0	aarch64	pidgin	f8ff738539ede1cb6516214b1d4522c4a6cd49e6	GPL-2.0-or-later
+purple-xmpp-http-upload	0.2.4-r1	aarch64	purple-xmpp-http-upload	3340b9b1d54b7d93eb004f6f1800375802e66ec8	GPL-3.0-or-later
+py3-certifi	2026.10.23-r0	aarch64	py3-certifi	9a3e2340103851d560cc802d903f42cd57bb69b1	MPL-2.0
+py3-certifi-pyc	2026.10.23-r0	aarch64	py3-certifi	9a3e2340103851d560cc802d903f42cd57bb69b1	MPL-2.0
+py3-cffi	2.0.0-r0	aarch64	py3-cffi	9964385871c8b630011ec67e440738320561b720	MIT
+py3-cffi-pyc	2.0.0-r0	aarch64	py3-cffi	9964385871c8b630011ec67e440738320561b720	MIT
+py3-charset-normalizer	3.4.9-r0	aarch64	py3-charset-normalizer	5d62013473afa06b76ab6058f017d49cc7ab80fb	MIT
+py3-charset-normalizer-pyc	3.4.9-r0	aarch64	py3-charset-normalizer	5d62013473afa06b76ab6058f017d49cc7ab80fb	MIT
+py3-cparser	3.0-r1	aarch64	py3-cparser	0b6a4f25cc3acb742372f5839562084f6f314bd2	BSD-3-Clause
+py3-cparser-pyc	3.0-r1	aarch64	py3-cparser	0b6a4f25cc3acb742372f5839562084f6f314bd2	BSD-3-Clause
+py3-cryptography	47.0.0-r0	aarch64	py3-cryptography	4fc0c823f4f7955d12ab4eaafce5a84bb56be6ba	Apache-2.0 OR BSD-3-Clause
+py3-cryptography-pyc	47.0.0-r0	aarch64	py3-cryptography	4fc0c823f4f7955d12ab4eaafce5a84bb56be6ba	Apache-2.0 OR BSD-3-Clause
+py3-dbus	1.4.0-r1	aarch64	py3-dbus	8cf4104b8b283cd19d0b5dafaa5f191051acef6b	MIT
+py3-dbus-pyc	1.4.0-r1	aarch64	py3-dbus	8cf4104b8b283cd19d0b5dafaa5f191051acef6b	MIT
+py3-docopt	0.6.2-r12	aarch64	py3-docopt	484594cee07f8d5b532e28d06ceb21da190956f1	MIT
+py3-docopt-pyc	0.6.2-r12	aarch64	py3-docopt	484594cee07f8d5b532e28d06ceb21da190956f1	MIT
+py3-gettext	5.0-r3	aarch64	py3-gettext	6a7d08e9cce65279bb3234a57a8d0f5503df8c61	GPL-3.0-or-later
+py3-gettext-pyc	5.0-r3	aarch64	py3-gettext	6a7d08e9cce65279bb3234a57a8d0f5503df8c61	GPL-3.0-or-later
+py3-gobject3	3.56.3-r0	aarch64	py3-gobject3	31a5a951b8d81e3d088a2c18c47e3b7559afae06	LGPL-2.1-or-later
+py3-gobject3-atspi	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+py3-gobject3-atspi-pyc	2.60.5-r0	aarch64	at-spi2-core	127aabdda292243f9eddbf9d4690d52a167de5c3	LGPL-2.1-or-later
+py3-gobject3-pyc	3.56.3-r0	aarch64	py3-gobject3	31a5a951b8d81e3d088a2c18c47e3b7559afae06	LGPL-2.1-or-later
+py3-idna	3.16-r0	aarch64	py3-idna	508782f6538e86d847b62250afc634b5e6100c76	BSD-3-Clause
+py3-idna-pyc	3.16-r0	aarch64	py3-idna	508782f6538e86d847b62250afc634b5e6100c76	BSD-3-Clause
+py3-inotify	0.9.6-r15	aarch64	py3-inotify	74112214b665858d728cf66959b52f024e67e351	MIT
+py3-inotify-pyc	0.9.6-r15	aarch64	py3-inotify	74112214b665858d728cf66959b52f024e67e351	MIT
+py3-keyutils	0.6-r7	aarch64	py3-keyutils	8a37af1418aeaad87d26ba29e148491bd1e5b67c	Apache-2.0
+py3-keyutils-pyc	0.6-r7	aarch64	py3-keyutils	8a37af1418aeaad87d26ba29e148491bd1e5b67c	Apache-2.0
+py3-linux-procfs	0.7.4-r1	aarch64	py3-linux-procfs	17d9a2144974c5d26e34006a414fe540cdb55d3c	GPL-2.0-only
+py3-linux-procfs-pyc	0.7.4-r1	aarch64	py3-linux-procfs	17d9a2144974c5d26e34006a414fe540cdb55d3c	GPL-2.0-only
+py3-requests	2.33.1-r0	aarch64	py3-requests	4a7bc6a41ceb1bc40d0f938d931fe9f4532ab82d	Apache-2.0
+py3-requests-pyc	2.33.1-r0	aarch64	py3-requests	4a7bc6a41ceb1bc40d0f938d931fe9f4532ab82d	Apache-2.0
+py3-ruamel.yaml	0.19.1-r0	aarch64	py3-ruamel.yaml	e7ed3fe1d9bb801f1dc21609d0924f0190179a21	MIT
+py3-ruamel.yaml-pyc	0.19.1-r0	aarch64	py3-ruamel.yaml	e7ed3fe1d9bb801f1dc21609d0924f0190179a21	MIT
+py3-ruamel.yaml.clib	0.2.15-r3	aarch64	py3-ruamel.yaml.clib	5881674e8bd165e1014a050579e3b629a5a7bfad	MIT
+py3-udev	0.24.4-r0	aarch64	py3-udev	6e637c8e11f7a5771f71fe954fdb1f90c4548be8	LGPL-2.1-or-later
+py3-udev-pyc	0.24.4-r0	aarch64	py3-udev	6e637c8e11f7a5771f71fe954fdb1f90c4548be8	LGPL-2.1-or-later
+py3-urllib3	2.7.0-r0	aarch64	py3-urllib3	973076ab0c5d3b66302d9cbc25815e1c27b63391	MIT
+py3-urllib3-pyc	2.7.0-r0	aarch64	py3-urllib3	973076ab0c5d3b66302d9cbc25815e1c27b63391	MIT
+py3-yaml	6.0.3-r2	aarch64	py3-yaml	d56248db1804f4c5744f4b2349f3ecc25588bb2b	MIT
+py3-yaml-pyc	6.0.3-r2	aarch64	py3-yaml	d56248db1804f4c5744f4b2349f3ecc25588bb2b	MIT
+pyc	3.14.11-r0	aarch64	python3	a236c40e8ae87b0ec49acbff9ea31bca56d76add	PSF-2.0
+python3	3.14.11-r0	aarch64	python3	a236c40e8ae87b0ec49acbff9ea31bca56d76add	PSF-2.0
+python3-ndbm	3.14.11-r0	aarch64	python3-extra	e9a07d28ba515294bfd373ea418218f2553f19d7	PSF-2.0
+python3-pyc	3.14.11-r0	aarch64	python3	a236c40e8ae87b0ec49acbff9ea31bca56d76add	PSF-2.0
+python3-pycache-pyc0	3.14.11-r0	aarch64	python3	a236c40e8ae87b0ec49acbff9ea31bca56d76add	PSF-2.0
+q6voiced	0.2.1-r0	aarch64	q6voiced	3f0925f0ad44bcf88ec1a05d3b813b8301cad8f8	MIT
+q6voiced-systemd	0.2.1-r0	aarch64	q6voiced	3f0925f0ad44bcf88ec1a05d3b813b8301cad8f8	MIT
+qbootctl	0.2.2-r1	aarch64	qbootctl	6161901494839a5df3473806823d5bb85b041492	GPL-3.0-or-later
+qbootctl-systemd	0.2.2-r1	aarch64	qbootctl	6161901494839a5df3473806823d5bb85b041492	GPL-3.0-or-later
+qmi-utils	1.38.0_git20260414-r0	aarch64	libqmi	4506dd91d3dc3cb2002cd2bcade6487a87809f4c	GPL-2.0-or-later AND LGPL-2.1-or-later
+qrcodegen	1.8.0-r0	aarch64	qrcodegen	7f493ba30401f8bdd7a12ce6460e647ccb29661e	MIT
+qrtr	1.2-r1	aarch64	qrtr	75f79bc5db830813e28ea173fc9d72ca69054fc3	BSD-3-Clause
+qrtr-libs	1.2-r1	aarch64	qrtr	75f79bc5db830813e28ea173fc9d72ca69054fc3	BSD-3-Clause
+rav1e-libs	0.8.1-r0	aarch64	rav1e	0f7061c11f34e1653f80475dd8e8917016fe4634	BSD-2-Clause custom
+readline	8.3.3-r1	aarch64	readline	a854c03acdac188901fb012f7acbee70a36e8041	GPL-3.0-or-later
+rest1	0.9.1-r1	aarch64	rest1	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	LGPL-2.0-or-later
+rmtfs	1.3-r0	aarch64	rmtfs	1628fd4caafa9a505a89305aa9890a10dd608610	BSD-3-Clause
+rmtfs-systemd	1.3-r0	aarch64	rmtfs	1628fd4caafa9a505a89305aa9890a10dd608610	BSD-3-Clause
+rmtfs-udev	1.3-r0	aarch64	rmtfs	1628fd4caafa9a505a89305aa9890a10dd608610	BSD-3-Clause
+roc-toolkit-libs	0.4.0-r1	aarch64	roc-toolkit	9ea23937b2c6f2b3bbd070f7476d5f8f570b555c	MPL-2.0
+rtkit	0.14-r0	aarch64	rtkit	489d7c2fb6131db5800b5d1d177ad308e367b69d	GPL-3.0-only AND MIT
+rtkit-systemd	0.14-r0	aarch64	rtkit	489d7c2fb6131db5800b5d1d177ad308e367b69d	GPL-3.0-only AND MIT
+rubberband-libs	4.0.0-r0	aarch64	rubberband	b282397859aadb5eca3449871c0bf7aa0074093f	GPL-2.0-only
+runuser	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+rygel	45.2-r0	aarch64	rygel	383c2623239394e55dfc04885121452f91f54391	LGPL-2.1-or-later
+rygel-lang	45.2-r0	aarch64	rygel	383c2623239394e55dfc04885121452f91f54391	LGPL-2.1-or-later
+rygel-systemd	45.2-r0	aarch64	rygel	383c2623239394e55dfc04885121452f91f54391	LGPL-2.1-or-later
+samba-client-libs	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-libs	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+samba-util-libs	4.23.14-r0	aarch64	samba	a84bcbf124b75ac250bebb33fba6f166df3eeaa2	GPL-3.0-or-later AND LGPL-3.0-or-later
+sbc	2.1-r0	aarch64	sbc	2158fff9179327ffdbaaf7789c377cf57964da17	GPL-2.0-or-later AND LGPL-2.1-or-later
+scanelf	1.3.9-r1	aarch64	pax-utils	c61801eeacb3ffcd9c2025b09e402153bb93fb39	GPL-2.0-only
+scudo-malloc	22.1.3-r0	aarch64	scudo-malloc	511a3625b684ad3e2c58130e233bb0a9f83aacae	Apache-2.0 WITH LLVM-exception
+sdl2-compat	2.32.68-r0	aarch64	sdl2-compat	1921503643e195aa3136295f3d09d9ea7b72d7ec	Zlib
+sdl2_ttf	2.24.0-r0	aarch64	sdl2_ttf	ca654f95878cf5fe0d632e33367bf06f8c692b62	Zlib
+sdl3	3.4.10-r0	aarch64	sdl3	e93f781ac8fb3883d95b9813aeb6ed62743d95b2	Zlib
+serd-libs	0.32.8-r0	aarch64	serd	72f72e6d97be51a225d3d6194a7229f98dbce867	ISC
+setarch	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain
+setpriv	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+setxkbmap	1.3.5-r0	aarch64	setxkbmap	c2d6a70bd12824ac6f7582f9e81ef918c6063454	MIT
+sfdisk	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-1.0-or-later
+shaderc	2026.1-r0	aarch64	shaderc	31b84d5dd12935af1967f90e42c2374b86f32264	Apache-2.0
+shadow	4.20.4-r0	aarch64	shadow	887e53f0d33132dc30bac4d1e50c48f427855911	BSD-3-Clause
+shared-mime-info	2.4-r7	aarch64	shared-mime-info	74df86bcbb3a36bdffe8a4738fadbd44ede405bc	GPL-2.0-or-later
+shared-mime-info-lang	2.4-r7	aarch64	shared-mime-info	74df86bcbb3a36bdffe8a4738fadbd44ede405bc	GPL-2.0-or-later
+showtime	50.0-r2	aarch64	showtime	12f886fa77dca72a487d21e16daca77c08c2269d	GPL-3.0-or-later
+showtime-lang	50.0-r2	aarch64	showtime	12f886fa77dca72a487d21e16daca77c08c2269d	GPL-3.0-or-later
+showtime-pyc	50.0-r2	aarch64	showtime	12f886fa77dca72a487d21e16daca77c08c2269d	GPL-3.0-or-later
+simdutf	9.0.0-r0	aarch64	simdutf	752189178a5d79d5c1593825b389526f1fd684fd	Apache-2.0 OR MIT
+skalibs-libs	2.15.0.0-r0	aarch64	skalibs	f148233038fa9b35932a7996df29f110b32c2160	ISC
+slang	2.3.3-r3	aarch64	slang	37d693b12294d28fe8c91a6d6ea4ed81fa0c4d20	GPL-2.0-or-later
+sleep-inhibitor	1.25-r2	aarch64	sleep-inhibitor	90212f4f477e10b10b9c16d6c53d1c5f6c273b74	GPL-3.0-or-later
+sleep-inhibitor-pyc	1.25-r2	aarch64	sleep-inhibitor	90212f4f477e10b10b9c16d6c53d1c5f6c273b74	GPL-3.0-or-later
+sleep-inhibitor-systemd	1.25-r2	aarch64	sleep-inhibitor	90212f4f477e10b10b9c16d6c53d1c5f6c273b74	GPL-3.0-or-later
+snapshot	50.0-r0	aarch64	snapshot	22a386b8c40c140d2e5aa98e8de08c1dc21bf7fe	GPL-3.0-or-later
+snapshot-lang	50.0-r0	aarch64	snapshot	22a386b8c40c140d2e5aa98e8de08c1dc21bf7fe	GPL-3.0-or-later
+sndio-libs	1.10.0-r4	aarch64	sndio	a9e2a2dc46f377eb25884f7fea9834492de7f518	ISC
+soc-qcom-msm8953	19-r0	aarch64	soc-qcom-msm8953	-dirty	BSD-3-Clause
+soc-qcom-msm8953-gpu	19-r0	aarch64	soc-qcom-msm8953	-dirty	BSD-3-Clause
+soc-qcom-msm8953-modem	19-r0	aarch64	soc-qcom-msm8953	-dirty	BSD-3-Clause
+soc-qcom-msm8953-ucm	19-r0	aarch64	soc-qcom-msm8953	-dirty	BSD-3-Clause
+sofia-sip-linphone	1.13.45-r1	aarch64	sofia-sip-linphone	643d0e106b356748a6e6f352dd9a7b280c16da69	LGPL-2.1-only
+sord-libs	0.16.22-r0	aarch64	sord	15a91cfc65d2d33a82516d680631063995f3e296	ISC
+sound-theme-freedesktop	0.8-r2	aarch64	sound-theme-freedesktop	619f65318054bd14324e296f2b003c8e1482c3ca	CC-BY-SA-3.0 AND GPL-2.0-or-later AND GPL-2.0-only AND CC-BY-3.0
+sound-theme-phosh	0.55.0-r0	aarch64	phosh-wallpapers	616357d695f4f07fefb5ac4c69d0d58c3541e1f4	GPL-3.0-or-later AND CC-BY-SA-4.0 AND CC0-1.0
+soundtouch	2.4.1-r0	aarch64	soundtouch	eca3b12c11bd315f8fc843808cf1e89dea4043fc	LGPL-2.0-or-later
+soxr	0.1.3-r7	aarch64	soxr	a7ec97e438d943083c5e7ffb0c7a20b546c60d31	LGPL-2.1-or-later
+spandsp	0.0.6-r5	aarch64	spandsp	9024026ee6838388f8b87e52a17495786ed85d4e	LGPL-2.1-only
+speex	1.2.1-r2	aarch64	speex	33283848034c9885d984c8e8697c645c57324938	BSD-3-Clause
+speexdsp	1.2.1-r2	aarch64	speexdsp	33283848034c9885d984c8e8697c645c57324938	BSD-3-Clause
+spirv-tools	1.4.341.0-r0	aarch64	spirv-tools	5115d4d26db3422769415dddaf4c909f8aca0017	Apache-2.0
+sqlite-libs	3.54.1-r0	aarch64	sqlite	ba70cf544af6e6135d2b830c157ac7fabefad956	blessing
+sratom	0.6.20-r0	aarch64	sratom	4a87b165685f132ffe85497e83162f390475fb99	ISC
+ssl_client	1.37.0-r32	aarch64	busybox	b52cea3aa8201f39769a614bd1a3d422eafc8a1c	GPL-2.0-only
+stevia	0.55.0-r0	aarch64	stevia	8acabbbdb49a7ac038f20d98b28aaaa75f82a160	GPL-3.0-or-later
+stevia-lang	0.55.0-r0	aarch64	stevia	8acabbbdb49a7ac038f20d98b28aaaa75f82a160	GPL-3.0-or-later
+stevia-systemd	0.55.0-r0	aarch64	stevia	8acabbbdb49a7ac038f20d98b28aaaa75f82a160	GPL-3.0-or-later
+sudo-rs	0.2.15-r0	aarch64	sudo-rs	8b25d8295f3f257fcaa79e339138f1d50772816a	Apache-2.0 OR MIT
+swclock-offset	0.3.0-r0	aarch64	swclock-offset	-dirty	GPL-3.0-or-later
+swclock-offset-systemd	0.3.0-r0	aarch64	swclock-offset	-dirty	GPL-3.0-or-later
+systemd	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-journald	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-lang	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-libs	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-logind	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-services	122-r0	aarch64	systemd-services	-dirty	BSD-3-Clause
+systemd-timesyncd	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-udevd	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+systemd-x11	261-r0	aarch64	systemd	-dirty	MIT AND GPL-2.0-only AND LGPL-2.1-or-later
+talloc	2.4.4-r1	aarch64	talloc	d8fab7ed2b8cafee310462a078ec8a9b7943fec1	LGPL-3.0-or-later
+tdb-libs	1.4.15-r1	aarch64	tdb	138cce73b696a2c7b1af3f4d4c2e7da8b643839d	LGPL-3.0-or-later
+telepathy-glib	0.24.2-r3	aarch64	telepathy-glib	119c9dc41bf456a195288a791ccb65f81bcdd3c2	LGPL-2.1-or-later
+tevent	0.17.1-r1	aarch64	tevent	d903585f7ff1c950e7848ddbb6c4ee717c3b8e95	LGPL-3.0-or-later
+tiff	4.7.2-r0	aarch64	tiff	bbcfbafeadf5dac4744d065ac69338c1b58fc0d1	libtiff
+tinysparql	3.11.1-r0	aarch64	tinysparql	e8aa346ca99075dd6852d8ea2b2b9b9c388895bc	GPL-2.0-or-later
+tinysparql-lang	3.11.1-r0	aarch64	tinysparql	e8aa346ca99075dd6852d8ea2b2b9b9c388895bc	GPL-2.0-or-later
+tinysparql-systemd	3.11.1-r0	aarch64	tinysparql	e8aa346ca99075dd6852d8ea2b2b9b9c388895bc	GPL-2.0-or-later
+tinyxml	2.6.2-r6	aarch64	tinyxml	b01c471c954a054e703baee3fa242df2cea570c1	Zlib
+totem-pl-parser	3.26.7-r0	aarch64	totem-pl-parser	01e7dffba28047df6b29b29048bd58ca335e157a	LGPL-2.0-or-later
+totem-pl-parser-lang	3.26.7-r0	aarch64	totem-pl-parser	01e7dffba28047df6b29b29048bd58ca335e157a	LGPL-2.0-or-later
+tpm2-tss-esys	4.1.2-r0	aarch64	tpm2-tss	4e66039b4f9de626bc5ec82b513c781c45b1bbc4	BSD-2-Clause
+tpm2-tss-mu	4.1.2-r0	aarch64	tpm2-tss	4e66039b4f9de626bc5ec82b513c781c45b1bbc4	BSD-2-Clause
+tpm2-tss-rc	4.1.2-r0	aarch64	tpm2-tss	4e66039b4f9de626bc5ec82b513c781c45b1bbc4	BSD-2-Clause
+tpm2-tss-sys	4.1.2-r0	aarch64	tpm2-tss	4e66039b4f9de626bc5ec82b513c781c45b1bbc4	BSD-2-Clause
+tpm2-tss-tcti-device	4.1.2-r0	aarch64	tpm2-tss	4e66039b4f9de626bc5ec82b513c781c45b1bbc4	BSD-2-Clause
+tqftpserv	1.1.1-r0	aarch64	tqftpserv	8be06a9e0ad96a204680337379a108f1cba509b4	BSD-3-Clause
+tqftpserv-systemd	1.1.1-r0	aarch64	tqftpserv	8be06a9e0ad96a204680337379a108f1cba509b4	BSD-3-Clause
+treescan	0.1-r0	aarch64	treescan	535e786f0fa4f4023c459e7161f4cfd35c83ff7e	0BSD
+tslib	1.24-r0	aarch64	tslib	a83fa360ad5763f7af99da39c0e948c824f0926b	LGPL-2.0-or-later
+ttyescape	1.0.1-r5	aarch64	ttyescape	-dirty	GPL-2.0
+tuned	2.27.0-r1	aarch64	tuned	f3d82fce11fd5b0e45ce0d098833a8a55cf18b68	GPL-2.0-only
+tuned-ppd	2.27.0-r1	aarch64	tuned	f3d82fce11fd5b0e45ce0d098833a8a55cf18b68	GPL-2.0-only
+tuned-pyc	2.27.0-r1	aarch64	tuned	f3d82fce11fd5b0e45ce0d098833a8a55cf18b68	GPL-2.0-only
+tuned-systemd	2.27.0-r1	aarch64	tuned	f3d82fce11fd5b0e45ce0d098833a8a55cf18b68	GPL-2.0-only
+tzdata	2026f-r0	aarch64	tzdata	63faba7f731ad47f4cd60d3ff34ff1aadd49c091	Public-Domain
+uchardet-libs	0.0.8-r2	aarch64	uchardet	9dba0c523e5d5a7347d614e7cef9ad307efbde37	MPL-1.1
+udiskie	2.6.1-r1	aarch64	udiskie	403c5dce245c255dcf2ebf8ed2582e8fc08e5ed4	MIT
+udiskie-lang	2.6.1-r1	aarch64	udiskie	403c5dce245c255dcf2ebf8ed2582e8fc08e5ed4	MIT
+udiskie-pyc	2.6.1-r1	aarch64	udiskie	403c5dce245c255dcf2ebf8ed2582e8fc08e5ed4	MIT
+udiskie-systemd	2.6.1-r1	aarch64	udiskie	403c5dce245c255dcf2ebf8ed2582e8fc08e5ed4	MIT
+udisks2	2.11.0-r2	aarch64	udisks2	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	GPL-2.0-or-later
+udisks2-lang	2.11.0-r2	aarch64	udisks2	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	GPL-2.0-or-later
+udisks2-libs	2.11.0-r2	aarch64	udisks2	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	GPL-2.0-or-later
+udisks2-systemd	2.11.0-r2	aarch64	udisks2	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	GPL-2.0-or-later
+uim	1.9.6-r4	aarch64	uim	664fc4b93d21c0d2a7ea5638b4009d6ddaa0568d	BSD-3-Clause
+uim-anthy	1.9.6-r4	aarch64	uim	664fc4b93d21c0d2a7ea5638b4009d6ddaa0568d	BSD-3-Clause
+uim-gtk3	1.9.6-r4	aarch64	uim	664fc4b93d21c0d2a7ea5638b4009d6ddaa0568d	BSD-3-Clause
+uim-lang	1.9.6-r4	aarch64	uim	664fc4b93d21c0d2a7ea5638b4009d6ddaa0568d	BSD-3-Clause
+umount	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain
+umpv	0.41.0-r2	aarch64	mpv	58165463f1a19bd4c0bbe70e461460a4981822ae	GPL-2.0-or-later
+unudhcpd	0.3.0-r0	aarch64	unudhcpd	f7200769f13918f41b54223b7033f493249ec2a8	GPL-3.0-or-later
+unudhcpd-systemd	0.3.0-r0	aarch64	unudhcpd	f7200769f13918f41b54223b7033f493249ec2a8	GPL-3.0-or-later
+upower	99991.91.0-r2	aarch64	upower	-dirty	GPL-2.0-or-later
+upower-lang	99991.91.0-r2	aarch64	upower	-dirty	GPL-2.0-or-later
+upower-systemd	99991.91.0-r2	aarch64	upower	-dirty	GPL-2.0-or-later
+userspace-rcu	0.15.3-r0	aarch64	userspace-rcu	e7494294eddc019bc834a79e1eedeca35de22733	LGPL-2.1-or-later
+util-linux	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain
+util-linux-login	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later AND BSD-1-Clause
+util-linux-misc	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-3.0-or-later AND GPL-2.0-or-later AND GPL-2.0-only AND GPL-1.0-only AND LGPL-2.1-or-later AND BSD-1-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND MIT AND Public-Domain
+utmps-libs	0.1.3.3-r0	aarch64	utmps	900a4ecef77ae677eab8243b99f2c40cbf8ea35b	ISC
+uuidgen	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-1.0-only
+v4l-utils	1.32.0-r1	aarch64	v4l-utils	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	LGPL-2.0-or-later
+v4l-utils-libs	1.32.0-r1	aarch64	v4l-utils	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	LGPL-2.0-or-later
+vidstab	1.1.1-r0	aarch64	vidstab	24eb3bcfeb2794b3c99bd49650c149a4f7e287b7	GPL-2.0-or-later
+vo-aacenc	0.1.3-r3	aarch64	vo-aacenc	ec85fe7c1a78cb5e8e5d7d48913efe7947a0d2a8	Apache-2.0
+vo-amrwbenc	0.1.3-r3	aarch64	vo-amrwbenc	5c59dec30aa538ae88d9dcfd533c3ed64b81421b	Apache-2.0
+volume_key	0.3.12-r9	aarch64	volume_key	f72770bfd59c3268e5a5e664b0d0418568f30b9b	GPL-2.0-or-later
+vte3-gtk4	0.84.0-r2	aarch64	vte3	bec8b026686323b496365b825ad14fdf4473adf2	LGPL-2.0-or-later
+vte3-profile	0.84.0-r2	aarch64	vte3	bec8b026686323b496365b825ad14fdf4473adf2	LGPL-2.0-or-later
+vulkan-loader	1.4.347-r0	aarch64	vulkan-loader	07bac49555d7efd5cf8133ae2c4f5cd4c3bb39b4	Apache-2.0
+wavpack-libs	5.9.0-r0	aarch64	wavpack	38f2cc6d72156d6197e436aac6107a1efceb37a1	BSD-3-Clause
+wayland-libs-client	1.25.0-r0	aarch64	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT
+wayland-libs-cursor	1.25.0-r0	aarch64	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT
+wayland-libs-egl	1.25.0-r0	aarch64	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT
+wayland-libs-server	1.25.0-r0	aarch64	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT
+webkit2gtk-6.0	2.48.1-r4	aarch64	webkit2gtk-6.0	e57b89272298556d050031a6e4ba575937f86c8e	LGPL-2.0-or-later AND BSD-2-Clause
+webkit2gtk-6.0-lang	2.48.1-r4	aarch64	webkit2gtk-6.0	e57b89272298556d050031a6e4ba575937f86c8e	LGPL-2.0-or-later AND BSD-2-Clause
+webrtc-audio-processing-1	1.3-r3	aarch64	webrtc-audio-processing-1	f53ab3f87bc0fb136afdb930007675060e662329	custom
+webrtc-audio-processing-2	2.1-r1	aarch64	webrtc-audio-processing-2	f6f70577078e2d6287260fbc63749b016dee0df5	custom
+wipefs	2.42.3-r1	aarch64	util-linux	d98c55af59055e6ca60fbe36e171546918709965	GPL-2.0-or-later
+wireless-regdb	2025.10.07-r0	aarch64	wireless-regdb	b622fe09a3d285b16d15fac251b30464be85f7aa	ISC
+wireplumber	0.5.15-r0	aarch64	wireplumber	adcd5342b81044f65eb3a5eaceee3d084ebfb182	LGPL-2.1-or-later
+wireplumber-lang	0.5.15-r0	aarch64	wireplumber	adcd5342b81044f65eb3a5eaceee3d084ebfb182	LGPL-2.1-or-later
+wireplumber-libs	0.5.15-r0	aarch64	wireplumber	adcd5342b81044f65eb3a5eaceee3d084ebfb182	LGPL-2.1-or-later
+wireplumber-systemd	0.5.15-r0	aarch64	wireplumber	adcd5342b81044f65eb3a5eaceee3d084ebfb182	LGPL-2.1-or-later
+wpa_supplicant	2.11-r4	aarch64	wpa_supplicant	a5e7e28d156656420281cc42d2671d795239e6a7	BSD-3-Clause
+wpa_supplicant-systemd	2.11-r4	aarch64	wpa_supplicant	a5e7e28d156656420281cc42d2671d795239e6a7	BSD-3-Clause
+x264-libs	0.164.3108-r1	aarch64	x264	21efe0fb007d881e130592303c1a454434e055eb	GPL-2.0-or-later
+x265-libs	4.1-r0	aarch64	x265	d3b7a03815c4db9a1561bcad406ade4209c08145	GPL-2.0-or-later
+xcb-util-renderutil	0.3.10-r0	aarch64	xcb-util-renderutil	72959c97a7f1a16c7cac34bca08b11266602e244	MIT
+xcb-util-wm	0.4.2-r0	aarch64	xcb-util-wm	6867e384dbfbd0b8efadbca989e9778190e89496	MIT
+xdg-dbus-proxy	0.1.9-r0	aarch64	xdg-dbus-proxy	2c461d47ec384165edca1c1e48add34e35dcf9e6	LGPL-2.1-or-later
+xdg-desktop-portal	1.21.2-r0	aarch64	xdg-desktop-portal	255718024a4147fa290200f1a9553227775c0b81	LGPL-2.1-or-later
+xdg-desktop-portal-gtk	1.15.3-r1	aarch64	xdg-desktop-portal-gtk	3b0c4c029784c24fa1e6406e6f1a23651e2ed8a9	LGPL-2.1-or-later
+xdg-desktop-portal-gtk-lang	1.15.3-r1	aarch64	xdg-desktop-portal-gtk	3b0c4c029784c24fa1e6406e6f1a23651e2ed8a9	LGPL-2.1-or-later
+xdg-desktop-portal-gtk-systemd	1.15.3-r1	aarch64	xdg-desktop-portal-gtk	3b0c4c029784c24fa1e6406e6f1a23651e2ed8a9	LGPL-2.1-or-later
+xdg-desktop-portal-lang	1.21.2-r0	aarch64	xdg-desktop-portal	255718024a4147fa290200f1a9553227775c0b81	LGPL-2.1-or-later
+xdg-desktop-portal-phosh	0.55.0-r0	aarch64	xdg-desktop-portal-phosh	a15c6e2325a13e6758ab731d043cf374ef80c474	GPL-3.0-or-later
+xdg-desktop-portal-phosh-lang	0.55.0-r0	aarch64	xdg-desktop-portal-phosh	a15c6e2325a13e6758ab731d043cf374ef80c474	GPL-3.0-or-later
+xdg-desktop-portal-phosh-systemd	0.55.0-r0	aarch64	xdg-desktop-portal-phosh	a15c6e2325a13e6758ab731d043cf374ef80c474	GPL-3.0-or-later
+xdg-desktop-portal-systemd	1.21.2-r0	aarch64	xdg-desktop-portal	255718024a4147fa290200f1a9553227775c0b81	LGPL-2.1-or-later
+xdg-desktop-portal-wlr	0.8.2-r0	aarch64	xdg-desktop-portal-wlr	1e42418391da48efec37d28a7a36bcad1ae9348d	MIT
+xdg-desktop-portal-wlr-systemd	0.8.2-r0	aarch64	xdg-desktop-portal-wlr	1e42418391da48efec37d28a7a36bcad1ae9348d	MIT
+xdg-document-portal	1.21.2-r0	aarch64	xdg-desktop-portal	255718024a4147fa290200f1a9553227775c0b81	LGPL-2.1-or-later
+xdg-user-dirs	0.20-r0	aarch64	xdg-user-dirs	dd2093daa7a2b37eb37be77b4621b0d3459bc70e	MIT AND GPL-2.0-only
+xdg-user-dirs-gtk	0.16-r0	aarch64	xdg-user-dirs-gtk	2941f70a86453446dd4b7c66c09f9aea5aa7c402	GPL-2.0-or-later
+xdg-user-dirs-gtk-lang	0.16-r0	aarch64	xdg-user-dirs-gtk	2941f70a86453446dd4b7c66c09f9aea5aa7c402	GPL-2.0-or-later
+xdg-user-dirs-gtk-systemd	0.16-r0	aarch64	xdg-user-dirs-gtk	2941f70a86453446dd4b7c66c09f9aea5aa7c402	GPL-2.0-or-later
+xdg-user-dirs-lang	0.20-r0	aarch64	xdg-user-dirs	dd2093daa7a2b37eb37be77b4621b0d3459bc70e	MIT AND GPL-2.0-only
+xdg-user-dirs-systemd	0.20-r0	aarch64	xdg-user-dirs	dd2093daa7a2b37eb37be77b4621b0d3459bc70e	MIT AND GPL-2.0-only
+xdg-utils	1.2.1-r1	aarch64	xdg-utils	6867e384dbfbd0b8efadbca989e9778190e89496	MIT
+xfsprogs	7.0.1-r1	aarch64	xfsprogs	9bd236fe068c50851b49dd211ddd5f7769fffc90	LGPL-2.1-or-later
+xfsprogs-extra	7.0.1-r1	aarch64	xfsprogs	9bd236fe068c50851b49dd211ddd5f7769fffc90	LGPL-2.1-or-later
+xkbcomp	1.5.0-r0	aarch64	xkbcomp	aa8ee026b4c1ab3a33ac7feeba3bbdd2ee151ea6	MIT
+xkeyboard-config	99992.47-r0	aarch64	xkeyboard-config	-dirty	MIT
+xkeyboard-config-lang	99992.47-r0	aarch64	xkeyboard-config	-dirty	MIT
+xorg-server-common	999921.1.23-r0	aarch64	xorg-server	-dirty	MIT
+xprop	1.2.8-r0	aarch64	xprop	6867e384dbfbd0b8efadbca989e9778190e89496	MIT
+xset	1.2.5-r1	aarch64	xset	e1b77cbba8275696e70cc7c1c4c8d25961f84393	MIT
+xvidcore	1.3.7-r2	aarch64	xvidcore	2e85ba2de76e0840b9a6b1bcd1d1e1c777b56230	GPL-2.0-or-later
+xwayland	24.1.15-r0	aarch64	xwayland	4e56150ba2527acf91c0239d10225e4cce683d28	MIT
+xz	5.8.5-r0	aarch64	xz	5504df8c8b316d71b6c1aa4eae2d6f9665326536	GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
+xz-libs	5.8.5-r0	aarch64	xz	5504df8c8b316d71b6c1aa4eae2d6f9665326536	GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
+yaml	0.2.5-r2	aarch64	yaml	8bac74716d06c84627ab02d101fd9d2bafd0a34c	MIT
+zimg	3.0.6-r0	aarch64	zimg	44823d5e5cf404b0af1cd79917bc94a53114248b	WTFPL
+zix-libs	0.8.0-r0	aarch64	zix	50bcdef493280b1fcd5106d99ee81fd6b72fa8e2	ISC
+zlib	1.4-r0	aarch64	zlib	bdf501c870a92a05c097857401f69c48c4810384	Zlib
+zstd-libs	1.6.0-r1	aarch64	zstd	8875de0237da8c118a74218f07ab60adf722e419	BSD-3-Clause OR GPL-2.0-or-later

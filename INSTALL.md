@@ -1,0 +1,49 @@
+# Install and recover on the reference Daisy
+
+This is the procedure for the development handset, an unlocked Xiaomi Mi A2 Lite in **OEM fastboot, slot A**, with an existing lk2nd installation and a verified full backup of its boot partition. A factory-Android phone, a different slot or another sensor configuration needs a separate bring-up. The r8 image is pending its hardware test.
+
+## Before writing
+
+Use the serial shown for the intended phone in `fastboot devices`. From OEM fastboot, check the following values. Replace `$SERIAL` with that device's serial on each command.
+
+```sh
+fastboot -s "$SERIAL" getvar product
+fastboot -s "$SERIAL" getvar unlocked
+fastboot -s "$SERIAL" getvar current-slot
+fastboot -s "$SERIAL" getvar partition-size:boot_a
+fastboot -s "$SERIAL" getvar partition-size:userdata
+```
+
+The reference returned `daisy`, `yes`, `a`, a 64 MiB boot partition and a userdata size of `0xcc37fbe00`. Confirm that you can return to OEM fastboot using the phone's physical buttons before continuing. Save personal data and a full off-device copy of this phone's current `boot_a` and `userdata` from a trusted recovery environment. Record their sizes and SHA-256 and read them back to verify. You need sufficient free host storage for the existing userdata partition. **Flashing the Linux userdata image replaces the contents of userdata, including existing Android or Linux user data.**
+
+## Prepare the release files
+
+Verify the release checksums, decompress the userdata image and convert it to Android sparse format. These steps run on the host. For a build from this repository's image script the filenames are as follows.
+
+```sh
+gzip -t daisy.img.gz
+gzip -dc daisy.img.gz > daisy.img
+sha256sum -c SHA256SUMS
+img2simg daisy.img daisy.sparse.img
+simg2img daisy.sparse.img daisy.roundtrip.img
+cmp daisy.img daisy.roundtrip.img
+```
+
+Use the 36 MiB lk2nd image whose checksum appears in [BUILDING.md](BUILDING.md). The stock 32 MiB layout places the device tree inside the memory required by this kernel. On the reference phone the full boot slot retained data following the 348,176-byte lk2nd image. The earlier saved **full boot_a** image is the recovery image. Writing a short loader image directly to the whole slot can discard that tail.
+
+## Reference installation
+
+With the correct phone, backups and checksums confirmed, flash the verified sparse image in OEM fastboot. Transfer size can be limited to 64 MiB. The next command temporarily boots the matching loader. Wait for the first PIN screen, complete setup and reach the desktop before changing persistent boot data.
+
+```sh
+fastboot -s "$SERIAL" -S 64M flash userdata daisy.sparse.img
+fastboot -s "$SERIAL" boot lk2nd-daisy-36m.img
+```
+
+If the current boot slot already contains the verified 36 MiB loader, an ordinary reboot is enough. For the reference upgrade from the older lk2nd, the project replaced only the prefix in its own saved full boot_a, verified that every following byte still matched the backup, wrote the full result and compared a full on-device readback. The original slot and its SHA-256 are handset-specific. There is no validated public boot-slot patcher for other starting layouts.
+
+## Recovery and first boot
+
+If a RAM boot fails, return to OEM fastboot. If only userdata was written, restore this phone's saved userdata in its original format. If the persistent loader was also changed, restore its **entire original boot_a**. Verify the readback from recovery and reboot. Keep the saved partition bytes and their digests until personal data and the previous system have been checked. The project has verified saving the old boot slot and the upgraded slot readback. A complete return to factory Android remains untested.
+
+On a clean Linux install the owner chooses a PIN on the phone. SSH is initially disabled. Check login, both cameras with pictures and video playback, fingerprint enrollment, accepted and rejected unlocks, PIN fallback, and a reboot before relying on a new image. Re-run those checks for each hardware variant.

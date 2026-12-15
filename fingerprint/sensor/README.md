@@ -10,7 +10,7 @@ does not identify the user or unlock a session. It provides no wake trigger.
 ## Requirements
 
 * Linux on the tested Daisy board profile, including the
-  [pinctrl change](../../kernel/board/README.md) releasing GPIO16–19,
+  [pinctrl change](../../kernel/board/daisy-combined.dts) releasing GPIO16–19,
   QUP5 available to the driver and no other SPI clients. The device tree
   alone is insufficient.
 * The `daisy_goodix_live` module must already be loaded. This source accepts
@@ -18,7 +18,7 @@ does not identify the user or unlock a session. It provides no wake trigger.
   local rebuild `141b9dac6ff6d8e01a3dfecd75bd1ed069704128`. Their `.text`,
   `.init.text` and `.exit.text` sections matched. This check does not
   establish runtime equivalence. Review any new build in both this helper
-  and the [camera guard](../../camera/service/session.py). The module,
+  and the [camera guard](../../system/files/opt/daisy-photo-app-v1/session.py). The module,
   its register configuration and firmware are outside this directory.
   The kernel exposes
   `/dev/daisy-goodix` as a root-owned 0600 misc character device. Its exclusive
@@ -47,7 +47,7 @@ The caller can override `OPENCV_CFLAGS` or `OPENCV_LIBS` when building.
 
 For packaging install `capture.py` and `stability.so` together under
 `/usr/local/lib/daisy-fingerprints/sensor`, root-owned with no write access
-for others. Let the [system unit](../service/daisy-fingerprints.service)
+for others. Let the [system unit](../../system/files/usr/lib/systemd/system/daisy-goodix.service)
 create the root-owned runtime directory with mode 0711. The client must
 be able to reach the socket by its exact path. Only an isolated reader
 without a client can use the fallback directory mode 0700.

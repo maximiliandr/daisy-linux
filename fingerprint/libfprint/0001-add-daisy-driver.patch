@@ -1,0 +1,33 @@
+--- a/meson.build
++++ b/meson.build
+@@ -109,6 +109,7 @@
+ # Drivers
+ drivers = get_option('drivers').split(',')
+ virtual_drivers = [
++    'daisy_goodix_live',
+     'virtual_image',
+     'virtual_device',
+     'virtual_device_storage',
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -87,6 +87,7 @@
+ ]
+ 
+ driver_sources = {
++    'daisy_goodix_live': ['drivers/daisy-live/daisy-goodix-live.c', 'drivers/daisy-live/daisy-template.cpp', 'drivers/daisy-live/sigfm.cpp'],
+     'upekts' :
+         [ 'drivers/upekts.c', 'drivers/upek_proto.c' ],
+     'upektc' :
+@@ -236,6 +237,12 @@
+     mathlib_dep,
+ ] + optional_deps
+ 
++if 'daisy_goodix_live' in supported_drivers
++    cpp_compiler = meson.get_compiler('cpp')
++    deps += [cpp_compiler.find_library('opencv_core'), cpp_compiler.find_library('opencv_imgproc'), cpp_compiler.find_library('opencv_features2d'),
++             declare_dependency(include_directories: include_directories('/usr/include/opencv4'))]
++endif
++
+ # These are empty and only exist so that the include directories are created
+ # in the build tree. This silences a build time warning.
+ subdir('nbis/include')
