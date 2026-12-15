@@ -44,6 +44,8 @@ fastboot -s "$SERIAL" -S 64M flash userdata daisy.sparse.img
 
 ## Recovery and first boot
 
+On a normal boot, lk2nd may briefly show the board name and loader version before the Nura splash. The 36 MiB loader uses the upstream screen behaviour. The lab's optional scrolling boot log required a separate build with `DEBUG_FBCON=1`. The r8 build omits that option, and its Linux boot entry uses `quiet splash` and `loglevel=2`. Installing the userdata image leaves the phone's separate Xiaomi `splash` partition in place.
+
 If a RAM boot fails, return to OEM fastboot. If only userdata was written, restore this phone's saved userdata in its original format. If the persistent loader was also changed, restore its **entire original boot_a**. Verify the readback from recovery and reboot. Keep the saved partition bytes and their digests until personal data and the previous system have been checked. The project has verified saving the old boot slot and the upgraded slot readback. A complete return to factory Android remains untested.
 
 On a clean Linux install the owner chooses a PIN on the phone. SSH is initially disabled. Check login, both cameras with pictures and video playback, fingerprint enrollment, accepted and rejected unlocks, PIN fallback, and a reboot before relying on a new image. Re-run those checks for each hardware variant.
