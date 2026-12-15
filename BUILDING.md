@@ -56,18 +56,23 @@ The following commands prepare libfprint 1.94.9 and build its Daisy backend in t
 
 ```sh
 curl -fLO https://deb.debian.org/debian/pool/main/libf/libfprint/libfprint_1.94.9.orig.tar.xz
-sh fingerprint/libfprint/prepare.sh libfprint_1.94.9.orig.tar.xz libfprint-src
-meson setup build-fprint libfprint-src --buildtype=release -Ddrivers=daisy_goodix_live \
+mkdir fprint-workspace
+sh fingerprint/libfprint/prepare.sh libfprint_1.94.9.orig.tar.xz fprint-workspace/work
+(cd fprint-workspace && meson setup build work --buildtype=release -Ddrivers=daisy_goodix_live \
     -Dintrospection=false -Ddoc=false -Dinstalled-tests=false -Dudev_rules=disabled \
-    -Dudev_hwdb=disabled -Dgtk-examples=false -Dc_args=-mcpu=cortex-a53 -Dcpp_args=-mcpu=cortex-a53
-ninja -C build-fprint libfprint/libfprint-2.so.2.0.0
+    -Dudev_hwdb=disabled -Dgtk-examples=false -Dc_args=-mcpu=cortex-a53 -Dcpp_args=-mcpu=cortex-a53)
+ninja -C fprint-workspace/build libfprint/libfprint-2.so.2.0.0
+export PKG_CONFIG_PATH="$PWD/fprint-workspace/build/meson-uninstalled${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+cc -O2 -mcpu=cortex-a53 -o fp-client fingerprint/libfprint/client.c \
+    $(pkg-config --cflags --libs libfprint-2 gio-unix-2.0)
+make -B -C fingerprint/native FPRINT_BUILD="$PWD/fprint-workspace/build"
 ```
 
 ## Assemble packages and an internal image
 
 The following build starts from the original **clean base image**, digest `877941fb21fdd6658724104924db10fb9db8d4e46f2d93b91cfe77b8e0766a8f`. It requires Alpine APK v3 tools, Python 3.11+, GNU gettext, OpenSSL, util-linux, e2fsprogs, gzip and working AArch64 execution for package triggers. Use a disposable Linux build host. Run the package builder with root ownership of staged files as in the reference image build.
 
-1. Prepare an input tree matching the installed paths and SHA-256 values of entries marked `input` in [payload.json](system/payload.json). These include the external camera modules, GTK, Phoc and camera libraries. The staging script compiles the catalog, generates feedback tones and uses the new camera executable. The reference build uses the clean r7 package payload as its binary input tree.
+1. Prepare an input tree matching the installed paths and SHA-256 values of entries marked `input` in [payload.json](system/payload.json). These include GTK, Phoc, libcamera, fingerprint userspace, the haptics module and the lab device tree. The freshly built camera replaces the manifest’s reference executable. The external IMX486, link and Goodix kernel modules are inherited from the pinned base image. The staging script compiles the catalog, generates feedback tones and uses the new camera executable. The reference build uses the clean r7 package payload as its binary input tree.
 2. Supply your own APK signing key, its matching public key, and the original signed Alpine packages `encodings-1.1.0-r0.apk`, `mkfontscale-1.2.4-r0.apk` and `font-dejavu-2.37-r6.apk`. Keep the private key outside the checkout and output trees.
 3. Use a new directory for each command. The image script works on a copy, verifies the base, installs packages offline, compares installed payloads, checks clean first-login state, and runs read-only checks on both unmounted filesystems.
 

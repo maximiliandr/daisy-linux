@@ -25,7 +25,11 @@ with (root / "system/packages.lock.tsv").open() as stream:
 if packages.get("daisy-full-test") != "1.0_rc2-r8" or "netsurf" in packages:
     raise SystemExit("Package inventory does not match the candidate")
 
-tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+paths = {files / name for name in sources}
+paths.update(root.glob("*.md"))
+for directory in ("camera", "fingerprint", "first-login", "gtk", "kernel", "phoc", "system", "tools"):
+    for pattern in ("*.md", "*.py"):
+        paths.update((root / directory).rglob(pattern))
 with tempfile.TemporaryDirectory() as work:
     mo = Path(work) / "daisy.mo"
     subprocess.run(["msgfmt", "--check", "-o", mo, root / "po/ru.po"], check=True)
@@ -33,8 +37,8 @@ with tempfile.TemporaryDirectory() as work:
         catalog = gettext.GNUTranslations(stream)
     if catalog.info()["language"] != "ru" or catalog.gettext("Rear camera") == "Rear camera":
         raise SystemExit("Russian camera translation missing")
-    for name in filter(None, tracked):
-        p = root / name
+    for p in sorted(paths):
+        name = p.relative_to(root).as_posix()
         if p.suffix == ".py" or (p.is_relative_to(files) and b"python3" in p.read_bytes()[:30].split(b"\n")[0]):
             tree = ast.parse(p.read_text(), filename=name)
             for node in ast.walk(tree):
