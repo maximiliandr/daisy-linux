@@ -1,6 +1,6 @@
 # Daisy Linux for Xiaomi Mi A2 Lite
 
-A Phosh system for the Xiaomi Mi A2 Lite (`daisy`), based on Nura/postmarketOS. This repository is a **release candidate under preparation**. The hardware reference is RC2 r7. The next application package, r8, adds an English interface and a Russian translation.
+A Phosh system for the Xiaomi Mi A2 Lite (`daisy`), based on Nura/postmarketOS. RC2 r8 adds an English interface and a Russian translation. The bilingual image booted from internal storage on the reference handset and answered over USB. The table records the owner's application tests on r7.
 
 | What ran on the reference phone with r7 | Result |
 | --- | --- |

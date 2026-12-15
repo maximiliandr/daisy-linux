@@ -1,6 +1,6 @@
 # Install and recover on the reference Daisy
 
-This is the procedure for the development handset, an unlocked Xiaomi Mi A2 Lite in **OEM fastboot, slot A**, with an existing lk2nd installation and a verified full backup of its boot partition. A factory-Android phone, a different slot or another sensor configuration needs a separate bring-up. The r8 image is pending its hardware test.
+This procedure was used to install r8 on the development handset, an unlocked Xiaomi Mi A2 Lite in **OEM fastboot, slot A**, with the verified 36 MiB lk2nd and a full backup of its boot partition. A factory-Android phone, a different slot or another sensor configuration needs a separate bring-up.
 
 ## Before writing
 

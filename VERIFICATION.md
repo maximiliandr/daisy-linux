@@ -1,6 +1,6 @@
 # RC2 release preparation, 15 December 2026
 
-The owner tested r7 on a physical Xiaomi Mi A2 Lite. The r8 checks in this record used Linux build hosts, QEMU AArch64 and two disposable Phoc sessions. Installing r8 on a handset remains pending.
+The owner tested r7 on a physical Xiaomi Mi A2 Lite. The offline r8 checks used Linux build hosts, QEMU AArch64 and two disposable Phoc sessions. On 15 December 2026 the bilingual r8 image was also installed on that handset from Xiaomi OEM fastboot on slot A. All 33 userdata writes succeeded in 277.831 seconds. After a normal reboot using the installed 36 MiB lk2nd, the Linux USB gadget returned on the same physical port and answered three consecutive pings over USB.
 
 | Component | Check | Result |
 | --- | --- | --- |
