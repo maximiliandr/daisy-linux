@@ -4,38 +4,51 @@ This is a clean install to internal storage. **Installing r8 erases the files, a
 
 | What is on the phone now? | Which instructions apply? |
 | --- | --- |
-| Daisy Linux or Nura with lk2nd | [Start with an existing lk2nd](#start-with-an-existing-lk2nd). The r7 → r8 install was tested on a 4 GB / 64 GB Daisy with the project's 36 MiB loader in slot A. |
+| Linux with lk2nd already installed | [Start with an existing lk2nd](#start-with-an-existing-lk2nd). Check whether the installed loader matches the 36 MiB release file before deciding whether to update it. |
 | Factory Android, locked or already unlocked | [Start with factory Android](#start-with-factory-android). This route combines the Daisy unlock procedure with upstream lk2nd instructions. An end-to-end install from factory Android and a return to stock still need a handset test. |
 
-Both routes use a Linux PC and the same release files. The commands below cover the reference layout in slot A. If the active slot is B, the handset has 32 GB of storage or the partitions differ from the values below, stop before unlocking or writing. Those configurations have not been verified. [Handset test results](VERIFICATION.md)
+You can run the commands for either route on Windows or Linux with Android SDK Platform-Tools. The reference handset was a 4 GB / 64 GB Daisy with slot A active. If the active slot is B, the handset has 32 GB of storage or the partitions differ from the values below, stop before unlocking or writing. Those configurations have not been verified. [Handset test results](VERIFICATION.md)
 
 ## Prepare the files on the PC
 
-On Ubuntu, the host packages are `fastboot`, `adb`, `android-sdk-libsparse-utils`, `gzip`, `coreutils` and `diffutils`. Use a Linux terminal. Allow 12 GB for the image conversion, plus separate space for phone backups. From the GitHub release's **Assets**, download these four files into a new directory and open a terminal there.
+Use **Windows PowerShell** or a **Linux shell**. Install Google's Android SDK Platform-Tools for your operating system and add the extracted `platform-tools` directory to your PATH. On Windows, if you extracted `platform-tools` inside your working directory, run `$env:Path = (Resolve-Path .\platform-tools).Path + ';' + $env:Path` in that PowerShell window. Check that `fastboot --version` and `adb version` run. Fastboot writes the image in Xiaomi FASTBOOT mode. ADB reads backups in recovery. If Windows does not list the phone in one of these modes, check the USB driver for that mode in Device Manager. [Google Platform-Tools downloads](https://developer.android.com/tools/releases/platform-tools) · [Windows USB drivers](https://developer.android.com/studio/run/oem-usb)
 
-- `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz` and `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz.sha256` contain the compressed system image and its checksum.
-- `lk2nd-daisy-36m.img` and `lk2nd-daisy-36m.img.sha256` contain the second-stage loader and its checksum. Linux 7.3.9 needs its 36 MiB kernel layout. The stock lk2nd 22.0 layout overlaps the kernel at 32 MiB. [Loader build](BUILDING.md)
+Download these files from **Assets** into a new private working directory and open your terminal there. Keep the same working directory throughout the guide.
 
-Run these commands in order. Continue only if each succeeds, the checksum checks print `OK` and the final comparison exits without output.
+| Download | Purpose |
+| --- | --- |
+| `daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img` and its `.sha256` | Ready for fastboot on either OS. This is the Android sparse image used in the handset test. The separate `.img.gz` download contains the compressed raw disk image. |
+| `lk2nd-daisy-36m.img` and its `.sha256` | The second-stage loader with the 36 MiB kernel layout needed by this build. Stock lk2nd 22.0 places the device tree inside the new kernel’s RAM range. |
+
+**Windows PowerShell** — verify both downloads.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+foreach ($file in 'daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img', 'lk2nd-daisy-36m.img') {
+    $expected = ((Get-Content -LiteralPath "$file.sha256" -TotalCount 1) -split '\s+')[0]
+    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) {
+        throw "SHA-256 mismatch for $file"
+    }
+    "OK  $file"
+}
+```
+
+**Linux** — verify the same files.
 
 ```sh
-sha256sum -c daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz.sha256
+sha256sum -c daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img.sha256
 sha256sum -c lk2nd-daisy-36m.img.sha256
-gzip -dc daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz > daisy.img
-printf '%s  %s\n' 6f7dc915be6bf592907edb51ebd28330e1ed7e14b98908b0ac00a2d1a536a683 daisy.img | sha256sum -c -
-img2simg daisy.img daisy.sparse.img
-simg2img daisy.sparse.img daisy.roundtrip.img
-cmp daisy.img daisy.roundtrip.img
 ```
+
+Continue when both files report `OK`. The loader is 348,176 bytes and the sparse image is 2,130,086,320 bytes.
 
 ## Identify the phone in Xiaomi fastboot
 
 Power off the phone. Remove any bootable microSD card so the first-boot check uses internal storage. Hold **Volume Down** while powering on, starting with the button already pressed. Look for Xiaomi's **FASTBOOT** screen. A menu identifying itself as **lk2nd** is the second-stage bootloader's own fastboot interface. All `fastboot` commands in this guide run at the **Xiaomi** screen. [Daisy button sequence](https://twrp.me/xiaomi/xiaomimia2lite.html) · [lk2nd boot modes](https://github.com/msm8916-mainline/lk2nd/blob/22.0/README.md#usage)
 
-Connect only the intended phone and run `fastboot devices`. Copy its serial from the first column into the assignment below. Use the same terminal for the remaining commands. Recheck the device and active slot whenever you return to Xiaomi fastboot.
+Connect only the intended phone and run `fastboot devices`. Copy the serial from the first column. In **PowerShell**, set `$SERIAL = 'your-fastboot-serial'`. In **Linux**, set `SERIAL='your-fastboot-serial'`. The following fastboot commands work in both shells. Recheck the device and active slot whenever you return to Xiaomi fastboot.
 
-```sh
-SERIAL='replace-with-your-fastboot-serial'
+```text
 fastboot -s "$SERIAL" getvar product
 fastboot -s "$SERIAL" getvar current-slot
 fastboot -s "$SERIAL" getvar partition-size:boot_a
@@ -48,9 +61,9 @@ The reference returned `daisy`, slot `a`, a 64 MiB `boot_a` (`0x4000000`) and `u
 ## Start with an existing lk2nd
 
 1. [Prepare the files on the PC](#prepare-the-files-on-the-pc), [identify the phone in Xiaomi fastboot](#identify-the-phone-in-xiaomi-fastboot) and confirm `unlocked: yes`. [Save the current partitions](#save-the-current-partitions) before replacing the installed system.
-2. On the PC, compare the start of **your own full slot backup** with the verified release loader. Run `cmp -n 348176 boot_a.before.img lk2nd-daisy-36m.img`. A successful, silent comparison identifies the required loader. The version number `22.0` alone is insufficient. If either file cannot be read, stop here.
-3. [Write r8 to internal storage](#write-r8-to-internal-storage). If the prefix matched, run `fastboot -s "$SERIAL" reboot` from Xiaomi fastboot, then [check the first boot](#check-the-first-boot). This route leaves the boot slot as it is.
-4. If the backup was verified and `cmp` reported differing bytes, [boot once from RAM](#boot-once-from-ram). After a successful login, use [Update an existing lk2nd](#update-an-existing-lk2nd) to keep the new loader across reboots.
+2. [Check the installed loader](#check-the-installed-loader) using the verified backup of this phone’s slot A. Two loaders can both say `22.0` and still have different kernel layouts.
+3. [Write the system image](#write-r8-to-internal-storage). If the loader matched, run `fastboot -s "$SERIAL" reboot` and [check the first boot](#check-the-first-boot). This route writes only `userdata`.
+4. If the loader differed, [boot once from RAM](#boot-once-from-ram). After a successful login, [update the existing lk2nd](#update-an-existing-lk2nd) so the next boot uses the compatible loader.
 
 ## Start with factory Android
 
@@ -64,30 +77,89 @@ The reference returned `daisy`, slot `a`, a 64 MiB `boot_a` (`0x4000000`) and `u
 
 Use a trusted recovery for **daisy** with root ADB access. For example, on an unlocked phone the Daisy TWRP instructions describe temporarily booting a model-specific recovery with `fastboot -s "$SERIAL" boot <recovery.img>`. Replace the placeholder with your verified recovery file. Keep the partitions read-only and unmount Data and internal storage before copying. A temporary recovery may be unable to decrypt Android files, which is why the personal export comes first. [TWRP for Daisy](https://twrp.me/xiaomi/xiaomimia2lite.html)
 
-In the same Linux terminal, run `adb devices`, identify the phone again and set `RECOVERY_SERIAL` to the serial **shown in recovery**. Save the raw partitions to a private directory on the PC. The full userdata copy on the reference handset needs about 55 GB. These examples use the by-name links in Android recovery. Confirm they exist and compare their byte sizes with the Xiaomi fastboot results.
+Run `adb devices` in recovery. In **PowerShell**, set `$RECOVERY_SERIAL = 'your-recovery-serial'`. In **Linux**, set `RECOVERY_SERIAL='your-recovery-serial'`. Use the serial **shown in recovery**. Allow about 55 GB for the full userdata backup on this handset, plus room for the boot slot and downloads. Use a filesystem that supports large files, such as NTFS or ext4.
 
-```sh
-RECOVERY_SERIAL='replace-with-your-recovery-serial'
+```text
 adb -s "$RECOVERY_SERIAL" shell id
 adb -s "$RECOVERY_SERIAL" shell 'cd /dev/block/bootdevice/by-name && ls -l boot_a userdata'
 adb -s "$RECOVERY_SERIAL" shell 'blockdev --getsize64 /dev/block/bootdevice/by-name/boot_a'
 adb -s "$RECOVERY_SERIAL" shell 'blockdev --getsize64 /dev/block/bootdevice/by-name/userdata'
+```
+
+Continue only when the recovery shell reports root (`uid=0`) and both sizes match the Xiaomi fastboot results. Use fresh backup filenames in the private working directory. Both commands below write to local files of the indicated names. If a backup with either name already exists, keep it and choose a new working directory before starting.
+
+**Windows PowerShell** — use Windows' `cmd.exe` for the two binary transfers so the raw bytes reach the files intact, including on Windows PowerShell 5.1.
+
+```powershell
+$env:DAISY_RECOVERY_SERIAL = $RECOVERY_SERIAL
+cmd.exe /d /c 'adb -s "%DAISY_RECOVERY_SERIAL%" exec-out cat /dev/block/bootdevice/by-name/boot_a > boot_a.before.img'
+if ($LASTEXITCODE -ne 0) { throw 'Boot backup failed' }
+cmd.exe /d /c 'adb -s "%DAISY_RECOVERY_SERIAL%" exec-out cat /dev/block/bootdevice/by-name/userdata > userdata.before.img'
+if ($LASTEXITCODE -ne 0) { throw 'Userdata backup failed' }
+Get-Item boot_a.before.img, userdata.before.img | Select-Object Name, Length
+'boot_a.before.img', 'userdata.before.img' | ForEach-Object {
+    '{0}  {1}' -f (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant(), $_
+} | Set-Content -Encoding ascii before.sha256
+Get-Content before.sha256
+```
+
+**Linux**
+
+```sh
 adb -s "$RECOVERY_SERIAL" exec-out cat /dev/block/bootdevice/by-name/boot_a > boot_a.before.img
 adb -s "$RECOVERY_SERIAL" exec-out cat /dev/block/bootdevice/by-name/userdata > userdata.before.img
 wc -c boot_a.before.img userdata.before.img
 sha256sum boot_a.before.img userdata.before.img > before.sha256
-adb -s "$RECOVERY_SERIAL" shell 'cd /dev/block/bootdevice/by-name && sha256sum boot_a userdata'
 cat before.sha256
 ```
 
-The shell must report root (`uid=0`). Check both PC file sizes and match both PC digests to their device digests, in the same order. Keep the files on the PC with enough space on a filesystem that supports large files. Return to Xiaomi fastboot and recheck the phone. Keep private backups out of public release directories.
+On either OS, compare the PC file sizes with the two device sizes above. Compare each digest in `before.sha256` with its corresponding device digest from this command.
+
+```text
+adb -s "$RECOVERY_SERIAL" shell 'cd /dev/block/bootdevice/by-name && sha256sum boot_a userdata'
+```
+
+Keep these private backups on the PC. Return to Xiaomi fastboot and recheck the phone only after sizes and hashes match.
+
+## Check the installed loader
+
+For a phone already running lk2nd, compare the first **348,176 bytes** of the verified 64 MiB `boot_a.before.img` with the release loader. A read error or unexpected size means the check failed.
+
+**Windows PowerShell** — keep this function in the same terminal for the optional loader update.
+
+```powershell
+function Get-DaisyBootParts($path) {
+    $reader = [IO.BinaryReader]::new([IO.File]::OpenRead((Resolve-Path -LiteralPath $path).Path))
+    try {
+        if ($reader.BaseStream.Length -ne 64MB) { throw 'Unexpected boot slot size' }
+        $prefix = [IO.MemoryStream]::new($reader.ReadBytes(348176))
+        try { $head = (Get-FileHash -InputStream $prefix -Algorithm SHA256).Hash }
+        finally { $prefix.Dispose() }
+        $tail = (Get-FileHash -InputStream $reader.BaseStream -Algorithm SHA256).Hash
+        [pscustomobject]@{ Loader = $head; Tail = $tail }
+    } finally { $reader.Dispose() }
+}
+$original = Get-DaisyBootParts 'boot_a.before.img'
+$loaderHash = (Get-FileHash -LiteralPath 'lk2nd-daisy-36m.img' -Algorithm SHA256).Hash
+$original.Loader -eq $loaderHash
+```
+
+`True` means the loader matches. `False` means it differs.
+
+**Linux**
+
+```sh
+cmp -n 348176 boot_a.before.img lk2nd-daisy-36m.img
+```
+
+Exit status 0 means the loader matches, 1 means it differs, and a higher value means an error. Continue with the matching branch under [Start with an existing lk2nd](#start-with-an-existing-lk2nd).
 
 ## Write r8 to internal storage
 
 **This is the step that overwrites `userdata` for both routes.** From Xiaomi fastboot on the verified unlocked handset, run the following command and wait for every chunk to succeed. The reference installation wrote 33 chunks. On failure, stay in fastboot and keep the original boot slot intact.
 
-```sh
-fastboot -s "$SERIAL" -S 64M flash userdata daisy.sparse.img
+```text
+fastboot -s "$SERIAL" -S 64M flash userdata daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img
 ```
 
 Continue with the reboot or RAM-boot step in the branch you chose.
@@ -100,6 +172,23 @@ From Xiaomi fastboot, run `fastboot -s "$SERIAL" boot lk2nd-daisy-36m.img`. This
 
 The reference phone had other data after lk2nd in its 64 MiB boot slot. Flashing a short image directly over an **existing lk2nd** slot can lose those bytes. After the RAM test, prepare a full replacement on the PC using this phone's verified backup. Keep the original file for recovery.
 
+**Windows PowerShell** — use the verified backup and the function from [Check the installed loader](#check-the-installed-loader).
+
+```powershell
+$savedHash = ((Get-Content before.sha256 -TotalCount 1) -split '\s+')[0]
+if ((Get-FileHash boot_a.before.img -Algorithm SHA256).Hash -ne $savedHash) { throw 'Boot backup changed' }
+$loader = [IO.File]::ReadAllBytes((Resolve-Path lk2nd-daisy-36m.img).Path)
+$replacement = Join-Path (Get-Location).Path 'boot_a.r8.img'
+[IO.File]::Copy((Resolve-Path boot_a.before.img).Path, $replacement, $false)
+$stream = [IO.File]::OpenWrite($replacement)
+try { $stream.Write($loader, 0, $loader.Length) } finally { $stream.Dispose() }
+$patched = Get-DaisyBootParts $replacement
+if ($patched.Loader -ne $loaderHash -or $patched.Tail -ne $original.Tail) { throw 'Boot slot comparison failed' }
+Get-FileHash -LiteralPath $replacement -Algorithm SHA256
+```
+
+**Linux**
+
 ```sh
 sha256sum -c before.sha256
 cp boot_a.before.img boot_a.r8.img
@@ -107,9 +196,10 @@ dd if=lk2nd-daisy-36m.img of=boot_a.r8.img conv=notrunc status=none
 cmp -n 348176 lk2nd-daisy-36m.img boot_a.r8.img
 cmp -i 348176 boot_a.before.img boot_a.r8.img
 wc -c boot_a.r8.img
+sha256sum boot_a.r8.img
 ```
 
-Both comparisons must succeed and the resulting file must be 67,108,864 bytes. In Xiaomi fastboot recheck the device, unlock status and slot A, then run `fastboot -s "$SERIAL" flash boot_a boot_a.r8.img`. After success, temporarily boot recovery again and compute the SHA-256 of the entire on-device `boot_a`. Compare it with `sha256sum boot_a.r8.img` on the PC. Reboot normally only when they match. On the development phone the full slot readback matched and the saved tail was intact. [Verification](VERIFICATION.md)
+Continue only after the new loader prefix and original tail both verify and the file is 67,108,864 bytes. In Xiaomi fastboot recheck the device, unlock status and slot A, then run `fastboot -s "$SERIAL" flash boot_a boot_a.r8.img`. After success, temporarily boot recovery again and compute the SHA-256 of the entire on-device `boot_a`. Compare it with the PC digest printed above. Reboot normally only when they match. On the development phone the full slot readback matched and the saved tail was intact. [Verification](VERIFICATION.md)
 
 ## Check the first boot
 

@@ -51,9 +51,9 @@ The new stable base includes fixes for [TCP/IPv4 (CVE-2026-98432)](https://ubunt
 
 ## Download and install
 
-RC2 r8 is distributed as a full system image for a clean install. **Flashing the image replaces the contents of `userdata`, including files and settings from a previous installation.** Download the system image `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz`, the loader `lk2nd-daisy-36m.img` and the matching `.sha256` file for each from **Assets**. The guide uses the filenames exactly as downloaded.
+RC2 r8 is distributed as a full system image for a clean install. **Flashing the image replaces the contents of `userdata`, including files and settings from a previous installation.** On Windows or Linux, download the ready-to-flash `daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img`, the loader `lk2nd-daisy-36m.img` and their two `.sha256` files from **Assets**. Android SDK Platform-Tools supplies `fastboot` for flashing and `adb` for backups in recovery.
 
-- [**Already using lk2nd?**](INSTALL.md#start-with-an-existing-lk2nd) The guide shows how to identify the installed loader. The tested r7 → r8 path on slot A writes only `userdata`. An older loader needs a separate update.
+- [**Already using lk2nd?**](INSTALL.md#start-with-an-existing-lk2nd) Compare the installed loader with the release file. If they match, keep it and flash only `userdata`.
 - [**Coming from factory Android?**](INSTALL.md#start-with-factory-android) Back up personal files before unlocking. The guide covers locked and unlocked phones, a one-time boot from RAM and installing the loader after the desktop opens. The full route from stock Android and the return to stock are still untested.
 
 ## Open-source implementation
