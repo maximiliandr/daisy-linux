@@ -121,4 +121,6 @@ During normal startup, lk2nd can briefly show the board name and loader version 
 
 If a RAM boot failed, power off and use **Volume Down + Power** to return to Xiaomi fastboot. If only `userdata` was changed, restore it from this phone's original raw backup in a trusted recovery with Data unmounted. If the loader was written too, restore the **entire original** `boot_a.before.img` to slot A. Check both raw partition sizes and SHA-256 against `before.sha256` after restoring and before rebooting.
 
+On 11 November 2026 this handset moved from Android to the stock Nura v26.06 Phosh build using Xiaomi fastboot. The system was written to `userdata` and lk2nd 22.0-r0 to `boot_a`. The owner reached the desktop and used the touchscreen. The later r8 test began with Linux already installed in slot A.
+
 For a factory Android phone, the raw copies restore the state **at backup time**, which may be after the unlock reset. If a stock reinstall is needed, use the factory package matching this exact Daisy and restore your personal export after Android boots. Keep the bootloader unlocked while custom partitions are installed. The project verified the original boot backup and the full upgraded slot readback on its Linux handset. A complete stock Android restore has not been tested.

@@ -22,6 +22,19 @@ If you try it on your Mi A2 Lite, I’d like to hear what worked, what broke, or
 | <img src="docs/photos/phosh-apps.jpg" width="300" alt="Phosh app drawer with Daisy Camera, Daisy Video, Daisy Lab and Fingerprint"> | <img src="docs/photos/daisy-lab.jpg" width="300" alt="Daisy Lab with a 650 MHz GPU limit and 2.016 GHz CPU limit selected"> |
 | The project apps alongside the standard Nura apps. | The standard CPU and GPU limits are selected. Higher limits are optional. |
 
+## Cameras and sensors on my Daisy
+
+I built r8 for my 4 GB / 64 GB Mi A2 Lite. These are the parts I could identify on that phone.
+
+| Component | Hardware and observations |
+| --- | --- |
+| Main rear camera | Sony IMX486, 12 MP, with an Ofilm autofocus actuator. Daisy Camera took photos and recorded video. |
+| Front camera | OmniVision OV5675, 5 MP, fixed focus. Photo and video capture worked. |
+| Auxiliary rear camera | Xiaomi lists the Samsung S5K5E8 for this position. I haven’t verified its chip ID on my phone or captured images from it in r8. [Xiaomi board description](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/blob/46a57878aa01f4e7bfc7ba0efd4a4ea02e7de557/arch/arm/boot/dts/qcom/msm8953-camera-sensor-qrd.dtsi#L144) |
+| Fingerprint reader | Goodix GF3258DN2. I enrolled a finger and used it to unlock Phosh. |
+| Touchscreen | Linux registered a Goodix touchscreen. The active device tree identifies it as GT917D. |
+| Motion and light | Earlier Linux tests on this handset recorded accelerometer and gyroscope readings from the ST LSM6DSL and light readings from the Lite‑On LTRF216A. |
+
 ## What changes from stock Nura?
 
 | Feature | Stock Nura v26.06 on the test phone | Daisy Linux |
@@ -33,6 +46,8 @@ If you try it on your Mi A2 Lite, I’d like to hear what worked, what broke, or
 | Kernel | Linux 7.0.9 for MSM8953. | Linux 7.3.9 with the board and driver changes for this phone. |
 
 **Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN. I'd welcome help exploring TEE-based fingerprint matching for a future release.
+
+**SIM, Wi-Fi and calls.** My phone recognized the SIM. Mobile data and Wi‑Fi worked in ordinary use, and I received text messages. I haven’t tested voice calls or systematically tested the modem and Wi‑Fi. Outgoing SMS is unverified.
 
 **USB, SSH and charging.** The USB network connection to my PC and SSH sessions over it have been stable in my tests so far. SSH is off by default on a fresh install.
 

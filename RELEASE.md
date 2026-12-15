@@ -2,7 +2,7 @@
 
 Daisy Linux is my personal experiment with Nura on the Xiaomi Mi A2 Lite (`daisy`). Compared with stock Nura v26.06 on this phone, RC2 r8 adds rear-camera support and fingerprint unlock, fixes front-camera capture and reduces the work needed to redraw the Phosh desktop. It runs Linux 7.3.9. The Daisy apps follow the desktop language and include English and Russian.
 
-I tested a clean install to internal storage on my 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md)
+I tested a clean install to internal storage on my 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md) [Cameras and sensors on my Daisy](README.md#cameras-and-sensors-on-my-daisy)
 
 I share this image as is, without warranty. If you try r8, I welcome successful test reports, bug reports and suggestions in this repository’s **Issues** tab. Please mention your phone’s RAM and storage sizes and what you tried.
 
@@ -13,6 +13,10 @@ The rear camera takes 12 MP or 3 MP photos with autofocus. You can select the fo
 Both cameras saved JPEGs and recorded **720p at 30 fps** with microphone audio. The clips played back on the phone. The rear camera also offers 4:3 and 1080p video modes and a 60 fps setting at 720p. HD clips currently stop at 60 seconds and 4:3 clips at 120 seconds. Support for the camera flash is planned.
 
 In a fixed GTK rendering test, the average time for one render call fell from **96 ms to 71 ms**. In a separate small animation, the median area reported for repaint fell from the whole buffer to **1.8%**. These measurements cover those two workloads. Daisy Lab also offers optional clock controls. Short hardware tests reached a 2.15 GHz CPU limit and GPU limits of 685 and 725 MHz, then restored the original settings. Sustained overclocking remains unverified.
+
+## Phone connectivity
+
+My phone recognized the SIM. Mobile data and Wi‑Fi worked in ordinary use, and I received text messages. I haven’t tested voice calls or systematically tested the modem and Wi‑Fi. Outgoing SMS is unverified.
 
 ## USB and charging
 
@@ -34,7 +38,7 @@ The new stable base includes fixes for [TCP/IPv4 (CVE-2026-98432)](https://ubunt
 
 ## Download and install
 
-**Installing r8 erases user data.** Download the system image `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz`, the loader `lk2nd-daisy-36m.img` and the matching `.sha256` file for each from **Assets**. The guide uses the filenames exactly as downloaded.
+**Installing r8 erases user data.** This release provides a clean image. An upgrade from an existing Daisy install that preserves personal data has yet to be tested. Download the system image `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz`, the loader `lk2nd-daisy-36m.img` and the matching `.sha256` file for each from **Assets**. The guide uses the filenames exactly as downloaded.
 
 - [**Already using lk2nd?**](INSTALL.md#start-with-an-existing-lk2nd) The guide shows how to identify the installed loader. The tested r7 → r8 path on slot A writes only `userdata`. An older loader needs a separate update.
 - [**Coming from factory Android?**](INSTALL.md#start-with-factory-android) Back up personal files before unlocking. The guide covers locked and unlocked phones, a one-time boot from RAM and installing the loader after the desktop opens. The full route from stock Android and the return to stock are still untested.

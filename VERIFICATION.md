@@ -4,6 +4,8 @@ The owner tested r7 on a physical Xiaomi Mi A2 Lite. The offline r8 checks used 
 
 The owner confirmed that the first-login wizard appeared on the phone after this clean r8 boot. The camera, playback and fingerprint results listed for r7 remain the comparison for the next application tests.
 
+Earlier Linux hardware checks on this same phone registered a Goodix touchscreen and recorded IIO samples for `lsm6dsl_accel`, `lsm6dsl_gyro` and `ltrf216a`. Those readings identify the motion and ambient-light sensors. They predate r8. The auxiliary rear camera still lacks a handset chip-ID and capture result for r8.
+
 Before that r8 install, the 36 MiB lk2nd had booted from RAM on the same handset. The persistent upgrade replaced the first 348,176 bytes of its existing slot A loader. The full 64 MiB readback matched the expected image and every byte after the replacement matched the original slot. First installation over factory Android and a full stock restore have not been tested.
 
 | Component | Check | Result |
