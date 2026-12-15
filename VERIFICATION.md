@@ -2,6 +2,8 @@
 
 The owner tested r7 on a physical Xiaomi Mi A2 Lite. The offline r8 checks used Linux build hosts, QEMU AArch64 and two disposable Phoc sessions. On 15 December 2026 the bilingual r8 image was also installed on that handset from Xiaomi OEM fastboot on slot A. All 33 userdata writes succeeded in 277.831 seconds. After a normal reboot using the installed 36 MiB lk2nd, the Linux USB gadget returned on the same physical port and answered three consecutive pings over USB.
 
+The owner confirmed that the first-login wizard appeared on the phone after this clean r8 boot. The camera, playback and fingerprint results listed for r7 remain the comparison for the next application tests.
+
 | Component | Check | Result |
 | --- | --- | --- |
 | lk2nd 22.0 | Built from its pinned public tag archive with the 36 MiB kernel layout | All 348,176 bytes match the loader used on the phone. SHA-256 `fe25dae20a4a8d25da19d2d4470351828d1cd885e07d4483ae7090a1e23609b0`. |
