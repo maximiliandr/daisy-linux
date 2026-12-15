@@ -1,5 +1,7 @@
 -- Daisy Video · input stays in the player's own window, no IPC server.
 local mp=require('mp')
+local language = os.getenv('LANGUAGE') or os.getenv('LC_ALL') or os.getenv('LC_MESSAGES') or os.getenv('LANG') or 'en'
+local russian = language:lower():match('^ru') ~= nil
 local assdraw=require('mp.assdraw')
 local overlay=mp.create_osd_overlay('ass-events')
 local shown=false
@@ -45,7 +47,7 @@ local function paint()
     local fps=mp.get_property_number('container-fps',0)
     label(44,23,clock(cur),15)
     label(292,23,clock(dur),15)
-    label(168,23,fps>0 and (tostring(math.floor(fps+0.5))..' кадр/с') or 'Daisy',14,mint)
+    label(168,23,fps>0 and (tostring(math.floor(fps+0.5))..(russian and ' кадр/с' or ' fps')) or 'Daisy',14,mint)
     rect(20,43,296,4,2,'705936')
     rect(20,43,math.max(4,f*296),4,2,mint)
     rect(14+f*296,39,12,12,6,gold)
@@ -60,8 +62,8 @@ local function paint()
         rect(171,77,5,20,2,'2C2110')
     end
     label(35,87,'×',35)
-    label(98,87,'−5 с',17)
-    label(238,87,'+5 с',17)
+    label(98,87,russian and '−5 с' or '−5 s',17)
+    label(238,87,russian and '+5 с' or '+5 s',17)
     label(301,87,'↻',33,gold)
     overlay.res_x=w
     overlay.res_y=h

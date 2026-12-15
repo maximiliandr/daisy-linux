@@ -6,7 +6,7 @@ BUILD ?= build
 APP := $(BUILD)/daisy-camera
 TEST := $(BUILD)/preview-test
 CAMERA_FLAGS := -std=c++20 -O3 -mcpu=cortex-a53 -Wall -Wextra -pthread
-CAMERA_LIBS := -lcamera -lcamera-base -lSDL2 -lSDL2_ttf -ljpeg
+CAMERA_LIBS := -lcamera -lcamera-base -lSDL2 -lSDL2_ttf -ljpeg -lintl
 
 .PHONY: all check check-preview
 .DELETE_ON_ERROR:

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Отпечаток
+Name=Fingerprint
 Name[ru]=Отпечаток
 Exec=/usr/bin/python3 -I -B /usr/local/lib/daisy-map-plus/app.py
 Icon=org.daisytools.Fingerprint

@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Daisy Видео
-Comment=Ролики с камеры Daisy
+Name=Daisy Video
+Name[ru]=Daisy Видео
+Comment=Play recordings from Daisy Camera
+Comment[ru]=Ролики с камеры Daisy
 Exec=/usr/bin/python3 -I -B /usr/lib/daisy-video/video.py %f
 TryExec=/usr/bin/mpv
 Icon=org.daisytools.Video
