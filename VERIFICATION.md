@@ -4,6 +4,8 @@ The owner tested r7 on a physical Xiaomi Mi A2 Lite. The offline r8 checks used 
 
 The owner confirmed that the first-login wizard appeared on the phone after this clean r8 boot. The camera, playback and fingerprint results listed for r7 remain the comparison for the next application tests.
 
+Before that r8 install, the 36 MiB lk2nd had booted from RAM on the same handset. The persistent upgrade replaced the first 348,176 bytes of its existing slot A loader. The full 64 MiB readback matched the expected image and every byte after the replacement matched the original slot. First installation over factory Android and a full stock restore have not been tested.
+
 | Component | Check | Result |
 | --- | --- | --- |
 | lk2nd 22.0 | Built from its pinned public tag archive with the 36 MiB kernel layout | All 348,176 bytes match the loader used on the phone. SHA-256 `fe25dae20a4a8d25da19d2d4470351828d1cd885e07d4483ae7090a1e23609b0`. |

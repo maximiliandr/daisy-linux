@@ -26,18 +26,10 @@ The new stable base includes fixes for [TCP/IPv4 (CVE-2026-98432)](https://ubunt
 
 ## Download and install
 
-**A clean install erases the phone’s user data.** The tested starting point is an unlocked Mi A2 Lite with the project’s 36 MiB lk2nd bootloader already installed in slot A. During normal boot, lk2nd may briefly display the board name and loader version before the Nura splash. The installation leaves the handset's Xiaomi splash partition in place. Installation directly from factory Android remains unverified.
+**Installing r8 erases user data.** Download the system image `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz`, the loader `lk2nd-daisy-36m.img` and the matching `.sha256` file for each from **Assets**. The guide uses the filenames exactly as downloaded.
 
-The separate **Assets** files `lk2nd-daisy-36m.img` and `lk2nd-daisy-36m.img.sha256` provide the second-stage loader and its checksum. Flashing the system image updates only `userdata`. If the active slot already has the verified 36 MiB loader, it is ready for r8. For an older loader, read the RAM-boot and full-slot backup instructions in `INSTALL.md` before making a permanent change.
-
-1. Open **Source code (zip)** under **Assets** and read `INSTALL.md` for the bootloader, backup and recovery steps.
-2. Download `daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz` and its matching `.sha256` file. This is the compressed image for the `userdata` partition. From the download directory on Linux, verify it with the command below.
-
-   ```sh
-   sha256sum -c daisy-phosh-7.3.9-rc2-r8-bilingual.img.gz.sha256
-   ```
-
-3. Follow the sparse conversion and flashing steps in `INSTALL.md`. The guide calls the downloaded file `daisy.img.gz`. On first boot, choose a PIN on the phone.
+- [**Already using lk2nd?**](INSTALL.md#start-with-an-existing-lk2nd) The guide shows how to identify the installed loader. The tested r7 → r8 path on slot A writes only `userdata`. An older loader needs a separate update.
+- [**Coming from factory Android?**](INSTALL.md#start-with-factory-android) Back up personal files before unlocking. The guide covers locked and unlocked phones, a one-time boot from RAM and installing the loader after the desktop opens. The full route from stock Android and the return to stock are still untested.
 
 ## Open-source implementation
 

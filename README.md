@@ -4,7 +4,9 @@ Daisy Linux is an independent build of Nura (formerly postmarketOS) for the Xiao
 
 You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. The build also includes desktop optimizations for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
 
-**RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md) · [Installation and recovery](INSTALL.md)
+**RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md)
+
+**Installing r8 erases user data.** If the phone already runs Linux, start with the [existing lk2nd guide](INSTALL.md#start-with-an-existing-lk2nd). If it still runs Android, see the [factory Android guide](INSTALL.md#start-with-factory-android). The factory route has yet to be tested end to end on a stock handset.
 
 ## Photos from the test handset
 
