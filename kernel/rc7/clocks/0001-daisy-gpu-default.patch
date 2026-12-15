@@ -1,0 +1,220 @@
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -15,6 +15,9 @@
+ 
+ #include <linux/string_helpers.h>
+ #include <linux/devcoredump.h>
++#include <linux/of.h>
++#include <linux/pm_qos.h>
++#include <linux/units.h>
+ #include <linux/sched/task.h>
+ #include <linux/sched/mm.h>
+ #include <linux/utsname.h>
+@@ -56,10 +59,43 @@
+ 	return 0;
+ }
+ 
++static int msm_gpu_set_daisy_boot_rate(struct device *dev, unsigned long rate)
++{
++	struct dev_pm_opp *opp;
++	s32 qos_max;
++
++	rate = min(rate, MSM_GPU_DAISY_DEFAULT_FREQ);
++	qos_max = dev_pm_qos_read_value(dev, DEV_PM_QOS_MAX_FREQUENCY);
++	if (qos_max != PM_QOS_MAX_FREQUENCY_DEFAULT_VALUE)
++		rate = min(rate, (unsigned long)qos_max * HZ_PER_KHZ);
++
++	opp = dev_pm_opp_find_freq_floor(dev, &rate);
++	if (PTR_ERR_OR_ZERO(opp) == -ERANGE) {
++		/* As with devfreq, the lowest OPP is the minimum usable rate. */
++		rate = 0;
++		opp = dev_pm_opp_find_freq_ceil(dev, &rate);
++	}
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++
++	dev_pm_opp_put(opp);
++	return dev_pm_opp_set_rate(dev, rate);
++}
++
+ static int enable_clk(struct msm_gpu *gpu)
+ {
+-	if (gpu->core_clk && gpu->fast_rate)
+-		dev_pm_opp_set_rate(&gpu->pdev->dev, gpu->fast_rate);
++	struct device *dev = &gpu->pdev->dev;
++	int ret;
++
++	if (gpu->core_clk && gpu->fast_rate) {
++		if (of_machine_is_compatible("xiaomi,daisy")) {
++			ret = msm_gpu_set_daisy_boot_rate(dev, gpu->fast_rate);
++			if (ret)
++				return ret;
++		} else {
++			dev_pm_opp_set_rate(dev, gpu->fast_rate);
++		}
++	}
+ 
+ 	/* Set the RBBM timer rate to 19.2Mhz */
+ 	if (gpu->rbbmtimer_clk)
+@@ -109,8 +145,10 @@
+ 		return ret;
+ 
+ 	ret = enable_clk(gpu);
+-	if (ret)
++	if (ret) {
++		disable_pwrrail(gpu);
+ 		return ret;
++	}
+ 
+ 	ret = enable_axi(gpu);
+ 	if (ret)
+--- a/drivers/gpu/drm/msm/msm_gpu.h
++++ b/drivers/gpu/drm/msm/msm_gpu.h
+@@ -120,6 +120,8 @@
+ 	int asid;
+ };
+ 
++#define MSM_GPU_DAISY_DEFAULT_FREQ 650000000UL
++
+ /**
+  * struct msm_gpu_devfreq - devfreq related state
+  */
+--- a/drivers/gpu/drm/msm/msm_gpu_devfreq.c
++++ b/drivers/gpu/drm/msm/msm_gpu_devfreq.c
+@@ -10,6 +10,7 @@
+ #include <linux/devfreq.h>
+ #include <linux/devfreq_cooling.h>
+ #include <linux/math64.h>
++#include <linux/of.h>
+ #include <linux/units.h>
+ 
+ /*
+@@ -22,6 +23,7 @@
+ 	struct msm_gpu *gpu = dev_to_gpu(dev);
+ 	struct msm_gpu_devfreq *df = &gpu->devfreq;
+ 	struct dev_pm_opp *opp;
++	int ret = 0;
+ 
+ 	/*
+ 	 * Note that devfreq_recommended_opp() can modify the freq
+@@ -47,13 +49,21 @@
+ 		mutex_lock(&df->lock);
+ 		gpu->funcs->gpu_set_freq(gpu, opp, df->suspended);
+ 		mutex_unlock(&df->lock);
++	} else if (of_machine_is_compatible("xiaomi,daisy")) {
++		/* QoS can change before runtime resume has enabled the clocks. */
++		mutex_lock(&df->lock);
++		if (!df->suspended)
++			ret = dev_pm_opp_set_rate(dev, *freq);
++		else if (df->devfreq)
++			*freq = df->devfreq->previous_freq;
++		mutex_unlock(&df->lock);
+ 	} else {
+ 		dev_pm_opp_set_rate(dev, *freq);
+ 	}
+ 
+ 	dev_pm_opp_put(opp);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static unsigned long get_freq(struct msm_gpu *gpu)
+@@ -140,6 +150,10 @@
+ {
+ 	struct msm_gpu_devfreq *df = &gpu->devfreq;
+ 	struct msm_drm_private *priv = gpu->dev->dev_private;
++	struct device *dev = &gpu->pdev->dev;
++	struct dev_pm_qos_request startup_max = {};
++	const s32 default_max_khz = MSM_GPU_DAISY_DEFAULT_FREQ / HZ_PER_KHZ;
++	bool daisy = of_machine_is_compatible("xiaomi,daisy");
+ 	int ret;
+ 
+ 	/* We need target support to do devfreq */
+@@ -166,6 +180,17 @@
+ 	}
+ 
+ 	msm_devfreq_profile.initial_freq = gpu->fast_rate;
++	if (daisy) {
++		/* Cap the governor while devfreq registers its sysfs request. */
++		ret = dev_pm_qos_add_request(dev, &startup_max,
++					     DEV_PM_QOS_MAX_FREQUENCY,
++					     default_max_khz);
++		if (ret < 0)
++			goto err_qos;
++
++		msm_devfreq_profile.initial_freq =
++			min_t(unsigned long, gpu->fast_rate, MSM_GPU_DAISY_DEFAULT_FREQ);
++	}
+ 
+ 	/*
+ 	 * Don't set the freq_table or max_state and let devfreq build the table
+@@ -181,14 +206,25 @@
+ 			&priv->gpu_devfreq_config);
+ 
+ 	if (IS_ERR(df->devfreq)) {
+-		DRM_DEV_ERROR(&gpu->pdev->dev, "Couldn't initialize GPU devfreq\n");
+-		dev_pm_qos_remove_request(&df->boost_freq);
++		DRM_DEV_ERROR(dev, "Couldn't initialize GPU devfreq\n");
+ 		df->devfreq = NULL;
+-		return;
++		goto err_startup_max;
+ 	}
+ 
+ 	devfreq_suspend_device(df->devfreq);
+ 
++	if (daisy) {
++		/* Use the same request as max_freq so userspace can raise it. */
++		ret = dev_pm_qos_update_request(&df->devfreq->user_max_freq_req,
++						default_max_khz);
++		if (ret < 0) {
++			devm_devfreq_remove_device(dev, df->devfreq);
++			df->devfreq = NULL;
++			goto err_startup_max;
++		}
++		dev_pm_qos_remove_request(&startup_max);
++	}
++
+ 	gpu->cooling = of_devfreq_cooling_register(gpu->pdev->dev.of_node, df->devfreq);
+ 	if (IS_ERR(gpu->cooling)) {
+ 		DRM_DEV_ERROR(&gpu->pdev->dev,
+@@ -200,6 +236,15 @@
+ 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	msm_hrtimer_work_init(&df->idle_work, gpu->worker, msm_devfreq_idle_work,
+ 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++	return;
++
++err_startup_max:
++	if (daisy)
++		dev_pm_qos_remove_request(&startup_max);
++err_qos:
++	dev_pm_qos_remove_request(&df->boost_freq);
++	if (daisy)
++		DRM_DEV_ERROR(dev, "Couldn't initialize Daisy GPU frequency policy\n");
+ }
+ 
+ static void cancel_idle_work(struct msm_gpu_devfreq *df)
+@@ -322,8 +367,21 @@
+ 	 * chance to run, in which case the df->idle_freq would have
+ 	 * still been zero.  In this case, no need to change freq.
+ 	 */
+-	if (target_freq)
+-		msm_devfreq_target(&gpu->pdev->dev, &target_freq, 0);
++	if (target_freq) {
++		u32 flags = 0;
++
++		if (of_machine_is_compatible("xiaomi,daisy")) {
++			s32 qos_max;
++
++			/* A new QoS limit may have arrived since we went idle. */
++			qos_max = dev_pm_qos_read_value(&gpu->pdev->dev,
++						       DEV_PM_QOS_MAX_FREQUENCY);
++			if (qos_max != PM_QOS_MAX_FREQUENCY_DEFAULT_VALUE)
++				target_freq = min(target_freq, (unsigned long)qos_max * HZ_PER_KHZ);
++			flags = DEVFREQ_FLAG_LEAST_UPPER_BOUND;
++		}
++		msm_devfreq_target(&gpu->pdev->dev, &target_freq, flags);
++	}
+ 
+ 	mutex_unlock(&df->devfreq->lock);
+ 

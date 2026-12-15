@@ -1,0 +1,77 @@
+--- a/drivers/input/misc/pmi8998-haptics.c
++++ b/drivers/input/misc/pmi8998-haptics.c
+@@ -392,6 +392,7 @@
+ 
+ static int spmi_haptics_write_brake(struct spmi_haptics *haptics)
+ {
++	unsigned int actual;
+ 	int ret, i;
+ 	u8 val;
+ 
+@@ -408,7 +409,18 @@
+ 		val |= p << (i * 2);
+ 	}
+ 
+-	return spmi_haptics_write(haptics, haptics->base + HAP_BRAKE_REG, &val, 1);
++	ret = spmi_haptics_write(haptics, haptics->base + HAP_BRAKE_REG, &val, 1);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(haptics->regmap, haptics->base + HAP_BRAKE_REG, &actual);
++	if (ret)
++		return ret;
++	if (actual != val)
++		return dev_err_probe(haptics->dev, -EIO, "brake pattern readback mismatch\n");
++
++	dev_info(haptics->dev, "brake pattern %#04x verified\n", actual);
++	return 0;
+ }
+ 
+ static int spmi_haptics_write_buffer_config(struct spmi_haptics *haptics)
+@@ -782,7 +794,7 @@
+ 
+ 	atomic_set(&haptics->active, 1);
+ 
+-	vmax_mv = ((haptics->vmax - HAP_VMAX_MIN_MV) * haptics->magnitude) / 100 +
++	vmax_mv = ((haptics->vmax - HAP_VMAX_MIN_MV) * haptics->magnitude) / U8_MAX +
+ 					HAP_VMAX_MIN_MV;
+ 
+ 	dev_dbg(haptics->dev, "%s: magnitude: %d, vmax: %d", __func__,
+@@ -908,10 +920,33 @@
+ 	haptics->brake_pat[2] = 0x2;
+ 	haptics->brake_pat[3] = 0x1;
+ 
+-	ret = of_property_read_u8_array(node, "qcom,brake-pattern", haptics->brake_pat, 4);
+-	if (ret < 0 && ret != -EINVAL) {
+-		dev_err(&pdev->dev, "qcom,brake-pattern is invalid, ret = %d\n", ret);
+-		goto register_fail;
++	/* Mainline specifies four cells. Older Qualcomm DTBs used four bytes. */
++	if (of_property_present(node, "qcom,brake-pattern")) {
++		int bytes = of_property_count_u8_elems(node, "qcom,brake-pattern");
++
++		if (bytes == sizeof(u32) * HAP_BRAKE_PAT_LEN) {
++			u32 cells[HAP_BRAKE_PAT_LEN];
++
++			ret = of_property_read_u32_array(node, "qcom,brake-pattern",
++							 cells, ARRAY_SIZE(cells));
++			if (ret)
++				return ret;
++			for (i = 0; i < ARRAY_SIZE(cells); i++) {
++				if (cells[i] > HAP_BRAKE_PAT_MASK)
++					return -EINVAL;
++				haptics->brake_pat[i] = cells[i];
++			}
++		} else if (bytes == HAP_BRAKE_PAT_LEN) {
++			ret = of_property_read_u8_array(node, "qcom,brake-pattern",
++							haptics->brake_pat, HAP_BRAKE_PAT_LEN);
++			if (ret)
++				return ret;
++			for (i = 0; i < HAP_BRAKE_PAT_LEN; i++)
++				if (haptics->brake_pat[i] > HAP_BRAKE_PAT_MASK)
++					return -EINVAL;
++		} else {
++			return -EINVAL;
++		}
+ 	}
+ 
+ 	haptics->current_limit = HAP_ILIM_400_MA;

@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0
+obj-m += daisy_imx486_capture.o
+ccflags-y += -Werror

@@ -1,0 +1,15 @@
+/build/
+/inputs/
+/output/
+__pycache__/
+*.pyc
+*.o
+*.ko
+*.img
+*.img.gz
+*.apk
+*.pem
+*.key
+*.so
+*.so.*
+**/factory/

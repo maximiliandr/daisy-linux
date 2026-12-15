@@ -1,0 +1,47 @@
+--- a/drivers/media/platform/qcom/camss/camss-vfe.h
++++ b/drivers/media/platform/qcom/camss/camss-vfe.h
+@@ -70,6 +70,7 @@
+ 		struct {
+ 			int active_buf;
+ 			int wait_sof;
++			bool drop_update_pending;
+ 		} gen1;
+ 		struct {
+ 			int active_num;
+--- a/drivers/media/platform/qcom/camss/camss-vfe-gen1.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe-gen1.c
+@@ -153,8 +153,16 @@
+ 	unsigned int i;
+ 
+ 	/* We need to toggle update period to be valid on next frame */
+-	output->drop_update_idx++;
+-	output->drop_update_idx %= VFE_FRAME_DROP_UPDATES;
++	/* Keep one period change in flight until REG_UPDATE confirms it.
++	 * Two toggles before the hardware latches the update can restore the
++	 * previously active period, leaving the frame-drop counter running.
++	 * The latest safe buffer pattern is still written on every call.
++	 */
++	if (!output->gen1.drop_update_pending) {
++		output->drop_update_idx++;
++		output->drop_update_idx %= VFE_FRAME_DROP_UPDATES;
++		output->gen1.drop_update_pending = true;
++	}
+ 	drop_period = VFE_FRAME_DROP_VAL + output->drop_update_idx;
+ 
+ 	for (i = 0; i < output->wm_num; i++) {
+@@ -320,6 +328,7 @@
+ 	}
+ 
+ 	output->drop_update_idx = 0;
++	output->gen1.drop_update_pending = false;
+ 
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
+ 
+@@ -549,6 +558,7 @@
+ 	vfe->res->hw_ops->reg_update_clear(vfe, line_id);
+ 
+ 	output = &line->output;
++	output->gen1.drop_update_pending = false;
+ 
+ 	if (output->wait_reg_update) {
+ 		output->wait_reg_update = 0;

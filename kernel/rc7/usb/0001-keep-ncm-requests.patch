@@ -1,0 +1,169 @@
+--- a/drivers/usb/gadget/function/u_ether.c
++++ b/drivers/usb/gadget/function/u_ether.c
+@@ -48,6 +48,12 @@
+ 
+ #define UETH__VERSION	"29-May-2008"
+ 
++/* Daisy single-NCM experiment; pending I/O keeps its original ownership. */
++static bool daisy_keep_requests;
++module_param(daisy_keep_requests, bool, 0600);
++MODULE_PARM_DESC(daisy_keep_requests,
++	"Keep active NCM bulk requests across administrative netdev stop");
++
+ /* Experiments show that both Linux and Windows hosts allow up to 16k
+  * frame sizes. Set the max MTU size to 15k+52 to prevent allocating 32k
+  * blocks and still have efficient handling. */
+@@ -229,11 +235,16 @@
+ 	struct sk_buff	*skb = req->context, *skb2;
+ 	struct eth_dev	*dev = ep->driver_data;
+ 	int		status = req->status;
++	bool		resubmit = true;
+ 
+ 	switch (status) {
+ 
+ 	/* normal completion */
+ 	case 0:
++		if (!netif_running(dev->net)) {
++			dev->net->stats.rx_dropped++;
++			goto recycle;
++		}
+ 		skb_put(skb, req->actual);
+ 
+ 		if (dev->unwrap) {
+@@ -265,6 +276,11 @@
+ 				dev_kfree_skb_any(skb2);
+ 				goto next_frame;
+ 			}
++			if (!netif_running(dev->net)) {
++				dev->net->stats.rx_dropped++;
++				dev_kfree_skb_any(skb2);
++				goto next_frame;
++			}
+ 			skb2->protocol = eth_type_trans(skb2, dev->net);
+ 			dev->net->stats.rx_packets++;
+ 			dev->net->stats.rx_bytes += skb2->len;
+@@ -289,8 +305,8 @@
+ 		netdev_dbg(dev->net, "rx %s reset\n", ep->name);
+ 		defer_kevent(dev, WORK_RX_MEMORY);
+ quiesce:
+-		dev_kfree_skb_any(skb);
+-		goto clean;
++		resubmit = false;
++		break;
+ 
+ 	/* data overrun */
+ 	case -EOVERFLOW:
+@@ -303,15 +319,16 @@
+ 		break;
+ 	}
+ 
++recycle:
+ 	if (skb)
+ 		dev_kfree_skb_any(skb);
+-	if (!netif_running(dev->net)) {
+-clean:
+-		spin_lock(&dev->req_lock);
++	/* Pair the DOWN check/list return with rx_fill on a concurrent UP. */
++	spin_lock(&dev->req_lock);
++	if (!resubmit || !netif_running(dev->net)) {
+ 		list_add(&req->list, &dev->rx_reqs);
+-		spin_unlock(&dev->req_lock);
+ 		req = NULL;
+ 	}
++	spin_unlock(&dev->req_lock);
+ 	if (req)
+ 		rx_submit(dev, req, GFP_ATOMIC);
+ }
+@@ -434,7 +451,7 @@
+ 	spin_unlock(&dev->req_lock);
+ 
+ 	atomic_dec(&dev->tx_qlen);
+-	if (netif_carrier_ok(dev->net))
++	if (netif_running(dev->net) && netif_carrier_ok(dev->net))
+ 		netif_wake_queue(dev->net);
+ }
+ 
+@@ -595,7 +612,8 @@
+ 		dev->net->stats.tx_dropped++;
+ multiframe:
+ 		spin_lock_irqsave(&dev->req_lock, flags);
+-		if (list_empty(&dev->tx_reqs))
++		if (list_empty(&dev->tx_reqs) && netif_running(net) &&
++		    netif_carrier_ok(net))
+ 			netif_start_queue(net);
+ 		list_add(&req->list, &dev->tx_reqs);
+ 		spin_unlock_irqrestore(&dev->req_lock, flags);
+@@ -607,14 +625,19 @@
+ 
+ static void eth_start(struct eth_dev *dev, gfp_t gfp_flags)
+ {
++	unsigned long flags;
++
+ 	netdev_dbg(dev->net, "%s\n", __func__);
+ 
+ 	/* fill the rx queue */
+ 	rx_fill(dev, gfp_flags);
+ 
+-	/* and open the tx floodgates */
+-	atomic_set(&dev->tx_qlen, 0);
+-	netif_wake_queue(dev->net);
++	/* Pending requests can span administrative DOWN/UP. */
++	spin_lock_irqsave(&dev->req_lock, flags);
++	if (!list_empty(&dev->tx_reqs) && netif_running(dev->net) &&
++	    netif_carrier_ok(dev->net))
++		netif_wake_queue(dev->net);
++	spin_unlock_irqrestore(&dev->req_lock, flags);
+ }
+ 
+ static int eth_open(struct net_device *net)
+@@ -639,6 +662,7 @@
+ {
+ 	struct eth_dev	*dev = netdev_priv(net);
+ 	unsigned long	flags;
++	const bool keep_requests = READ_ONCE(daisy_keep_requests);
+ 
+ 	netdev_vdbg(dev->net, "%s\n", __func__);
+ 	netif_stop_queue(net);
+@@ -657,6 +681,18 @@
+ 		if (link->close)
+ 			link->close(link);
+ 
++		/* Only admin-stop of the active NCM connection may retain I/O.
++		 * True USB disconnect still drains and frees requests below in
++		 * gether_disconnect(). A pre-existing NTB timer may finish TX.
++		 */
++		if (keep_requests && net->reg_state == NETREG_REGISTERED &&
++		    netif_carrier_ok(net) && link->func.name &&
++		    !strcmp(link->func.name, "cdc_network") &&
++		    link->is_fixed && link->supports_multi_frame &&
++		    link->in_ep->enabled && link->out_ep->enabled &&
++		    link->in_ep->desc && link->out_ep->desc)
++			goto out;
++
+ 		/* NOTE:  we have no abort-queue primitive we could use
+ 		 * to cancel all pending I/O.  Instead, we disable then
+ 		 * reenable the endpoints ... this idiom may leave toggle
+@@ -678,6 +714,7 @@
+ 			usb_ep_enable(link->out_ep);
+ 		}
+ 	}
++out:
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+ 
+ 	return 0;
+@@ -755,6 +792,7 @@
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	dev = netdev_priv(net);
++	atomic_set(&dev->tx_qlen, 0);
+ 	spin_lock_init(&dev->lock);
+ 	spin_lock_init(&dev->req_lock);
+ 	INIT_WORK(&dev->work, eth_work);
+@@ -825,6 +863,7 @@
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	dev = netdev_priv(net);
++	atomic_set(&dev->tx_qlen, 0);
+ 	spin_lock_init(&dev->lock);
+ 	spin_lock_init(&dev->req_lock);
+ 	INIT_WORK(&dev->work, eth_work);

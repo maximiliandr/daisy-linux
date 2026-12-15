@@ -1,0 +1,46 @@
+--- a/drivers/power/supply/qcom-smbchg.c
++++ b/drivers/power/supply/qcom-smbchg.c
+@@ -1744,14 +1744,28 @@
+ {
+ 	struct smbchg_chip *chip = dev_get_drvdata(dev);
+ 
+-	schedule_delayed_work(&chip->detect_work, msecs_to_jiffies(0));
++	/* Defer the resume-triggered recheck until all devices have resumed. */
++	chip->resume_detect_pending = true;
+ 
+ 	return 0;
+ }
+ 
+-static SIMPLE_DEV_PM_OPS(smbchg_pm_ops,
+-		smbchg_system_suspend,
+-		smbchg_system_resume);
++static void smbchg_system_complete(struct device *dev)
++{
++	struct smbchg_chip *chip = dev_get_drvdata(dev);
++
++	/* complete() also runs when preparation aborts before our resume. */
++	if (!chip->resume_detect_pending)
++		return;
++
++	chip->resume_detect_pending = false;
++	schedule_delayed_work(&chip->detect_work, 0);
++}
++
++static const struct dev_pm_ops __maybe_unused smbchg_pm_ops = {
++	SET_SYSTEM_SLEEP_PM_OPS(smbchg_system_suspend, smbchg_system_resume)
++	.complete = pm_sleep_ptr(smbchg_system_complete),
++};
+ 
+ static const struct of_device_id smbchg_id_table[] = {
+ 	{ .compatible = "qcom,pmi8950-smbchg", .data = &smbchg_pmi8950_data },
+--- a/drivers/power/supply/qcom-smbchg.h
++++ b/drivers/power/supply/qcom-smbchg.h
+@@ -250,6 +250,8 @@
+ 	spinlock_t sec_access_lock;
+ 	struct delayed_work otg_reset_work;
+ 	struct delayed_work detect_work;
++	/* Written only by the serialized system PM callbacks. */
++	bool resume_detect_pending;
+ 	struct usb_role_switch *role_sw;
+ 	enum usb_role last_role;
+ 	u16 role_sw_timeout;
