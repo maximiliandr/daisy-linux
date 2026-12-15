@@ -18,7 +18,7 @@ On stock Nura, the camera stack exposed only the OV5675 and the fingerprint serv
 
 ## Installing this build
 
-**RC2 r8** is the full system image I tested on my 4 GB / 64 GB handset. The label comes from the Daisy package version `1.0_rc2-r8`. RC2 means *release candidate 2* and r8 is its package revision. The system image installs to `userdata`. The active boot slot needs the Daisy build of **lk2nd 22.0**, which reserves 36 MiB for the kernel in RAM. The loader is a separate release file, `lk2nd-daisy-36m.img`.
+I tested **Daisy Linux r8** from internal storage on my 4 GB / 64 GB handset. The system image installs to `userdata`. The active boot slot needs the Daisy build of **lk2nd 22.0**, which reserves 36 MiB for the kernel in RAM. The loader is a separate release file, `lk2nd-daisy-36m.img`.
 
 I share this build as is, without warranty. **Installing r8 erases user data.** The guide covers Windows PowerShell and Linux. Both use Android SDK Platform-Tools to flash the ready-made sparse image. If the phone already runs Linux, start with the [existing lk2nd guide](INSTALL.md#start-with-an-existing-lk2nd). If it still runs Android, see the [factory Android guide](INSTALL.md#start-with-factory-android). The factory route has yet to be tested end to end on a stock handset.
 

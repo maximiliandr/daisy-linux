@@ -1,8 +1,6 @@
-# Daisy Linux RC2 r8 for the Xiaomi Mi A2 Lite
+# Daisy Linux r8 for the Xiaomi Mi A2 Lite
 
 Daisy Linux is my personal experiment with Nura on the Xiaomi Mi A2 Lite (`daisy`). Stock Nura v26.06 for this model supports the front camera. This release adds the Sony IMX486 rear camera and Goodix fingerprint unlock, improves front-camera capture and reduces redraws in Phosh. The Daisy apps follow the desktop language and include English and Russian.
-
-**RC2 r8** identifies the full image tested here. In the Daisy package version `1.0_rc2-r8`, RC2 means *release candidate 2* and r8 is the package revision.
 
 I tested a clean install to internal storage on my 4 GB / 64 GB model with a Sony IMX486 rear camera, an OmniVision OV5675 front camera and a Goodix GF3258DN2 reader. The 32 GB models and other sensor combinations still need testing. [Photos from the test handset](README.md#photos-from-the-test-handset) · [Comparison with stock Nura v26.06](README.md#what-changes-from-stock-nura) · [Installation and recovery](INSTALL.md) · [Cameras and sensors on my Daisy](README.md#cameras-and-sensors-on-my-daisy)
 
@@ -51,7 +49,7 @@ The new stable base includes fixes for [TCP/IPv4 (CVE-2026-98432)](https://ubunt
 
 ## Download and install
 
-RC2 r8 is distributed as a full system image for a clean install. **Flashing the image replaces the contents of `userdata`, including files and settings from a previous installation.** On Windows or Linux, download the ready-to-flash `daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img`, the loader `lk2nd-daisy-36m.img` and their two `.sha256` files from **Assets**. Android SDK Platform-Tools supplies `fastboot` for flashing and `adb` for backups in recovery.
+Build r8 is a full system image for a clean install. Its package version is `1.0_rc2-r8` (release candidate 2, revision 8). **Flashing the image replaces the contents of `userdata`, including files and settings from a previous installation.** On Windows or Linux, download the ready-to-flash `daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img`, the loader `lk2nd-daisy-36m.img` and their two `.sha256` files from **Assets**. Android SDK Platform-Tools supplies `fastboot` for flashing and `adb` for backups in recovery.
 
 - [**Already using lk2nd?**](INSTALL.md#start-with-an-existing-lk2nd) Compare the installed loader with the release file. If they match, keep it and flash only `userdata`.
 - [**Coming from factory Android?**](INSTALL.md#start-with-factory-android) Back up personal files before unlocking. The guide covers locked and unlocked phones, a one-time boot from RAM and installing the loader after the desktop opens. The full route from stock Android and the return to stock are still untested.
