@@ -34,6 +34,10 @@ If you try it on your Mi A2 Lite, I’d like to hear what worked, what broke, or
 
 **Fingerprint security.** Matching runs locally in Linux, outside a Trusted Execution Environment (TEE). A process with root access can read or change the enrollment data. You can always unlock with your PIN. I'd welcome help exploring TEE-based fingerprint matching for a future release.
 
+**USB, SSH and charging.** The USB network connection to my PC and SSH sessions over it have been stable in my tests so far. SSH is off by default on a fresh install.
+
+I tried two USB cables, several wall chargers and a power bank. The phone seemed to draw less current than expected from the chargers and the power bank. So far it has charged consistently only from my PC. I plan to test this again to find out why.
+
 **Current limits.** HD video clips are limited to 60 seconds and 4:3 clips to 120 seconds. Camera flash support is still on the to-do list. The 32 GB models and phones with other camera or fingerprint sensors still need testing. [Xiaomi specifications](https://www.mi.com/it/mi-a2-lite/specs/)
 
 ## Development and AI assistance

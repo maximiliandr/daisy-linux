@@ -14,11 +14,17 @@ Both cameras saved JPEGs and recorded **720p at 30 fps** with microphone audio. 
 
 In a fixed GTK rendering test, the average time for one render call fell from **96 ms to 71 ms**. In a separate small animation, the median area reported for repaint fell from the whole buffer to **1.8%**. These measurements cover those two workloads. Daisy Lab also offers optional clock controls. Short hardware tests reached a 2.15 GHz CPU limit and GPU limits of 685 and 725 MHz, then restored the original settings. Sustained overclocking remains unverified.
 
+## USB and charging
+
+The USB network connection to my PC and SSH sessions over it have been stable in my tests so far. SSH is off by default on a fresh install.
+
+I tried two USB cables, several wall chargers and a power bank. The phone seemed to draw less current than expected from the chargers and the power bank. So far it has charged consistently only from my PC. I plan to test this again to find out why.
+
 ## How fingerprint unlock works
 
 The implementation runs **locally in Linux, without a Trusted Execution Environment (TEE)**. A kernel driver reads the sensor over SPI. During enrollment, the app guides you through 30 touches and a separate confirmation touch. A userspace matcher compares fingerprint features and the unlock service uses the enabled profiles for the local Phosh session. Normal finger placement was reliable on the test phone. Edge-only contact was less consistent.
 
-The sensor interface and enrollment data have restricted Linux permissions. Someone with root access can still read or alter biometric data or the unlock service. Choose your own PIN on first boot. It remains available for screen unlock and is required for administrator access. The clean image starts with an empty fingerprint database and SSH disabled. Help exploring TEE-based fingerprint matching for a future release is welcome.
+The sensor interface and enrollment data have restricted Linux permissions. Someone with root access can still read or alter biometric data or the unlock service. Choose your own PIN on first boot. It remains available for screen unlock and is required for administrator access. The clean image starts with an empty fingerprint database. Help exploring TEE-based fingerprint matching for a future release is welcome.
 
 ## Kernel and security updates · 15 December 2026
 
