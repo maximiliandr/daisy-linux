@@ -29,7 +29,9 @@ simg2img daisy.sparse.img daisy.roundtrip.img
 cmp daisy.img daisy.roundtrip.img
 ```
 
-Use the 36 MiB lk2nd image whose checksum appears in [BUILDING.md](BUILDING.md). The stock 32 MiB layout places the device tree inside the memory required by this kernel. On the reference phone the full boot slot retained data following the 348,176-byte lk2nd image. The earlier saved **full boot_a** image is the recovery image. Writing a short loader image directly to the whole slot can discard that tail.
+The separate release files `lk2nd-daisy-36m.img` and `lk2nd-daisy-36m.img.sha256` contain the second-stage loader and its checksum. Verify the download with `sha256sum -c lk2nd-daisy-36m.img.sha256`. The loader starts after Xiaomi's bootloader. The stock 32 MiB layout places the device tree inside the memory required by this kernel. The Daisy build moves it to 36 MiB. [Build recipe and reference checksum](BUILDING.md)
+
+The loader file is 348,176 bytes. On the reference phone the full boot slot retained data following this prefix. The earlier saved **full boot_a** image is the recovery image. Writing a short loader image directly to the whole slot can discard that tail.
 
 ## Reference installation
 

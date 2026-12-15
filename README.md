@@ -4,7 +4,7 @@ Daisy Linux is a Nura (formerly postmarketOS) image for the Xiaomi Mi A2 Lite, c
 
 You can take a 12 MP photo with autofocus, switch to the front camera, record video with sound and play it back on the phone. We also tuned the desktop for the Snapdragon 625. The repository includes the apps, Linux drivers and build recipes for the image.
 
-**RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. [Release notes](RELEASE.md) · [Installation and recovery](INSTALL.md)
+**RC2 r8** was tested from internal storage on a 4 GB / 64 GB handset. It requires the Daisy build of **lk2nd 22.0** in the active boot slot. This second-stage loader reserves 36 MiB for the kernel in RAM. The system image installs to `userdata`. The loader is a separate release file, `lk2nd-daisy-36m.img`. [Release notes](RELEASE.md) · [Installation and recovery](INSTALL.md)
 
 ## Photos from the test handset
 
