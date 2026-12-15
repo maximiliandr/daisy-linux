@@ -1,0 +1,11 @@
+--- a/src/libcamera/pipeline/simple/simple.cpp
++++ b/src/libcamera/pipeline/simple/simple.cpp
+@@ -436,7 +436,7 @@
+ 
+ private:
+ 	static constexpr unsigned int kMaxQueuedRequestsDevice = 4;
+-	static constexpr unsigned int kNumInternalBuffers = 4;
++	static constexpr unsigned int kNumInternalBuffers = 8;
+ 
+ 	struct EntityData {
+ 		std::unique_ptr<V4L2VideoDevice> video;

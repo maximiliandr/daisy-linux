@@ -1,0 +1,8 @@
+/dn2_detect.h
+/*.ko
+/*.o
+/.*.cmd
+/Module.symvers
+/modules.order
+/*.mod
+/*.mod.c

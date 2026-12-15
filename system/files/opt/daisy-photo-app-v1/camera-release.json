@@ -1,0 +1,41 @@
+{
+  "baseline.ko": {
+    "sha256": "d6dc3c1f117a87b1ac3529cebebc7ac42317543bab2da317cce57b6794f980d0",
+    "id": "08aad60dc94bdad47a4fdd81a468e2d835778920"
+  },
+  "dual-mode.ko": {
+    "sha256": "6756c6783cedbc1ee43f042698329f6c2d0ef66ec403621c42d7a18269a4d9d5",
+    "id": "81454172f110bc06b71b88266a73f31d323d1066"
+  },
+  "dual-link-profile.ko": {
+    "sha256": "37b898e70a82680811bab96110593a73e1a47762119a6d424c3db7b118b1eecd",
+    "id": "65475753b4c5d851f55c539aadf92fade8bb82f6"
+  },
+  "daisy-camera": {
+    "sha256": "80ad6ffb70cf37e14a06c176b88d599848eda56e5a04e4ecd6eaf46fc2ea85bd"
+  },
+  "media.py": {
+    "sha256": "2b28a64ee43975866b91db0957c630b3848da31dfc8b2031c36294a994b0cbdb"
+  },
+  "launch.py": {
+    "sha256": "3b805caa64fb18994cbf82df0f0d6cff6d59421f12bfa7e77fc41733e57b2ea6"
+  },
+  "supervisor.py": {
+    "sha256": "63e0329a43d240b32ac97207013dffcff4288408853f7b65a5a88838912c96a6"
+  },
+  "inventory.py": {
+    "sha256": "0a80cef8615f5a0b0d9dc317c62fd65de5906ad4e60515dbbb53302193abcfd3"
+  },
+  "resources.py": {
+    "sha256": "d9a6210de6f62d81eeb3b0cbe3366205b1b4fced9457060c20e6a54d9f665084"
+  },
+  "session.py": {
+    "sha256": "393c85bbad2a31445eaccea87d19fecb74afd901368821600592a163216f4417"
+  },
+  "raw8/libcamera.so.0.8": {
+    "sha256": "fb6ac5d651fb064174f7ded0ed621deb2a8fdd4d93c33d253572817490687bad"
+  },
+  "softisp/daisy_imx486_capture.yaml": {
+    "sha256": "d988506bba7c967c9646e885fa037a2569d8f248f1d14316098e8b38dedbc231"
+  }
+}

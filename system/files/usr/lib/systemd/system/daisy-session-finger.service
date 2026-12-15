@@ -1,0 +1,16 @@
+[Unit]
+Description=Daisy enrolled fingerprint screen unlock
+Requires=daisy-goodix.service
+After=daisy-goodix.service systemd-logind.service
+[Service]
+Type=simple
+UMask=0077
+RuntimeDirectory=daisy-session-finger
+RuntimeDirectoryMode=0700
+LimitCORE=0
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=2
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/daisy-map-plus/gate_start.py
+[Install]
+WantedBy=multi-user.target

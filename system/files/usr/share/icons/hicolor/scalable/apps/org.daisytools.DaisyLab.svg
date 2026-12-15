@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163d45"/><stop offset="1" stop-color="#09232c"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe293"/><stop offset="1" stop-color="#ffb82e"/></linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#bbdbd4"/></linearGradient>
+    <ellipse id="p" cx="256" cy="147" rx="37" ry="68" fill="url(#petal)"/>
+  </defs>
+  <rect x="12" y="12" width="488" height="488" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke="#55baaa" stroke-width="11" stroke-linecap="round" opacity=".5">
+    <path d="M74 343h48l37-37M438 169h-49l-34 34M151 437v-43l31-31M361 76v44l-28 28"/>
+  </g>
+  <g fill="#79dfbe"><circle cx="73" cy="343" r="10"/><circle cx="438" cy="169" r="10"/><circle cx="151" cy="437" r="10"/><circle cx="361" cy="76" r="10"/></g>
+  <g transform="translate(0 8)">
+    <use href="#p"/><use href="#p" transform="rotate(45 256 256)"/><use href="#p" transform="rotate(90 256 256)"/><use href="#p" transform="rotate(135 256 256)"/>
+    <use href="#p" transform="rotate(180 256 256)"/><use href="#p" transform="rotate(225 256 256)"/><use href="#p" transform="rotate(270 256 256)"/><use href="#p" transform="rotate(315 256 256)"/>
+    <circle cx="256" cy="256" r="77" fill="#102e34"/>
+    <g stroke="#ffc44c" stroke-width="9" stroke-linecap="round">
+      <path d="M232 188v18m24-18v18m24-18v18M232 306v18m24-18v18m24-18v18M188 232h18m-18 24h18m-18 24h18M306 232h18m-18 24h18m-18 24h18"/>
+    </g>
+    <rect x="207" y="207" width="98" height="98" rx="22" fill="url(#gold)"/>
+    <path d="M267 222l-35 40h23l-10 29 36-43h-24z" fill="#173b40"/>
+    <circle cx="225" cy="225" r="5" fill="#fff4ca"/>
+  </g>
+</svg>

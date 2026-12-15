@@ -1,0 +1,1010 @@
+msgid ""
+msgstr "Project-Id-Version: Daisy RC2\nLanguage: ru\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-15 00:00+0000\nLast-Translator: Daisy contributors\nLanguage-Team: Russian\n"
+
+msgid " MHz"
+msgstr " МГц"
+
+msgid " MHz."
+msgstr " МГц."
+
+msgid " fps"
+msgstr " кадров/с"
+
+msgid " fps · DCIM / Daisy"
+msgstr " кадров/с · DCIM / Daisy"
+
+msgid " photos"
+msgstr " фото"
+
+msgid " s"
+msgstr " с"
+
+msgid " · up to 1 min"
+msgstr " · до 1 мин"
+
+msgid " · up to 2 min"
+msgstr " · до 2 мин"
+
+msgid "%0.1f MB"
+msgstr "%0.1f МБ"
+
+msgid "--title=Daisy Video"
+msgstr "--title=Daisy Видео"
+
+msgid ". Changes are unavailable."
+msgstr ". Изменения недоступны."
+
+msgid "12 MP"
+msgstr "12 МП"
+
+msgid "2.016 GHz"
+msgstr "2,016 ГГц"
+
+msgid "2.1504 GHz"
+msgstr "2,1504 ГГц"
+
+msgid "3 MP"
+msgstr "3 МП"
+
+msgid "4:3 · up to 2 minutes · DCIM / Daisy"
+msgstr "4:3 · до 2 минут · DCIM / Daisy"
+
+msgid "5 MP"
+msgstr "5 МП"
+
+msgid "5 MP photo · full frame"
+msgstr "Фото 5 Мп · полный кадр"
+
+msgid "A lower GPU limit is active."
+msgstr "Действует более низкий предел GPU."
+
+msgid "A lower limit is already active and has been kept."
+msgstr "Действует более низкий предел, он сохранён без изменений."
+
+msgid "Action canceled"
+msgstr "Действие отменено"
+
+msgid "Add a finger for unlock"
+msgstr "Добавить палец для разблокировки"
+
+msgid "Administrator privileges required"
+msgstr "Требуются права администратора"
+
+msgid "Adreno 506 · system-wide limit"
+msgstr "Adreno 506 · предел для всех приложений"
+
+msgid "All ten slots are in use."
+msgstr "Все десять записей заняты."
+
+msgid "All three limits are available."
+msgstr "Доступны три предела."
+
+msgid "Allow"
+msgstr "Разрешить"
+
+msgid "Allow "
+msgstr "Разрешить "
+
+msgid "Applying setting…"
+msgstr "Применяю выбранный режим…"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Autofocus before each photo"
+msgstr "Автофокус перед каждым снимком"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back to camera"
+msgstr "Вернуться к камере"
+
+msgid "Brightens dark areas"
+msgstr "Осветляет тёмные участки"
+
+msgid "CPU 2150.4 MHz is currently unavailable."
+msgstr "Ступень CPU 2150,4 сейчас недоступна."
+
+msgid "CPU boost to 2150.4 MHz is already enabled."
+msgstr "CPU 2150,4 МГц уже разрешены."
+
+msgid "CPU boost uses a different power mode"
+msgstr "CPU 2150,4 использует другой режим питания"
+
+msgid "CPU frequency"
+msgstr "Частота CPU"
+
+msgid "CPU limit changed"
+msgstr "Изменился предел CPU"
+
+msgid "CPU limit has changed"
+msgstr "Предел CPU изменился"
+
+msgid "CPU limit set to 2150.4 MHz with existing voltage and thermal protection."
+msgstr "CPU: разрешены 2150,4 МГц. Напряжение и защиты не изменены."
+
+msgid "CPU limit unconfirmed"
+msgstr "Предел CPU не подтверждён"
+
+msgid "CPU measurement in progress. Wait for the test to finish."
+msgstr "Идёт измерение CPU. Дождись завершения теста."
+
+msgid "CPU monitoring stopped"
+msgstr "Контроль CPU остановлен"
+
+msgid "CPU up to 2.1504 GHz"
+msgstr "CPU до 2,1504 ГГц"
+
+msgid "Calibrating. Keep the sensor clear."
+msgstr "Настраиваю фон. Оставь датчик свободным."
+
+msgid "Camera error"
+msgstr "Ошибка камеры"
+
+msgid "Camera or scanner is busy."
+msgstr "Камера или сканер заняты."
+
+msgid "Camera paused"
+msgstr "Камера приостановлена"
+
+msgid "Camera unavailable · switched back"
+msgstr "Камера недоступна · вернулись назад"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Center"
+msgstr "Центр"
+
+msgid "Check again"
+msgstr "Повторить проверку"
+
+msgid "Check fingerprint"
+msgstr "Проверка пальца"
+
+msgid "Checking camera"
+msgstr "Проверяем камеру"
+
+msgid "Checks and history"
+msgstr "Проверки и журнал"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Clear the sensor and press Start."
+msgstr "Освободи датчик и нажми «Начать»."
+
+msgid "Closer to base"
+msgstr "Ближе к основанию"
+
+msgid "Closer to fingertip"
+msgstr "Ближе к кончику"
+
+msgid "Closing the previous session"
+msgstr "Завершаем прошлый сеанс"
+
+msgid "Closing this window keeps your selections. Choose the standard CPU and GPU limits to restore them."
+msgstr "Закрытие окна не сбрасывает выбор. Для возврата выбери штатные пределы CPU и GPU."
+
+msgid "Compare fingerprint"
+msgstr "Сравнение с отпечатком"
+
+msgid "Compresses bright midtones"
+msgstr "Сжимает яркие полутона"
+
+msgid "Confirm in the system dialog."
+msgstr "Подтвердите действие в системном окне."
+
+msgid "Confirm your PIN"
+msgstr "Повторите PIN"
+
+msgid "Connecting to camera"
+msgstr "Подключаем камеру"
+
+msgid "Contact"
+msgstr "Контакт"
+
+msgid "Contact was interrupted. Try again in the same position."
+msgstr "Касание прервалось. Повторите в том же положении."
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Continue enrollment"
+msgstr "Продолжить регистрацию"
+
+msgid "Continue · {count} of 30"
+msgstr "Продолжить · {count} из 30"
+
+msgid "Cortex-A53 · shared limit for 8 cores"
+msgstr "Cortex-A53 · общий предел 8 ядер"
+
+msgid "Could not apply boost"
+msgstr "Boost не применён"
+
+msgid "Could not confirm CPU reset"
+msgstr "Возврат CPU не подтверждён"
+
+msgid "Could not confirm Daisy's experimental CPU frequency"
+msgstr "Не подтверждена экспериментальная ступень CPU Daisy"
+
+msgid "Could not confirm GPU reset"
+msgstr "Возврат GPU не подтверждён"
+
+msgid "Could not open photo"
+msgstr "Не удалось открыть снимок"
+
+msgid "Could not open the file"
+msgstr "Не удалось открыть файл"
+
+msgid "Could not open the scanner. Check installation and close the camera."
+msgstr "Не удалось открыть сканер. Проверь установку и закрой камеру."
+
+msgid "Could not open this file."
+msgstr "Не удалось открыть этот файл."
+
+msgid "Could not play video."
+msgstr "Не удалось воспроизвести."
+
+msgid "Could not read CPU frequency"
+msgstr "Не удалось прочитать CPU"
+
+msgid "Could not read GPU frequency"
+msgstr "Не удалось прочитать GPU"
+
+msgid "Could not read fingerprint."
+msgstr "Не удалось считать палец."
+
+msgid "Could not record video"
+msgstr "Не удалось записать видео"
+
+msgid "Could not save"
+msgstr "Не удалось сохранить"
+
+msgid "Could not save your PIN. Enter it again."
+msgstr "Не удалось сохранить PIN. Введите его ещё раз."
+
+msgid "Could not start the camera. Try again."
+msgstr "Не удалось запустить камеру. Попробуйте ещё раз."
+
+msgid "Create your PIN"
+msgstr "Создайте PIN"
+
+msgid "DAISY   /   VIDEO"
+msgstr "DAISY   /   ВИДЕО"
+
+msgid "Daisy Camera"
+msgstr "Daisy Камера"
+
+msgid "Daisy Photos"
+msgstr "Daisy · Фото"
+
+msgid "Daisy Video"
+msgstr "Daisy Видео"
+
+msgid "Daisy performance settings"
+msgstr "Твоя Daisy. Твой темп."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete fingerprint"
+msgstr "Удалить отпечаток"
+
+msgid "Delete the last digit"
+msgstr "Стереть последнюю цифру"
+
+msgid "Delete “"
+msgstr "Удалить «"
+
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+msgid "Different governor selected. Settings retained."
+msgstr "Выбран другой регулятор — настройки не изменены"
+
+msgid "Different governor: "
+msgstr "Другой регулятор: "
+
+msgid "Done. Fingerprint unlock is enabled."
+msgstr "Готово. Вход по отпечатку включён."
+
+msgid "Driver permits overclocking."
+msgstr "Разгон разрешён драйвером."
+
+msgid "Enrollment"
+msgstr "Регистрация"
+
+msgid "Enrollment paused."
+msgstr "Регистрация приостановлена."
+
+msgid "Enter a name of up to 40 characters."
+msgstr "Введите название длиной до 40 символов."
+
+msgid "Enter the same digits again"
+msgstr "Введите те же цифры ещё раз"
+
+msgid "Expands low contrast"
+msgstr "Растягивает слабый контраст"
+
+msgid "Faster · smaller file"
+msgstr "Быстрее · меньше файл"
+
+msgid "Fingerprint"
+msgstr "Отпечаток"
+
+msgid "Fingerprint not recognized. Try again in your usual position."
+msgstr "Палец не распознан. Попробуйте ещё раз в привычном положении."
+
+msgid "Fingerprint {number}"
+msgstr "Отпечаток {number}"
+
+msgid "Fingerprint {n}"
+msgstr "Отпечаток {n}"
+
+msgid "Finish enrollment"
+msgstr "Завершить регистрацию"
+
+msgid "Finish recording first"
+msgstr "Сначала завершите съёмку"
+
+msgid "Fixed"
+msgstr "Фиксированный"
+
+msgid "Fixed brightness"
+msgstr "Без подстройки яркости"
+
+msgid "Fixed focus"
+msgstr "Без AF"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Focus again on a detailed area"
+msgstr "Повторите фокус на деталях"
+
+msgid "Focus area"
+msgstr "Область фокуса"
+
+msgid "Focusing before recording…"
+msgstr "Фокус перед записью…"
+
+msgid "Focusing…"
+msgstr "Ищем резкость…"
+
+msgid "For the first preview"
+msgstr "Для первого просмотра"
+
+msgid "For unlock"
+msgstr "Для разблокировки"
+
+msgid "For unlock · "
+msgstr "Для разблокировки · "
+
+msgid "Frame in the center"
+msgstr "Рамка в центре кадра"
+
+msgid "Frame rate"
+msgstr "Кадров/с"
+
+msgid "Freeze frame"
+msgstr "Стоп-кадр"
+
+msgid "Front camera"
+msgstr "Фронтальная камера"
+
+msgid "Front · fixed focus"
+msgstr "Фронтальная · фиксированный фокус"
+
+msgid "Frozen frame held in memory only."
+msgstr "Стоп-кадр только в памяти."
+
+msgid "GPU frequency"
+msgstr "Частота GPU"
+
+msgid "GPU limit available up to {arg} MHz."
+msgstr "GPU может работать до {arg} МГц."
+
+msgid "GPU limit changed"
+msgstr "Изменился предел GPU"
+
+msgid "GPU limit changed. After cooling, try restoring 650 MHz again."
+msgstr "Предел GPU изменился. После охлаждения повтори возврат к 650 МГц."
+
+msgid "GPU limit has already changed"
+msgstr "Предел GPU уже изменён"
+
+msgid "GPU limit unconfirmed"
+msgstr "Предел GPU не подтверждён"
+
+msgid "GPU minimum changed"
+msgstr "Изменён нижний предел GPU"
+
+msgid "GPU monitoring stopped"
+msgstr "Контроль GPU остановлен"
+
+msgid "GPU power table differs from the Daisy profile"
+msgstr "Таблица питания GPU не соответствует профилю Daisy"
+
+msgid "GPU selection conditions changed"
+msgstr "Изменились условия выбора GPU"
+
+msgid "GPU up to "
+msgstr "GPU до "
+
+msgid "Gentle filtering on both cameras"
+msgstr "Обе камеры · мягкая обработка"
+
+msgid "Goodix live preview"
+msgstr "Живой просмотр Goodix"
+
+msgid "Goodix · 80 × 64 · preview only"
+msgstr "Goodix · 80 × 64 · Без сохранения"
+
+msgid "Grid"
+msgstr "Сетка кадра"
+
+msgid "HD · up to 1 minute · DCIM / Daisy"
+msgstr "HD · до 1 минуты · DCIM / Daisy"
+
+msgid "Highlights ridges and edges"
+msgstr "Выделяет линии и границы"
+
+msgid "Hold the phone normally and touch the same finger again."
+msgstr "Возьмите телефон как обычно и приложите тот же палец ещё раз."
+
+msgid "Hold your finger still"
+msgstr "Удерживайте палец"
+
+msgid "Index"
+msgstr "Указательный"
+
+msgid "Invalid frequency"
+msgstr "Недопустимая частота"
+
+msgid "Keep your finger off the sensor until setup finishes."
+msgstr "Уберите палец с датчика и оставьте его свободным до окончания подготовки."
+
+msgid "Leave the sensor clear"
+msgstr "Оставьте датчик свободным"
+
+msgid "Left"
+msgstr "Левый"
+
+msgid "Left edge"
+msgstr "Левый бок"
+
+msgid "Left hand"
+msgstr "Левая"
+
+msgid "Lift your finger"
+msgstr "Уберите палец"
+
+msgid "Limit {hz} MHz"
+msgstr "Предел {hz} МГц"
+
+msgid "Limit: {value1:g} MHz\nReported: {current}"
+msgstr "Предел: {value1:g} МГц\nТекущая по драйверу: {current}"
+
+msgid "Limit: {value1}\nReported: {value2}"
+msgstr "Предел: {value1}\nТекущая по драйверу: {value2}"
+
+msgid "Little"
+msgstr "Мизинец"
+
+msgid "MP4 video"
+msgstr "Видео MP4"
+
+msgid "Maximum frequency · MHz"
+msgstr "Максимальная частота · МГц"
+
+msgid "May reduce frame rate, especially at 60 fps"
+msgstr "Может снижать FPS · особенно 60"
+
+msgid "Mean {value1:+d} · Δ {value2} · {value3:.1f} fps"
+msgstr "Среднее {value1:+d} · Δ {value2} · {value3:.1f} к/с"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Middle"
+msgstr "Средний"
+
+msgid "More detail"
+msgstr "Больше деталей"
+
+msgid "My videos"
+msgstr "Мои ролики"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "New background"
+msgstr "Новый фон"
+
+msgid "Next"
+msgstr "Дальше"
+
+msgid "No active GPU change."
+msgstr "Активного изменения GPU нет."
+
+msgid "No data"
+msgstr "Нет данных"
+
+msgid "No match"
+msgstr "Совпадения нет"
+
+msgid "No score"
+msgstr "Без оценки"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Open file"
+msgstr "Открыть файл"
+
+msgid "Open video"
+msgstr "Открыть видео"
+
+msgid "Overclocking can cause overheating, crashes and data loss."
+msgstr "Разгон на свой риск. Возможны перегрев, сбои и потеря данных."
+
+msgid "Overclocking can cause overheating, crashes, data loss and device damage. The setting persists after closing the window. You accept this risk. To the extent allowed by law, the authors accept no liability for damage."
+msgstr "Возможны перегрев, сбой, потеря данных и повреждение устройства. Выбор действует и после закрытия окна. Вы принимаете риск. В пределах, допускаемых законом, авторы не отвечают за ущерб."
+
+msgid "Overclocking off."
+msgstr "Разгон выключен."
+
+msgid "Partial video saved"
+msgstr "Сохранена часть видео"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Photo noise reduction"
+msgstr "Шумоподавление фото"
+
+msgid "Photo saved"
+msgstr "Снимок сохранён"
+
+msgid "Photo size"
+msgstr "Размер фото"
+
+msgid "Place the center of your fingertip flat on the sensor."
+msgstr "Приложите центр подушечки без поворота."
+
+msgid "Prepare scanner"
+msgstr "Подготовить сканер"
+
+msgid "Preparing camera…"
+msgstr "Подготовка камеры…"
+
+msgid "Preparing the display"
+msgstr "Готовим экран"
+
+msgid "Preparing the preview"
+msgstr "Готовим изображение"
+
+msgid "Preparing to capture"
+msgstr "Подготовка к съёмке"
+
+msgid "Preparing…"
+msgstr "Подготовка…"
+
+msgid "Preview resumed."
+msgstr "Просмотр продолжается."
+
+msgid "Preview stopped."
+msgstr "Просмотр остановлен."
+
+msgid "Processing photo…"
+msgstr "Обрабатываем снимок…"
+
+msgid "Read error"
+msgstr "Ошибка чтения"
+
+msgid "Reading CPU frequency…"
+msgstr "Читаю частоту CPU…"
+
+msgid "Reading frequencies…"
+msgstr "Читаю частоты…"
+
+msgid "Ready"
+msgstr "Готово к съёмке"
+
+msgid "Rear camera"
+msgstr "Основная камера"
+
+msgid "Recent checks"
+msgstr "Последние проверки"
+
+msgid "Recognized"
+msgstr "Распознан"
+
+msgid "Record audio with video"
+msgstr "Звук в видеозаписи"
+
+msgid "Recovered clip"
+msgstr "Сохранён фрагмент"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Relief"
+msgstr "Рельеф"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Repeated frame"
+msgstr "Повтор кадра"
+
+msgid "Request outside initial limits"
+msgstr "Запрос вне исходных ограничений"
+
+msgid "Restart the phone"
+msgstr "Перезагрузи телефон"
+
+msgid "Restore GPU to 650 MHz"
+msgstr "Вернуть GPU к 650 МГц"
+
+msgid "Restore the standard CPU limit before trying again"
+msgstr "Верни штатный предел CPU перед повторным выбором"
+
+msgid "Ridges are unclear. Hold your finger still."
+msgstr "Линии нечёткие. Держите палец неподвижно."
+
+msgid "Right"
+msgstr "Правый"
+
+msgid "Right edge"
+msgstr "Правый бок"
+
+msgid "Right hand"
+msgstr "Правая"
+
+msgid "Ring"
+msgstr "Безымянный"
+
+msgid "Roll your fingertip slightly left."
+msgstr "Слегка перекатите подушечку влево."
+
+msgid "Roll your fingertip slightly right."
+msgstr "Слегка перекатите подушечку вправо."
+
+msgid "Rule of thirds"
+msgstr "Правило третей"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Saved fingerprint"
+msgstr "Сохранённый отпечаток"
+
+msgid "Saved to DCIM / Daisy"
+msgstr "Сохраняется в DCIM / Daisy"
+
+msgid "Saved · check focus"
+msgstr "Сохранено · проверьте фокус"
+
+msgid "Saving photo…"
+msgstr "Сохраняем снимок…"
+
+msgid "Saving video…"
+msgstr "Сохраняем видео…"
+
+msgid "Saving…"
+msgstr "Сохранение…"
+
+msgid "Scanner"
+msgstr "Сканер"
+
+msgid "Scanner connection closed."
+msgstr "Соединение со сканером закрыто."
+
+msgid "Scanner ready. Press Start."
+msgstr "Окно сканера открыто. Нажми «Начать»."
+
+msgid "Score {value1} · threshold {value2}"
+msgstr "Балл {value1} · порог {value2}"
+
+msgid "Screen locked. Preview stopped."
+msgstr "Экран заблокирован. Просмотр остановлен."
+
+msgid "Sensor busy"
+msgstr "Датчик занят"
+
+msgid "Sensor busy. Close the camera or scanner."
+msgstr "Датчик занят. Закройте камеру или сканер."
+
+msgid "Sensor did not respond."
+msgstr "Датчик не ответил."
+
+msgid "Sensor error. Close the scanner and try again."
+msgstr "Ошибка датчика. Закрой сканер и попробуй снова."
+
+msgid "Service unavailable. Reopen the app."
+msgstr "Служба недоступна. Откройте приложение снова."
+
+msgid "Setting up the sensor"
+msgstr "Настраиваем сенсор"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Shadows"
+msgstr "Тени"
+
+msgid "Show more"
+msgstr "Показать ещё"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "Smooth"
+msgstr "Сгладить"
+
+msgid "Smoothed"
+msgstr "Сглажено"
+
+msgid "Soft"
+msgstr "Мягкий"
+
+msgid "Sound cues"
+msgstr "Звуковые подсказки"
+
+msgid "Standard CPU limit: {value1:g} MHz, boost off."
+msgstr "CPU: штатный предел {value1:g} МГц, boost выключен."
+
+msgid "Standard GPU limit restored."
+msgstr "Возвращён штатный предел GPU."
+
+msgid "Start"
+msgstr "Начать"
+
+msgid "Start canceled."
+msgstr "Запуск отменён."
+
+msgid "Start over"
+msgstr "Ввести заново"
+
+msgid "Starting camera"
+msgstr "Запуск камеры"
+
+msgid "State changing or unknown. Controls unavailable."
+msgstr "Состояние меняется или не распознано, управление недоступно."
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Switch profiles or turn off unlock first."
+msgstr "Сначала переключите или выключите вход."
+
+msgid "System confirmation canceled."
+msgstr "Системное подтверждение отменено."
+
+msgid "System confirmation required."
+msgstr "Нужно подтверждение системы."
+
+msgid "Take a photo or record a video first"
+msgstr "Сначала снимите фото или видео"
+
+msgid "Tap the video to show controls."
+msgstr "Коснись видео для управления."
+
+msgid "Temperature monitor failed to start: "
+msgstr "Не запустился контроль температуры "
+
+msgid "Temperature outside the boost range. Standard limit retained."
+msgstr "Температура вне окна разгона. Сохранён штатный предел."
+
+msgid "Test touch"
+msgstr "Проверить касание"
+
+msgid "The PINs differ. Confirm your PIN or start over."
+msgstr "Цифры различаются. Повторите PIN или введите заново."
+
+msgid "The camera failed to close. Check the drivers."
+msgstr "Камера не завершила работу. Нужна проверка драйверов."
+
+msgid "The camera is already open. Return to its window."
+msgstr "Камера уже открыта. Вернитесь в её окно."
+
+msgid "The camera is busy. Close the app using it."
+msgstr "Камера занята. Закройте приложение, которое её использует."
+
+msgid "The camera is closing. Try again in a few seconds."
+msgstr "Камера завершает работу. Попробуйте через несколько секунд."
+
+msgid "The camera is starting. The startup window is unavailable."
+msgstr "Камера запускается. Окно загрузки недоступно."
+
+msgid "The devfreq path does not identify Adreno 506"
+msgstr "Путь devfreq не указывает на Adreno 506"
+
+msgid "The record changed. Reopen it."
+msgstr "Состояние изменилось. Откройте запись снова."
+
+msgid "The running kernel does not provide this mode"
+msgstr "Этот режим не предоставлен загруженным ядром"
+
+msgid "The scan was unclear. Try again."
+msgstr "Касание получилось нечётким. Попробуйте ещё раз."
+
+msgid "The service is starting. Try again in a few seconds."
+msgstr "Служба ещё запускается. Попробуйте через несколько секунд."
+
+msgid "The touch timed out. Try again."
+msgstr "Время касания истекло. Можно повторить."
+
+msgid "The unlock service did not confirm the change."
+msgstr "Служба входа не подтвердила переключение."
+
+msgid "There are no videos in DCIM / Daisy yet."
+msgstr "В DCIM / Daisy пока нет роликов."
+
+msgid "Thermal protection active. Cannot raise the limit."
+msgstr "Работает термозащита, повышение недоступно."
+
+msgid "This boot has no experimental frequency."
+msgstr "В этой загрузке нет экспериментальной ступени."
+
+msgid "This device is not Daisy"
+msgstr "Это не Daisy"
+
+msgid "This limit is already active."
+msgstr "Этот предел уже действует."
+
+msgid "This sample is already saved. Lift your finger and try again."
+msgstr "Такой кадр уже сохранён. Уберите палец и повторите."
+
+msgid "Three minutes have passed. You can start again."
+msgstr "Прошло три минуты. Можно начать снова."
+
+msgid "Thumb"
+msgstr "Большой"
+
+msgid "Timed out"
+msgstr "Время истекло"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Touch a little closer to the base."
+msgstr "Коснитесь чуть ближе к основанию пальца."
+
+msgid "Touch a little closer to the fingertip."
+msgstr "Коснитесь чуть ближе к кончику пальца."
+
+msgid "Touch interrupted"
+msgstr "Касание прервано"
+
+msgid "Touch the sensor"
+msgstr "Приложите палец"
+
+msgid "Touch with a finger or object."
+msgstr "Приложи палец или предмет."
+
+msgid "Two beeps: touch the sensor. One long beep: lift your finger."
+msgstr "Два сигнала — приложите палец. Длинный — уберите."
+
+msgid "Unavailable while recording"
+msgstr "Недоступно при записи"
+
+msgid "Unavailable: "
+msgstr "Недоступны "
+
+msgid "Unclear scan"
+msgstr "Нечёткое касание"
+
+msgid "Unconfirmed CPU mode"
+msgstr "Неподтверждённый режим CPU"
+
+msgid "Unexpected initial GPU limit"
+msgstr "Другой исходный предел GPU"
+
+msgid "Unknown CPU frequency properties"
+msgstr "Неизвестные свойства ступени CPU"
+
+msgid "Unknown CPU governor"
+msgstr "Неизвестный регулятор CPU"
+
+msgid "Unknown CPU parameters"
+msgstr "Неизвестные параметры CPU"
+
+msgid "Unknown GPU frequency properties"
+msgstr "Неизвестные свойства ступени GPU"
+
+msgid "Unknown GPU state record"
+msgstr "Неизвестная запись состояния GPU"
+
+msgid "Unknown action"
+msgstr "Неизвестное действие"
+
+msgid "Unknown frequency table"
+msgstr "Неизвестная таблица частот"
+
+msgid "Unknown shared CPU policy"
+msgstr "Неизвестная общая политика CPU"
+
+msgid "Unknown standard CPU table"
+msgstr "Неизвестная штатная таблица CPU"
+
+msgid "Unlabeled"
+msgstr "Без метки"
+
+msgid "Unlock disabled"
+msgstr "Вход выключен"
+
+msgid "Unlock enabled"
+msgstr "Вход включён"
+
+msgid "Unlock requires 30 samples."
+msgstr "Для включения входа нужны 30 образцов."
+
+msgid "Unlock the phone and open the app."
+msgstr "Разблокируйте телефон и откройте приложение."
+
+msgid "Untrusted state directory"
+msgstr "Ненадёжный каталог состояния"
+
+msgid "Use 6 to 12 digits to sign in to Daisy"
+msgstr "От 6 до 12 цифр для входа в Daisy"
+
+msgid "VIDEO"
+msgstr "ВИДЕО"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Video encoder unavailable"
+msgstr "Видеокодек недоступен"
+
+msgid "Video error"
+msgstr "Ошибка видео"
+
+msgid "Video noise reduction"
+msgstr "Шумоподавление видео"
+
+msgid "Video saved"
+msgstr "Видео сохранено"
+
+msgid "Video · microphone"
+msgstr "Видео · микрофон"
+
+msgid "Video · muted"
+msgstr "Видео · без звука"
+
+msgid "Viewer unavailable"
+msgstr "Просмотр недоступен"
+
+msgid "Which finger are you using?"
+msgstr "Какой палец прикладываете?"
+
+msgid "While CPU boost is active, the service monitors temperature and can restore the standard limit."
+msgstr "Пока включён разгон CPU, служба следит за нагревом и может вернуть штатный предел."
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Your finger did not cover the sensor. Try again."
+msgstr "Подушечка не закрыла датчик. Повторите касание."
+
+msgid "{n} of 30"
+msgstr "{n} из 30"
+
+msgid "{value1:g} MHz"
+msgstr "{value1:g} МГц"
+
+msgid "” and its samples?"
+msgstr "» и его образцы?"
+
+msgid "‹ Back"
+msgstr "‹ Назад"
+
+msgid "● Recording  "
+msgstr "● Запись  "

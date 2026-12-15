@@ -1,0 +1,213 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Small touch settings panel for Phosh. Opening it never changes a setting."""
+import gettext
+_tr = gettext.translation("daisy", localedir="/usr/share/locale", fallback=True).gettext
+
+import json
+import subprocess
+import threading
+import gi
+gi.require_version('Gtk','3.0')
+gi.require_version('Gdk','3.0')
+from gi.repository import Gdk, Gio, GLib, Gtk, Pango
+
+HELPER='/usr/local/libexec/daisy-lab-control'
+AUTH_HELPER='/usr/local/libexec/daisy-lab-frequency-choice'
+PRESETS=(650,685,725)
+CSS=b"""
+#gpu-content { padding: 14px 16px 20px; }
+.brand { font-size: 27px; font-weight: bold; }
+.heading { font-size: 20px; font-weight: bold; }
+.detail { opacity: .75; font-size: 12px; }
+.chip { padding: 4px 9px; border-radius: 9px; background-color: alpha(#f5bf42,.16); }
+.card { padding: 14px; border-radius: 18px; border: 1px solid alpha(@theme_fg_color,.14);
+  background-color: alpha(@theme_fg_color,.035); }
+button.preset { background-image: none; background-color: alpha(@theme_fg_color,.08);
+  border: 1px solid alpha(@theme_fg_color,.35); border-radius: 12px; padding: 9px 1px; }
+button.preset.active { background-color: alpha(@theme_selected_bg_color,.36);
+  border: 2px solid @theme_selected_bg_color; font-weight: bold; }
+button.preset:disabled { opacity: .52; }
+/* Keep the selected preset clear even when selecting it again is disabled. */
+button.preset.active:disabled { opacity: 1; color: @theme_fg_color; }
+"""
+def mhz(value): return '—' if value is None else _tr('{value1:g} MHz').format(value1=value / 1000000.0)
+def label(text, style=None):
+    obj=Gtk.Label(label=text,xalign=0);obj.set_line_wrap(True)
+    obj.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+    obj.set_max_width_chars(32)
+    if style: obj.get_style_context().add_class(style)
+    return obj
+
+class Window(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app,title='Daisy Lab')
+        self.set_icon_name('org.daisytools.DaisyLab')
+        self.set_default_size(360,650)
+        # Phosh may maximize a normal window; keep essential text out of both the
+        # compositor caption and the physical notch, including in that case.
+        scroll=Gtk.ScrolledWindow(); scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC)
+        self.add(scroll)
+        outer=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=16);outer.set_name('gpu-content')
+        outer.set_margin_top(36);scroll.add(outer)
+        brand=Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,spacing=12)
+        icon=Gtk.Image.new_from_icon_name('org.daisytools.DaisyLab',Gtk.IconSize.DIALOG);icon.set_pixel_size(52)
+        brand.pack_start(icon,False,False,0)
+        titles=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=1)
+        titles.pack_start(label('Daisy Lab','brand'),False,False,0)
+        titles.pack_start(label(_tr('Daisy performance settings'),'detail'),False,False,0)
+        brand.pack_start(titles,True,True,0);outer.pack_start(brand,False,False,0)
+        warning=label(_tr('Overclocking can cause overheating, crashes and data loss.'), 'chip')
+        outer.pack_start(warning,False,False,0)
+        box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=10);box.get_style_context().add_class('card')
+        outer.pack_start(box,False,False,0)
+        box.pack_start(label(_tr('GPU frequency'),'heading'),False,False,0)
+        box.pack_start(label(_tr('Adreno 506 · system-wide limit'),'detail'),False,False,0)
+        self.live=label(_tr('Reading frequencies…'));box.pack_start(self.live,False,False,0)
+        row=Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,spacing=6);row.set_homogeneous(True)
+        self.buttons={}
+        for hz in PRESETS:
+            btn=Gtk.Button.new_with_label(str(hz));btn.set_size_request(-1,48);btn.set_sensitive(False)
+            btn.get_style_context().add_class('preset')
+            btn.connect('clicked',lambda b,n=hz: self.apply(['set',str(n)]))
+            btn.get_accessible().set_name(_tr('Limit {hz} MHz').format(hz=hz))
+            row.pack_start(btn,True,True,0);self.buttons[hz]=btn
+        box.pack_start(row,False,False,0)
+        self.info=label('','detail');box.pack_start(self.info,False,False,0)
+        self.reset=Gtk.Button.new_with_label(_tr('Restore GPU to 650 MHz'));self.reset.set_sensitive(False);self.reset.connect('clicked',lambda _:self.apply(['restore']))
+        box.pack_start(self.reset,False,False,0)
+        box.pack_start(label(_tr('Maximum frequency · MHz'),'detail'),False,False,0)
+        box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=10);box.get_style_context().add_class('card')
+        outer.pack_start(box,False,False,0)
+        box.pack_start(label(_tr('CPU frequency'),'heading'),False,False,0)
+        box.pack_start(label(_tr('Cortex-A53 · shared limit for 8 cores'),'detail'),False,False,0)
+        self.cpu_live=label(_tr('Reading CPU frequency…'));box.pack_start(self.cpu_live,False,False,0)
+        self.cpu_info=label('','detail');box.pack_start(self.cpu_info,False,False,0)
+        cpu_row=Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,spacing=8);cpu_row.set_homogeneous(True)
+        self.cpu_reset=Gtk.Button.new_with_label(_tr('2.016 GHz'))
+        self.cpu_reset.set_sensitive(False);self.cpu_reset.connect('clicked',lambda _:self.apply(['cpu-off']))
+        self.cpu_boost=Gtk.Button.new_with_label(_tr('2.1504 GHz'))
+        self.cpu_boost.set_sensitive(False);self.cpu_boost.connect('clicked',lambda _:self.apply(['cpu-on']))
+        for btn in (self.cpu_reset,self.cpu_boost):
+            btn.get_style_context().add_class('preset');btn.set_size_request(-1,48);cpu_row.pack_start(btn,True,True,0)
+        box.pack_start(cpu_row,False,False,0)
+        box.pack_start(label(_tr('While CPU boost is active, the service monitors temperature and can restore the standard limit.'),'detail'),False,False,0)
+        outer.pack_start(label(_tr('Closing this window keeps your selections. Choose the standard CPU and GPU limits to restore them.'),'detail'),False,False,0)
+        self.note=label('');outer.pack_start(self.note,False,False,0)
+        self.busy=False;self.reading=False;self.gone=False;self.effective=None;self.generation=0
+        self.connect('destroy',self.destroyed)
+        self.tick=GLib.timeout_add_seconds(3,self.refresh)
+        self.refresh()
+
+    def destroyed(self,*_):
+        self.gone=True
+        if self.tick: GLib.source_remove(self.tick);self.tick=None
+
+    def refresh(self):
+        if self.gone: return False
+        if self.reading or self.busy: return True
+        self.reading=True
+        generation=self.generation
+        self.worker([HELPER,'inspect-panel'],lambda panel,error:self.display(panel,error,generation))
+        return True
+
+    def worker(self,args,callback):
+        def run():
+            try:
+                r=subprocess.run(args,capture_output=True,text=True,timeout=90)
+                if r.returncode: raise RuntimeError((r.stderr.strip()[:230] or _tr('Action canceled')))
+                payload,error=json.loads(r.stdout),None
+            except (OSError,ValueError,subprocess.SubprocessError,RuntimeError) as e:
+                payload,error=None,str(e)
+            GLib.idle_add(callback,payload,error)
+        threading.Thread(target=run,daemon=True).start()
+
+    def display(self,panel,error,generation):
+        self.reading=False
+        if self.gone or self.busy: return False
+        if generation!=self.generation:
+            self.refresh();return False
+        panel=panel or {}
+        s=panel.get('gpu')
+        cpu=panel.get('cpu')
+        if cpu:
+            current='—' if cpu['cur_khz'] is None else _tr('{value1:g} MHz').format(value1=cpu['cur_khz'] / 1000)
+            self.cpu_live.set_text(_tr('Limit: {value1:g} MHz\nReported: {current}').format(value1=cpu['max_khz'] / 1000, current=current))
+            self.cpu_info.set_text(cpu['note'])
+        else:
+            self.cpu_live.set_text(_tr('Could not read CPU frequency'))
+            self.cpu_info.set_text(panel.get('cpu_error') or error or _tr('No data'))
+        self.cpu_reset.set_sensitive(bool(cpu and cpu['can_disable']))
+        self.cpu_boost.set_sensitive(bool(cpu and cpu['can_enable']))
+        for btn,active in ((self.cpu_reset,bool(cpu and '1' not in cpu['gates'] and cpu['max_khz']<=2016000)),
+                           (self.cpu_boost,bool(cpu and cpu['gates']==['1','1'] and cpu['max_khz']==2150400))):
+            ctx=btn.get_style_context();ctx.remove_class('active')
+            if active:ctx.add_class('active')
+        self.effective=s['maximum'] if s else None
+        self.reset.set_sensitive(bool(s and s['maximum']>650000000 and s['governor']=='simple_ondemand'))
+        if not s:
+            self.live.set_text(_tr('Could not read GPU frequency'))
+            self.info.set_text(panel.get('gpu_error') or error or _tr('No data'))
+        else:
+            self.live.set_text(_tr('Limit: {value1}\nReported: {value2}').format(value1=mhz(s['maximum']), value2=mhz(s['current'])))
+            unavailable=[str(n) for n in PRESETS if n*1_000_000 not in s['available']]
+            self.info.set_text((_tr('Unavailable: ')+', '.join(unavailable)+_tr(' MHz.')) if unavailable else _tr('All three limits are available.'))
+            if s['maximum']<650000000:
+                self.info.set_text(_tr('A lower GPU limit is active.'))
+            if s['governor']!='simple_ondemand':
+                self.info.set_text(_tr('Different governor: ')+s['governor']+_tr('. Changes are unavailable.'))
+        for n,btn in self.buttons.items():
+            ctx=btn.get_style_context();ctx.remove_class('active')
+            if s and n*1_000_000==s['maximum']:ctx.add_class('active')
+            allowed=bool(s and s['governor']=='simple_ondemand' and n*1_000_000 in s['available'] and s['minimum']<=n*1_000_000 and s['maximum']>=650000000)
+            btn.set_sensitive(allowed)
+        return False
+
+    def confirm(self,args):
+        if args == ['cpu-on']:
+            target=_tr('CPU up to 2.1504 GHz')
+        elif args in (['set','685'],['set','725']):
+            target=_tr('GPU up to ')+args[1]+_tr(' MHz')
+        else:
+            return True
+        dialog=Gtk.MessageDialog(transient_for=self,modal=True,destroy_with_parent=True,
+                                 message_type=Gtk.MessageType.WARNING,buttons=Gtk.ButtonsType.NONE,
+                                 text=_tr('Allow ')+target+'?')
+        dialog.format_secondary_text(
+            _tr('Overclocking can cause overheating, crashes, data loss and device damage. The setting persists after closing the window. You accept this risk. To the extent allowed by law, the authors accept no liability for damage.'))
+        dialog.add_button(_tr('Cancel'),Gtk.ResponseType.CANCEL)
+        dialog.add_button(_tr('Allow'),Gtk.ResponseType.OK)
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+        try:
+            return dialog.run()==Gtk.ResponseType.OK
+        finally:
+            dialog.destroy()
+
+    def apply(self,args):
+        if self.busy:return
+        if args[0]=='set' and int(args[1])*1_000_000==self.effective:
+            self.note.set_text(_tr('This limit is already active.'));return
+        if not self.confirm(args) or self.gone:
+            return
+        self.busy=True;self.generation+=1
+        for btn in (*self.buttons.values(),self.reset,self.cpu_reset,self.cpu_boost):btn.set_sensitive(False)
+        self.note.set_text(_tr('Applying setting…'))
+        self.worker(['/usr/bin/pkexec',AUTH_HELPER,*args],self.applied)
+
+    def applied(self,s,error):
+        self.busy=False
+        if self.gone:return False
+        self.note.set_text(error or s['message']);self.refresh();return False
+
+def main():
+    app=Gtk.Application(application_id='org.daisytools.DaisyLab',flags=Gio.ApplicationFlags.FLAGS_NONE)
+    def show(app):
+        win=app.get_active_window()
+        if not win:
+            css=Gtk.CssProvider();css.load_from_data(CSS)
+            Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),css,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            win=Window(app)
+        win.show_all();win.present()
+    app.connect('activate',show)
+    return app.run(None)
+if __name__=='__main__': raise SystemExit(main())

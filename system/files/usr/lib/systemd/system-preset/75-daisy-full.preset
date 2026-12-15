@@ -1,0 +1,2 @@
+enable daisy-session-finger.service
+enable daisy-map-plus.socket

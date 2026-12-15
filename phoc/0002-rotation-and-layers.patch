@@ -1,0 +1,470 @@
+--- a/src/layer-shell-effects.c
++++ b/src/layer-shell-effects.c
+@@ -75,6 +75,7 @@
+     int32_t  anim_end;
+     PhocAnimDir anim_dir;
+     enum zphoc_draggable_layer_surface_v1_drag_end_state last_state;
++    gboolean completed_fold;
+   } drag;
+   struct wlr_box geo;
+ 
+@@ -626,12 +627,36 @@
+ }
+ 
+ 
++static void apply_margin (PhocDraggableLayerSurface *drag_surface, double margin);
++
++
++static gboolean
++has_folded_margin (PhocDraggableLayerSurface *drag_surface, int32_t folded)
++{
++  struct wlr_layer_surface_v1 *surface = drag_surface->layer_surface->layer_surface;
++
++  switch (surface->current.anchor) {
++  case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_TOP:
++    return (int32_t)surface->current.margin.top == folded;
++  case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_BOTTOM:
++    return (int32_t)surface->current.margin.bottom == folded;
++  case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_LEFT:
++    return (int32_t)surface->current.margin.left == folded;
++  case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_RIGHT:
++    return (int32_t)surface->current.margin.right == folded;
++  default:
++    return FALSE;
++  }
++}
++
++
+ static void
+ draggable_layer_surface_handle_commit (struct wl_listener *listener, void *data)
+ {
+   PhocDraggableLayerSurface *drag_surface =
+     wl_container_of(listener, drag_surface, surface_handle_commit);
+   PhocLayerSurface *layer_surface = drag_surface->layer_surface;
++  int32_t old_folded = drag_surface->current.folded;
+   gboolean changed = FALSE;
+ 
+   if (layer_surface == NULL)
+@@ -647,10 +672,39 @@
+   drag_surface->current.drag_mode = drag_surface->pending.drag_mode;
+   drag_surface->current.drag_handle = drag_surface->pending.drag_handle;
+ 
+-  /* Update animation end in case it's ongoing to compensate for size changes */
++  /* A zero-initialized drag object still needs the original initial slide.
++   * Only a known completed fold can be resized without a new animation. */
+   if (changed && drag_surface->drag.anim_dir == ANIM_DIR_IN) {
+-    drag_surface->drag.anim_end = drag_surface->current.folded;
+-    phoc_draggable_layer_surface_slide (drag_surface, ANIM_DIR_IN);
++    PhocOutput *output = phoc_layer_surface_get_output (layer_surface);
++    gboolean settled = drag_surface->drag.completed_fold &&
++      drag_surface->state == PHOC_DRAGGABLE_SURFACE_STATE_NONE &&
++      drag_surface->drag.anim_id == 0 &&
++      drag_surface->drag.last_state == ZPHOC_DRAGGABLE_LAYER_SURFACE_V1_DRAG_END_STATE_FOLDED &&
++      old_folded < drag_surface->current.unfolded &&
++      phoc_layer_surface_get_mapped (layer_surface) &&
++      has_folded_margin (drag_surface, old_folded);
++
++    g_debug ("DAISY_FOLDED_CHECK namespace=%s completed=%d state=%d anim_id=%u "
++             "last=%u mapped=%d at_old=%d old=%d new=%d unfolded=%d snap=%d",
++             phoc_layer_surface_get_namespace (layer_surface),
++             drag_surface->drag.completed_fold, drag_surface->state,
++             drag_surface->drag.anim_id, drag_surface->drag.last_state,
++             phoc_layer_surface_get_mapped (layer_surface),
++             has_folded_margin (drag_surface, old_folded), old_folded,
++             drag_surface->current.folded, drag_surface->current.unfolded,
++             settled && output != NULL);
++    if (settled && output) {
++      g_debug ("DAISY_FOLDED_RESIZE surface=%p namespace=%s old=%d new=%d",
++               layer_surface, phoc_layer_surface_get_namespace (layer_surface),
++               old_folded, drag_surface->current.folded);
++      apply_margin (drag_surface, drag_surface->current.folded);
++      phoc_layer_shell_arrange (output);
++      phoc_output_damage_whole (output);
++    } else {
++      /* Preserve V4 initialization, active-animation and ambiguous-state behavior. */
++      drag_surface->drag.anim_end = drag_surface->current.folded;
++      phoc_draggable_layer_surface_slide (drag_surface, ANIM_DIR_IN);
++    }
+   }
+ 
+   /* TODO: cancel related gestures on drag mode changes */
+@@ -1073,6 +1127,8 @@
+   struct wlr_output *wlr_output;
+ 
+   drag_surface->state = state;
++  if (state != PHOC_DRAGGABLE_SURFACE_STATE_NONE)
++    drag_surface->drag.completed_fold = FALSE;
+ 
+   wlr_output = drag_surface->layer_surface->layer_surface->output;
+   if (wlr_output) {
+@@ -1165,6 +1221,9 @@
+   }
+ 
+   apply_margin (drag_surface, margin);
++  if (done)
++    drag_surface->drag.completed_fold =
++      drag_surface->drag.last_state == ZPHOC_DRAGGABLE_LAYER_SURFACE_V1_DRAG_END_STATE_FOLDED;
+   phoc_layer_shell_arrange (output);
+   /* FIXME: way too much damage */
+   phoc_output_damage_whole (output);
+--- a/src/layer-surface.c
++++ b/src/layer-surface.c
+@@ -227,6 +227,8 @@
+   bool layer_changed = false;
+   if (wlr_layer_surface->current.committed != 0) {
+     layer_changed = self->layer != wlr_layer_surface->current.layer;
++    if (layer_changed)
++      phoc_output_cancel_rotation_hold (output, "layer-change");
+ 
+     /* Invalidate the layer the surface previously belonged to */
+     if (layer_changed)
+@@ -328,6 +330,7 @@
+   if (!output)
+     return;
+ 
++  phoc_output_cancel_rotation_hold (output, "layer-map");
+   self->mapped = true;
+ 
+   phoc_layer_surface_init_subsurfaces (self);
+@@ -372,6 +375,8 @@
+   PhocLayerSurface *self = wl_container_of (listener, self, unmap);
+   PhocOutput *output = phoc_layer_surface_get_output (self);
+ 
++  if (output)
++    phoc_output_cancel_rotation_hold (output, "layer-unmap");
+   self->mapped = false;
+ 
+   wl_list_remove (&self->new_subsurface.link);
+--- a/src/output-shield.c
++++ b/src/output-shield.c
+@@ -366,3 +366,12 @@
+ 
+   return G_APPROX_VALUE (phoc_color_rect_get_alpha (self->color_rect), 1.0, FLT_EPSILON);
+ }
++
++
++/* Includes fading shields: never cache a partially concealed image. */
++gboolean
++phoc_output_shield_is_rendering (PhocOutputShield *self)
++{
++  g_assert (PHOC_IS_OUTPUT_SHIELD (self));
++  return self->render_end_id != 0;
++}
+--- a/src/output-shield.h
++++ b/src/output-shield.h
+@@ -27,4 +27,5 @@
+ void                phoc_output_shield_set_duration              (PhocOutputShield *self,
+                                                                   guint             duration);
+ gboolean            phoc_output_shield_is_raised                 (PhocOutputShield *self);
++gboolean            phoc_output_shield_is_rendering              (PhocOutputShield *self);
+ G_END_DECLS
+--- a/src/output.c
++++ b/src/output.c
+@@ -75,6 +75,17 @@
+   PhocLayoutTransaction *transaction;
+   gboolean modeset_shield;
+ 
++  /* Opt-in Daisy experiment: hold the previous physical scanout while clients
++   * repaint for a pure transform. 0 observes, 1 holds; unset is stock. */
++  gboolean rotation_observe;
++  gboolean rotation_enabled;
++  gboolean rotation_holding;
++  struct wlr_buffer *rotation_buffer;
++  guint rotation_frames;
++  gint64 rotation_started_us;
++  gint64 rotation_present_until_us;
++  struct wl_listener rotation_present;
++
+   GSList  *blings;          /* (element-type: PhocBling) */
+   GSList  *debug_damage;    /* (element-type: PhocDebugDamageRegion) */
+ 
+@@ -118,11 +129,78 @@
+ 
+ 
+ static void
++rotation_drop (PhocOutput *self, const char *reason)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  if (priv->rotation_holding)
++    g_debug ("DAISY_HOLD cancel reason=%s frames=%u elapsed_us=%" G_GINT64_FORMAT,
++             reason, priv->rotation_frames,
++             g_get_monotonic_time () - priv->rotation_started_us);
++  priv->rotation_holding = FALSE;
++  g_clear_pointer (&priv->rotation_buffer, wlr_buffer_unlock);
++}
++
++
++static void
++rotation_handle_present (struct wl_listener *listener, void *data)
++{
++  PhocOutputPrivate *priv = wl_container_of (listener, priv, rotation_present);
++  struct wlr_output_event_present *event = data;
++
++  if (priv->rotation_observe && g_get_monotonic_time () < priv->rotation_present_until_us)
++    g_debug ("DAISY_HOLD present seq=%u presented=%d when=%lld.%09ld flags=%u",
++             event->commit_seq, event->presented,
++             (long long) event->when.tv_sec, event->when.tv_nsec, event->flags);
++}
++
++
++/* Mapping, unmapping, or moving a layer can reveal a lock surface. A held
++ * pre-transition image must not survive such a change. */
++void
++phoc_output_cancel_rotation_hold (PhocOutput *self, const char *reason)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  if (priv->rotation_holding) {
++    g_debug ("DAISY_HOLD conceal reason=%s", reason);
++    phoc_output_raise_shield (self, FALSE);
++    priv->modeset_shield = TRUE;
++    phoc_output_damage_whole (self);
++  } else {
++    rotation_drop (self, reason);
++  }
++}
++
++
++static gboolean
++rotation_has_overlay (PhocOutput *self)
++{
++  PhocLayerSurface *surface;
++
++  wl_list_for_each (surface, &self->layer_surfaces, link) {
++    if (surface->layer == ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY &&
++        phoc_layer_surface_get_mapped (surface))
++      return TRUE;
++  }
++  return FALSE;
++}
++
++
++static void
+ on_transaction_active_changed (PhocOutput            *self,
+                                GParamSpec            *pspec,
+                                PhocLayoutTransaction *transaction)
+ {
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  if (priv->rotation_holding && !phoc_layout_transaction_is_active (transaction)) {
++    g_debug ("DAISY_HOLD complete frames=%u elapsed_us=%" G_GINT64_FORMAT,
++             priv->rotation_frames, g_get_monotonic_time () - priv->rotation_started_us);
++    priv->rotation_holding = FALSE;
++    priv->rotation_present_until_us = g_get_monotonic_time () + 250000;
++    phoc_output_damage_whole (self);
++  }
+ 
+   if (!priv->modeset_shield)
+     return;
+@@ -289,6 +367,10 @@
+   priv->frame_callback_next_id = 1;
+   priv->last_frame_us = g_get_monotonic_time ();
+   priv->shield = phoc_output_shield_new (self);
++  priv->rotation_observe = g_strcmp0 (g_getenv ("DAISY_ROTATION_HOLD"), "0") == 0 ||
++                           g_strcmp0 (g_getenv ("DAISY_ROTATION_HOLD"), "1") == 0;
++  priv->rotation_enabled = g_strcmp0 (g_getenv ("DAISY_ROTATION_HOLD"), "1") == 0;
++  wl_list_init (&priv->rotation_present.link);
+ 
+   wl_list_init (&self->layer_surfaces);
+ 
+@@ -348,6 +430,8 @@
+   if (self->fullscreen_view)
+     phoc_view_set_fullscreen (self->fullscreen_view, false, NULL);
+ 
++  rotation_drop (self, "output-destroy");
++  wl_list_remove (&priv->rotation_present.link);
+   wl_list_remove (&priv->request_state.link);
+   wl_list_remove (&priv->damage.link);
+   wl_list_remove (&priv->frame.link);
+@@ -582,12 +666,33 @@
+ 
+   wlr_output_state_set_damage (&pending, &priv->damage_ring.current);
+ 
++  if (priv->rotation_holding) {
++    /* A real repeated-buffer commit preserves DRM vblank pacing. Merely
++     * skipping draw would turn schedule_frame into an idle callback loop. */
++    wlr_output_state_set_buffer (&pending, priv->rotation_buffer);
++    if (wlr_output_commit_state (wlr_output, &pending)) {
++      priv->rotation_frames++;
++      g_debug ("DAISY_HOLD submit seq=%u frame=%u buffer=%p",
++               wlr_output->commit_seq, priv->rotation_frames, priv->rotation_buffer);
++      goto out;
++    }
++    g_warning ("DAISY_HOLD repeated-buffer commit failed; restoring shield");
++    wlr_output_state_finish (&pending);
++    wlr_output_state_init (&pending);
++    phoc_output_raise_shield (self, FALSE);
++    priv->modeset_shield = TRUE;
++    phoc_output_damage_whole (self);
++    goto out;
++  }
++
+   /* Check if we can delegate the fullscreen surface to the output */
+   if (self->fullscreen_view)
+     scanned_out = scan_out_fullscreen_view (self, self->fullscreen_view, &pending);
+ 
+-  if (scanned_out)
++  if (scanned_out) {
++    rotation_drop (self, "direct-scanout");
+     goto out;
++  }
+ 
+   if (!wlr_output_configure_primary_swapchain (wlr_output, &pending, &wlr_output->swapchain))
+     goto out;
+@@ -629,6 +734,16 @@
+   if (!wlr_output_commit_state (wlr_output, &pending))
+     goto out;
+ 
++  if (priv->rotation_observe && !phoc_output_shield_is_rendering (priv->shield)) {
++    struct wlr_buffer *previous = priv->rotation_buffer;
++    priv->rotation_buffer = wlr_buffer_lock (pending.buffer);
++    wlr_buffer_unlock (previous);
++  }
++  if (priv->rotation_observe && g_get_monotonic_time () < priv->rotation_present_until_us)
++    g_debug ("DAISY_HOLD composed seq=%u buffer=%p shield=%d",
++             wlr_output->commit_seq, pending.buffer,
++             phoc_output_shield_is_rendering (priv->shield));
++
+  out:
+   wlr_output_state_finish (&pending);
+ 
+@@ -677,7 +792,7 @@
+   phoc_output_for_each_surface (self, surface_send_frame_done_iterator, &now, true);
+ 
+   /* Want frame clock ticking as long as we have frame callbacks */
+-  if (priv->frame_callbacks)
++  if (priv->frame_callbacks || priv->rotation_holding)
+     wlr_output_schedule_frame (self->wlr_output);
+ 
+   /* Need to redraw until all debug damage faded out */
+@@ -716,6 +831,16 @@
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+   struct wlr_output_event_commit *event = data;
++  gboolean pure_transform = event->state->committed == WLR_OUTPUT_STATE_TRANSFORM;
++
++  if (event->state->committed & (WLR_OUTPUT_STATE_MODE | WLR_OUTPUT_STATE_ENABLED |
++                                 WLR_OUTPUT_STATE_SCALE | WLR_OUTPUT_STATE_RENDER_FORMAT)) {
++    if (priv->rotation_holding) {
++      phoc_output_raise_shield (self, FALSE);
++      priv->modeset_shield = TRUE;
++    }
++    rotation_drop (self, "output-reconfiguration");
++  }
+ 
+   if (event->state->committed & (WLR_OUTPUT_STATE_MODE |
+                                  WLR_OUTPUT_STATE_SCALE |
+@@ -728,8 +853,57 @@
+     if (configure_sent &&
+         !priv->modeset_shield &&
+         !phoc_output_shield_is_raised (priv->shield)) {
+-      phoc_output_raise_shield (self, FALSE);
+-      priv->modeset_shield = TRUE;
++      gboolean eligible = pure_transform && wlr_output_is_drm (self->wlr_output) &&
++        self->wlr_output->enabled && !self->fullscreen_view && !rotation_has_overlay (self) &&
++        !phoc_output_shield_is_rendering (priv->shield) && priv->rotation_buffer &&
++        priv->rotation_buffer->width == self->wlr_output->width &&
++        priv->rotation_buffer->height == self->wlr_output->height;
++
++      if (priv->rotation_observe) {
++        PhocLayerSurface *surface;
++        gboolean drm = wlr_output_is_drm (self->wlr_output);
++        gboolean overlay = rotation_has_overlay (self);
++        gboolean shield = phoc_output_shield_is_rendering (priv->shield);
++        int bw = priv->rotation_buffer ? priv->rotation_buffer->width : -1;
++        int bh = priv->rotation_buffer ? priv->rotation_buffer->height : -1;
++        int ow = self->wlr_output->width, oh = self->wlr_output->height;
++        unsigned int reasons = (!pure_transform ? 1u : 0u) |
++          (!drm ? 2u : 0u) | (!self->wlr_output->enabled ? 4u : 0u) |
++          (self->fullscreen_view ? 8u : 0u) | (overlay ? 16u : 0u) |
++          (shield ? 32u : 0u) | (!priv->rotation_buffer ? 64u : 0u) |
++          (priv->rotation_buffer && bw != ow ? 128u : 0u) |
++          (priv->rotation_buffer && bh != oh ? 256u : 0u);
++
++        /* Diagnostic only. The eligibility expression above is unchanged. */
++        g_debug ("DAISY_HOLD eligibility reasons=%u pure=%d drm=%d enabled=%d "
++                 "fullscreen=%p overlay=%d shield=%d cached=%dx%d output=%dx%d",
++                 reasons, pure_transform, drm, self->wlr_output->enabled,
++                 self->fullscreen_view, overlay, shield, bw, bh, ow, oh);
++        wl_list_for_each (surface, &self->layer_surfaces, link) {
++          if (surface->layer == ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY &&
++              phoc_layer_surface_get_mapped (surface))
++            g_debug ("DAISY_HOLD overlay surface=%p namespace=%s alpha=%g "
++                     "geometry=%d,%d,%dx%d pending=%u",
++                     surface, phoc_layer_surface_get_namespace (surface),
++                     (double) phoc_layer_surface_get_alpha (surface),
++                     surface->geo.x, surface->geo.y, surface->geo.width, surface->geo.height,
++                     phoc_layer_surface_get_pending_serial (surface));
++        }
++        priv->rotation_present_until_us = g_get_monotonic_time () + 3500000;
++        g_debug ("DAISY_HOLD begin mode=%d eligible=%d state=%u buffer=%p",
++                 priv->rotation_enabled, eligible, event->state->committed,
++                 priv->rotation_buffer);
++      }
++      if (priv->rotation_enabled && eligible) {
++        if (!priv->rotation_holding) {
++          priv->rotation_frames = 0;
++          priv->rotation_started_us = g_get_monotonic_time ();
++        }
++        priv->rotation_holding = TRUE;
++      } else {
++        phoc_output_raise_shield (self, FALSE);
++        priv->modeset_shield = TRUE;
++      }
+     }
+     phoc_output_damage_whole (self);
+   }
+@@ -1041,6 +1215,8 @@
+   self->output_destroy.notify = phoc_output_handle_destroy;
+   wl_signal_add (&self->wlr_output->events.destroy, &self->output_destroy);
+ 
++  priv->rotation_present.notify = rotation_handle_present;
++  wl_signal_add (&self->wlr_output->events.present, &priv->rotation_present);
+   self->commit.notify = phoc_output_handle_commit;
+   wl_signal_add (&self->wlr_output->events.commit, &self->commit);
+ 
+@@ -1119,6 +1295,7 @@
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+ 
++  rotation_drop (self, "finalize");
+   self->wlr_output->data = NULL;
+   self->wlr_output = NULL;
+ 
+@@ -2332,6 +2509,8 @@
+   g_assert (PHOC_IS_OUTPUT (self));
+   priv = phoc_output_get_instance_private (self);
+ 
++  /* Shell loss / explicit concealment always wins over the experiment. */
++  rotation_drop (self, "shield-raised");
+   if (priv->shield == NULL)
+     priv->shield = phoc_output_shield_new (self);
+ 
+--- a/src/output.h
++++ b/src/output.h
+@@ -203,4 +203,5 @@
+ 
+ 
+ 
++void phoc_output_cancel_rotation_hold (PhocOutput *self, const char *reason);
+ G_END_DECLS
+--- a/src/server.c
++++ b/src/server.c
+@@ -512,12 +512,14 @@
+ 
+   g_clear_object (&self->input);
+ 
+-  g_clear_object (&self->renderer);
+-
++  /* Output shields and other output-owned textures must be released while
++   * their renderer is still alive (notably when startup exits with a spinner). */
+   if (self->backend) {
+     wlr_backend_destroy (self->backend);
+     self->backend = NULL;
+   }
++
++  g_clear_object (&self->renderer);
+ 
+   g_clear_object (&self->debug_control);
+ 

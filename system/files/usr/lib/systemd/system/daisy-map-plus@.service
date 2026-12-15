@@ -1,0 +1,17 @@
+[Unit]
+Description=Daisy fingerprint management request
+Requires=daisy-goodix.service
+After=systemd-logind.service daisy-goodix.service
+[Service]
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/daisy-map-plus/worker.py
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/daisy-map-plus /run/daisy-fingerprints /run/daisy-rear-id-ram-boot.lock
+RuntimeDirectory=daisy-map-take-%i
+RuntimeDirectoryMode=0700

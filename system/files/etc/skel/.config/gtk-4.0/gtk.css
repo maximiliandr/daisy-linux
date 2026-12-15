@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+* {
+  box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+navigation-view > shadow.left,
+navigation-view > shadow.right {
+  background-image: none;
+  background-color: transparent;
+}

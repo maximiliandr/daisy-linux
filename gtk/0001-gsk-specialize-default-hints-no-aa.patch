@@ -1,0 +1,72 @@
+--- a/gsk/gpu/gskgpunodeprocessor.c
++++ b/gsk/gpu/gskgpunodeprocessor.c
+@@ -2855,12 +2855,25 @@
+ {
+   const GskGradient *gradient;
+   GdkColor colors[7];
+   graphene_vec4_t offsets[2];
+   graphene_vec4_t hints[2];
++  gboolean supersampling;
++  gboolean default_hints;
++  gsize i;
+ 
+   gradient = gsk_gradient_node_get_gradient (node);
++
++  supersampling = gsk_gpu_frame_should_optimize (self->frame, GSK_GPU_OPTIMIZE_GRADIENTS);
++
++  /* The caller can split a gradient into stop chunks. Qualify this actual
++   * chunk, including the stop used to pad the shader inputs. Limit the
++   * specialization to single-sample gradients.
++   */
++  default_hints = !supersampling;
++  for (i = 0; default_hints && i < n_stops; i++)
++    default_hints = stops[i].transition_hint == 0.5;
+ 
+   gsk_gpu_color_stops_to_shader (stops,
+                                  n_stops,
+                                  gsk_gradient_get_interpolation (gradient),
+                                  gsk_gradient_get_hue_interpolation (gradient),
+@@ -2872,13 +2885,14 @@
+                               gsk_gpu_clip_get_shader_clip (&self->clip, &self->offset, &node->bounds),
+                               target,
+                               gsk_gradient_get_interpolation (gradient),
+                               self->opacity,
+                               &self->offset,
+-                              gsk_gpu_frame_should_optimize (self->frame, GSK_GPU_OPTIMIZE_GRADIENTS),
++                              supersampling,
+                               gsk_gradient_get_premultiplied (gradient),
+                               gsk_gradient_get_repeat (gradient),
++                              default_hints,
+                               &node->bounds,
+                               gsk_linear_gradient_node_get_start (node),
+                               gsk_linear_gradient_node_get_end (node),
+                               &colors[0],
+                               &colors[1],
+--- a/gsk/gpu/shaders/gskgpulineargradient.glsl
++++ b/gsk/gpu/shaders/gskgpulineargradient.glsl
+@@ -19,10 +19,11 @@
+ graphene_vec4_t hints1;
+ 
+ variation: gboolean supersampling;
+ variation: gboolean premultiplied;
+ variation: GskRepeat repeat;
++variation: gboolean default_hints;
+ #endif /* GSK_PREAMBLE */
+ 
+ #include "gskgpulineargradientinstance.glsl"
+ 
+ #include "enums.glsl"
+@@ -94,10 +95,13 @@
+ #define M_LN2 0.69314718055994530942 /* log_e 2 */
+ 
+ float
+ compute_c (float f, float hint)
+ {
++  if (VARIATION_DEFAULT_HINTS)
++    return f;
++
+   if (hint == 0.5)
+     return f;
+   else if (hint <= 0.0)
+     return 1.0;
+   else if (hint >= 1.0)

@@ -1,0 +1,15 @@
+[Unit]
+Description=Set the initial Daisy user PIN
+
+[Service]
+ExecStart=/usr/bin/python3 -I -B /usr/libexec/daisy-first-login/broker.py
+StandardInput=socket
+StandardOutput=null
+StandardError=null
+LimitCORE=0
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+TimeoutStartSec=45

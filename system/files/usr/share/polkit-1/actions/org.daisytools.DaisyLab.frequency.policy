@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<policyconfig>
+  <vendor>Daisy Lab</vendor>
+  <icon_name>org.daisytools.DaisyLab</icon_name>
+  <action id="org.daisytools.DaisyLab.frequency">
+    <description>Choose a Daisy CPU or GPU frequency profile</description>
+    <message>Authentication is required to choose a Daisy frequency profile</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/daisy-lab-frequency-choice</annotate>
+  </action>
+</policyconfig>

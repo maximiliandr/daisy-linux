@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Desktop Entry]
+Type=Application
+Name=Daisy Lab
+Comment=CPU and GPU controls for Xiaomi Mi A2 Lite
+Comment[ru]=Частоты CPU и GPU твоей Daisy
+Exec=/usr/local/bin/daisy-lab
+Icon=org.daisytools.DaisyLab
+Terminal=false
+Categories=Settings;HardwareSettings;System;
+Keywords=Daisy;CPU;GPU;Adreno;частоты;разгон;
+X-Purism-FormFactor=Mobile;

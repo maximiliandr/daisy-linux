@@ -1,0 +1,11 @@
+[Unit]
+Description=Prepare the Daisy fingerprint sensor
+After=systemd-tmpfiles-setup.service systemd-modules-load.service
+ConditionPathExists=/sys/firmware/devicetree/base/soc@0/cci@1b0c000
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0077
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/daisy-map-plus/release_runtime.py initialize
+ExecStart=/bin/sh -ec 'test "$(uname -r)" = "7.3.9-msm8953-daisy-rc1"; test -d /sys/module/daisy_goodix_live || /sbin/insmod /usr/lib/daisy-kernel/7.3.9-msm8953-daisy-rc1/daisy_goodix_live.ko'
+ExecStart=/bin/sh -ec 'test -d /sys/module/daisy_goodix_contact || /sbin/insmod /usr/lib/daisy-kernel/7.3.9-msm8953-daisy-rc1/daisy_goodix_contact.ko'

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Desktop Entry]
+Type=Application
+Name=Daisy Camera
+Name[ru]=Daisy Камера
+Comment=Take photos and record video
+Comment[ru]=Фото и видеозапись
+Exec=/usr/bin/python3 -I -B /opt/daisy-photo-app-v1/launch.py
+Icon=daisy-camera
+Terminal=false
+Categories=Photography;Graphics;
+StartupNotify=false
+X-Purism-FormFactor=Workstation;Mobile;

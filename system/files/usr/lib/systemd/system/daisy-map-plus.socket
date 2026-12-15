@@ -1,0 +1,10 @@
+[Unit]
+Description=Daisy fingerprint management
+[Socket]
+ListenSequentialPacket=/run/daisy-map-plus.sock
+SocketMode=0600
+SocketUser=user
+Accept=yes
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

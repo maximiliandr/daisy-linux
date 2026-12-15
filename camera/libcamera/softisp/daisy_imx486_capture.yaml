@@ -1,0 +1,11 @@
+# Daisy rear sensor only. Optical black 64 in RAW10, expressed in 16 bits.
+%YAML 1.1
+---
+version: 1
+algorithms:
+  - BlackLevel:
+      blackLevel: 4096
+  - Awb:
+  - Adjust:
+  - Agc:
+...

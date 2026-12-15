@@ -1,0 +1,409 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Daisy Lab explicit CPU/GPU choices. No voltage or protection writes."""
+import gettext
+_tr = gettext.translation("daisy", localedir="/usr/share/locale", fallback=True).gettext
+
+import argparse
+import contextlib
+import fcntl
+import json
+import os
+import signal
+import subprocess
+from pathlib import Path
+import sys
+import time
+
+DT = Path('/sys/firmware/devicetree/base')
+DEVICE = Path('/sys/class/devfreq/1c00000.gpu')
+RUN = Path('/run/daisy-lab')
+HELPER = '/usr/local/libexec/daisy-lab-control'
+GUARDS = {'cpu': 'daisy-lab-cpu-guard.service', 'gpu': 'daisy-lab-gpu-guard.service'}
+GPU_STOCK = 650000000
+BASE = {19200000,133300000,216000000,320000000,400000000,510000000,560000000,650000000}
+PRESETS = (650,685,725)
+EXTRA = {685000000,725000000}
+CPUFREQ = Path('/sys/devices/system/cpu/cpufreq')
+CPU_STOCK = 2016000
+CPU_TRIAL = 2150400
+CPU_STEPS = {652800,844800,1036800,1228800,1420800,1612800,1804800,CPU_STOCK}
+
+def require(ok, message):
+    if not ok: raise ValueError(message)
+
+def daisy(dt):
+    require((dt/'model').read_bytes() == b'Xiaomi Mi A2 Lite\0'
+            and b'xiaomi,daisy' in (dt/'compatible').read_bytes().split(b'\0'), _tr('This device is not Daisy'))
+
+def cpu_status(base=CPUFREQ, dt=DT):
+    daisy(dt)
+    pol=base/'policy0'
+    require(list(base.glob('policy[0-9]*'))==[pol] and
+            (pol/'scaling_driver').read_text().strip()=='cpufreq-dt' and
+            set((pol/'related_cpus').read_text().split())==set(map(str,range(8))),
+            _tr('Unknown shared CPU policy'))
+    require(set(map(int,(pol/'scaling_available_frequencies').read_text().split()))==CPU_STEPS,
+            _tr('Unknown standard CPU table'))
+    def optional(path):
+        try: return path.read_text().strip()
+        except FileNotFoundError: return None
+    turbo=tuple(map(int,(optional(pol/'scaling_boost_frequencies') or '').split()))
+    gates=(optional(base/'boost'),optional(pol/'boost'))
+    cap=int((pol/'scaling_max_freq').read_text())
+    require(turbo in ((),(CPU_TRIAL,)) and all(g in (None,'0','1') for g in gates)
+            and 0<cap<=CPU_TRIAL,_tr('Unknown CPU parameters'))
+    if turbo:
+        node=dt/'opp-table-cpu/opp-2150400'
+        stock=dt/'opp-table-cpu/opp-2016000'
+        fields = {p.name for p in node.iterdir()} - {'name'}
+        require(fields == {'opp-hz', 'opp-supported-hw', 'required-opps', 'opp-peak-kBps',
+                           'opp-avg-kBps', 'clock-latency-ns', 'turbo-mode'},
+                _tr('Unknown CPU frequency properties'))
+        require(None not in gates and (node/'turbo-mode').read_bytes()==b'' and
+                int.from_bytes((node/'opp-supported-hw').read_bytes(),'big')==4 and
+                int.from_bytes((node/'opp-hz').read_bytes(),'big')==CPU_TRIAL*1000,
+                _tr("Could not confirm Daisy's experimental CPU frequency"))
+        require(all((node/k).read_bytes()==(stock/k).read_bytes()
+                    for k in ('required-opps','opp-peak-kBps','opp-avg-kBps')),
+                _tr('CPU boost uses a different power mode'))
+    else:
+        require('1' not in gates and cap<=CPU_STOCK,_tr('Unconfirmed CPU mode'))
+    cur=optional(pol/'scaling_cur_freq')
+    # Disabling software boost can recompute a policy maximum. Do not disturb
+    # an existing stricter cap, or act on a partially inconsistent snapshot.
+    can_disable=bool(turbo and gates[0]=='1')
+    can_enable=bool(turbo and gates==('0','0') and cap==CPU_STOCK)
+    if can_disable: note=_tr('Driver permits overclocking.')
+    elif gates==('0','0') and turbo and cap<=CPU_STOCK: note=_tr('Overclocking off.')
+    elif not turbo: note=_tr('This boot has no experimental frequency.')
+    elif gates[0]=='1' and cap<CPU_STOCK: note=_tr('A lower limit is already active and has been kept.')
+    else: note=_tr('State changing or unknown. Controls unavailable.')
+    return dict(max_khz=cap,cur_khz=int(cur) if cur is not None else None,
+                gates=list(gates),turbo_khz=list(turbo),can_disable=can_disable,can_enable=can_enable,note=note)
+
+def cpu_off():
+    with locked():
+        after=cpu_restore()
+        stop_guard('cpu')
+        return dict(message=_tr('Standard CPU limit: {value1:g} MHz, boost off.').format(value1=after['max_khz'] / 1000))
+
+def no_trial():
+    p=subprocess.run(['systemctl','list-units','--no-legend','--plain',
+                      '--state=active,activating','daisy-cpu-stability*','daisy-cpu-multicore*','daisy-cpu-ab-*'],
+                     capture_output=True,text=True,check=True,timeout=8)
+    require(not p.stdout.strip(),_tr('CPU measurement in progress. Wait for the test to finish.'))
+
+def cpu_restore():
+    require(os.geteuid()==0,_tr('Administrator privileges required'))
+    before=cpu_status();pol=CPUFREQ/'policy0'
+    cap=min(CPU_STOCK,before['max_khz'])
+    if before['max_khz']>cap:(pol/'scaling_max_freq').write_text(str(cap)+'\n')
+    if before['gates'][0]=='1':(CPUFREQ/'boost').write_text('0\n')
+    if int((pol/'scaling_max_freq').read_text())>cap:
+        (pol/'scaling_max_freq').write_text(str(cap)+'\n')
+    # cpufreq publishes effective QoS limits asynchronously on the RC2 kernel.
+    # Poll the readback without rewriting limits while the policy settles.
+    deadline = time.monotonic() + 1
+    after=cpu_status()
+    while ('1' in after['gates'] or after['max_khz'] > cap) and time.monotonic() < deadline:
+        time.sleep(.025)
+        after = cpu_status()
+    require('1' not in after['gates'] and after['max_khz']<=cap,_tr('Could not confirm CPU reset'))
+    return after
+
+def thermal_ready():
+    daisy(DT)
+    values=[]
+    for p in Path('/sys/class/thermal').glob('thermal_zone*'):
+        if (p/'type').read_text().strip()=='qcom-battery':continue
+        values.append(int((p/'temp').read_text()))
+    battery=int(Path('/sys/class/power_supply/qcom-battery/temp').read_text())
+    require(values and all(0<t<75000 for t in values) and 0<battery<400,
+            _tr('Temperature outside the boost range. Standard limit retained.'))
+    for p in Path('/sys/class/thermal').glob('cooling_device*'):
+        require(int((p/'cur_state').read_text())==0,_tr('Thermal protection active. Cannot raise the limit.'))
+
+def stop_guard(kind):
+    # The guard's finalizer takes the same lock as the caller.
+    subprocess.run(['systemctl', '--no-block', 'stop', GUARDS[kind]],
+                   capture_output=True, timeout=8)
+
+
+def guard_active(kind):
+    return subprocess.run(['systemctl', 'is-active', '--quiet', GUARDS[kind]],
+                          capture_output=True, timeout=4).returncode == 0
+
+
+def ensure_guard(kind):
+    boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    state = RUN / (kind + '-guard-ready.json')
+
+    def confirmed():
+        return (state.is_file() and json.loads(state.read_text()).get('boot') == boot
+                and guard_active(kind))
+
+    if confirmed():
+        return
+    state.unlink(missing_ok=True)
+    subprocess.run(['systemd-run', '--quiet', '--collect', '--unit=' + GUARDS[kind],
+                    '--property=Type=exec', '--property=Restart=no', '--property=TimeoutStopSec=30',
+                    '--property=ExecStopPost=' + HELPER + ' ' + kind + '-restore-internal',
+                    HELPER, kind + '-watch', boot], check=True, capture_output=True, timeout=10)
+    for _ in range(80):
+        if confirmed():
+            return
+        time.sleep(.1)
+    raise ValueError(_tr('Temperature monitor failed to start: ') + kind.upper())
+
+
+def cpu_on():
+    with locked():
+        no_trial();before=cpu_status();thermal_ready()
+        if before['gates']==['1','1'] and before['max_khz']==CPU_TRIAL:
+            require(guard_active('cpu'), _tr('Restore the standard CPU limit before trying again'))
+            return dict(message=_tr('CPU boost to 2150.4 MHz is already enabled.'))
+        require(before['can_enable'],_tr('CPU 2150.4 MHz is currently unavailable.'))
+        ensure_guard('cpu')
+        try:
+            latest=cpu_status();thermal_ready()
+            require(guard_active('cpu'), _tr('CPU monitoring stopped'))
+            require(latest['can_enable'] and latest['max_khz']==before['max_khz'],_tr('CPU limit has changed'))
+            pol=CPUFREQ/'policy0';gov=(pol/'scaling_governor').read_text().strip()
+            require(gov in (pol/'scaling_available_governors').read_text().split(),_tr('Unknown CPU governor'))
+            (CPUFREQ/'boost').write_text('1\n')
+            boosted = cpu_status()
+            if boosted['gates'] == ['1', '1'] and boosted['max_khz'] == CPU_STOCK:
+                # The 7.3 policy can keep the previous userspace maximum after
+                # enabling boost. Thermal QoS remains a separate kernel limit.
+                thermal_ready()
+                (pol/'scaling_max_freq').write_text(str(CPU_TRIAL)+'\n')
+                deadline = time.monotonic() + 1
+                boosted = cpu_status()
+                while (boosted['gates'] == ['1', '1'] and boosted['max_khz'] == CPU_STOCK
+                       and time.monotonic() < deadline):
+                    time.sleep(.025)
+                    boosted = cpu_status()
+            require(boosted['max_khz']==CPU_TRIAL,_tr('Could not apply boost'))
+            # Reapply the same governor to apply its new limits, as in the trial.
+            (pol/'scaling_governor').write_text(gov+'\n')
+            after=cpu_status()
+            require(after['gates']==['1','1'] and after['max_khz']==CPU_TRIAL,_tr('CPU limit unconfirmed'))
+            require(guard_active('cpu'), _tr('CPU monitoring stopped'))
+        except BaseException:
+            cpu_restore()
+            stop_guard('cpu')
+            raise
+        return dict(message=_tr('CPU limit set to 2150.4 MHz with existing voltage and thermal protection.'))
+
+def watch(kind, boot):
+    require(os.geteuid() == 0, 'root required')
+    require(Path('/proc/sys/kernel/random/boot_id').read_text().strip() == boot, 'boot changed')
+
+    def stop(*_):
+        raise InterruptedError('guard stopped')
+
+    signal.signal(signal.SIGTERM, stop)
+    state = RUN / (kind + '-guard-ready.json')
+    try:
+        thermal_ready()
+        record(state, dict(boot=boot))
+        # The requesting process holds the lock until the limit is verified.
+        while True:
+            with locked() as lease:
+                thermal_ready()
+                if kind == 'cpu':
+                    current = cpu_status()
+                    if '1' not in current['gates']:
+                        break
+                    require(current['gates'] == ['1','1'] and current['max_khz'] == CPU_TRIAL,
+                            _tr('CPU limit changed'))
+                elif not lease.exists():
+                    break
+                else:
+                    require(ready()['maximum'] == json.loads(lease.read_text())['last'],
+                            _tr('GPU limit changed'))
+            time.sleep(2)
+    except (ValueError, OSError) as exc:
+        print(str(exc), flush=True)
+        state.unlink(missing_ok=True)
+        if kind == 'gpu':
+            # A thermal QoS vote can hide our higher request. Wait to retract
+            # that request once visible. Do not write over someone else's cap.
+            while True:
+                with locked() as path:
+                    if not path.exists():
+                        break
+                    current = ready()
+                    if current['maximum'] == json.loads(path.read_text())['last']:
+                        break
+                time.sleep(2)
+    except InterruptedError:
+        pass
+    finally:
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        state.unlink(missing_ok=True)
+        restore_guard(kind)
+
+
+def restore_guard(kind):
+    with locked() as path:
+        return cpu_restore() if kind == 'cpu' else restore_gpu(path)
+
+
+def gpu_points(gpu, available):
+    """Match the reference OPP data, including the absence of voltage overrides."""
+    dt = gpu.parents[1]
+    target = dt / 'remoteproc/smd-edge/rpm-requests/power-controller/opp-table/opp9'
+    power_opp = (target / 'phandle').read_bytes()
+    require(len(power_opp) == 4 and power_opp not in (bytes(4), bytes.fromhex('ffffffff'))
+            and (target / 'opp-level').read_bytes() == (384).to_bytes(4, 'big'),
+            'Unexpected Adreno power level')
+    table = gpu / 'opp-table'
+    fields = {'opp-hz', 'opp-supported-hw', 'required-opps', 'opp-peak-kBps', 'opp-avg-kBps'}
+    for hz in sorted({GPU_STOCK} | (available & EXTRA)):
+        node = table / ('opp-' + str(hz))
+        require({f.name for f in node.iterdir()} - {'name'} == fields,
+                _tr('Unknown GPU frequency properties'))
+        expected = {'opp-hz': hz.to_bytes(8, 'big'), 'opp-supported-hw': bytes.fromhex('000000ff'),
+                    'required-opps': power_opp,
+                    'opp-avg-kBps': bytes(4) + (50000).to_bytes(4, 'big'),
+                    'opp-peak-kBps': (7449600).to_bytes(4, 'big') + (500000).to_bytes(4, 'big')}
+        require(all((node / name).read_bytes() == data for name, data in expected.items()),
+                _tr('GPU power table differs from the Daisy profile'))
+
+
+def ready(device=DEVICE, dt=DT):
+    daisy(dt)
+    gpu = dt/'soc@0/gpu@1c00000'
+    require((device/'device/of_node').resolve(strict=True) == gpu.resolve(strict=True)
+            and b'qcom,adreno-506.0' in (gpu/'compatible').read_bytes().split(b'\0'),
+            _tr('The devfreq path does not identify Adreno 506'))
+    available = set(map(int, (device/'available_frequencies').read_text().split()))
+    require(BASE <= available <= (BASE | EXTRA), _tr('Unknown frequency table'))
+    if available & EXTRA:
+        gpu_points(gpu, available)
+    def get(key): return (device/key).read_text().strip()
+    try: current=int(get('cur_freq'))
+    except (OSError, ValueError): current=None
+    return dict(available=sorted(available), minimum=int(get('min_freq')), maximum=int(get('max_freq')),
+                current=current, governor=get('governor'))
+
+def plan(mhz, status, original):
+    require(type(mhz) is int and mhz in PRESETS,_tr('Invalid frequency'))
+    hz=mhz*1_000_000
+    require(hz in status['available'], _tr('The running kernel does not provide this mode'))
+    require(status['governor']=='simple_ondemand',_tr('Different governor selected. Settings retained.'))
+    require(status['minimum']<=hz<=original,_tr('Request outside initial limits'))
+    return hz
+
+def set_cap(hz):
+    # kernel retains final say on hardware/thermal constraints.
+    with (DEVICE/'max_freq').open('w') as f:
+        f.write(str(hz)+'\n')
+
+@contextlib.contextmanager
+def locked():
+    require(os.geteuid()==0, _tr('Administrator privileges required'))
+    os.umask(0o077)
+    RUN.mkdir(mode=0o700, exist_ok=True)
+    st=RUN.lstat()
+    require(RUN.is_dir() and not RUN.is_symlink() and st.st_uid==0 and not st.st_mode&0o077,
+            _tr('Untrusted state directory'))
+    with (RUN/'lock').open('a') as f:
+        fcntl.flock(f,fcntl.LOCK_EX)
+        yield RUN/'active.json'
+
+def record(path, obj):
+    tmp=path.with_suffix('.new')
+    tmp.write_text(json.dumps(obj))
+    os.replace(tmp,path)
+
+def restore_gpu(path):
+    if not path.exists():
+        return dict(message=_tr('No active GPU change.'))
+    lease = json.loads(path.read_text())
+    require(lease['original'] == GPU_STOCK and lease['last'] in EXTRA,
+            _tr('Unknown GPU state record'))
+    state = ready()
+    # Do not raise a separate, tighter cap, including an effective thermal limit.
+    # Retain the record for an explicit retry after cooling.
+    require(state['maximum'] == lease['last'] and state['governor'] == 'simple_ondemand',
+            _tr('GPU limit changed. After cooling, try restoring 650 MHz again.'))
+    require(state['minimum'] <= GPU_STOCK, _tr('GPU minimum changed'))
+    set_cap(GPU_STOCK)
+    require(ready()['maximum'] <= GPU_STOCK, _tr('Could not confirm GPU reset'))
+    path.unlink()
+    return dict(message=_tr('Standard GPU limit restored.'))
+
+
+def change(action, arg=None):
+    with locked() as path:
+        if action == 'restore' or (action == 'set' and arg == 650):
+            result = restore_gpu(path)
+            stop_guard('gpu')
+            return result
+        require(action == 'set', _tr('Unknown action'))
+        no_trial()
+        lease = json.loads(path.read_text()) if path.exists() else None
+        state = ready()
+        if lease:
+            require(lease['original'] == GPU_STOCK and lease['last'] in EXTRA and
+                    state['maximum'] == lease['last'], _tr('GPU limit has already changed'))
+        else:
+            require(state['maximum'] == GPU_STOCK, _tr('Unexpected initial GPU limit'))
+        hz = plan(arg, state, max(state['available']))
+        thermal_ready()
+        ensure_guard('gpu')
+        latest = ready()
+        require(latest['maximum'] == state['maximum'] and plan(arg, latest, max(latest['available'])) == hz,
+                _tr('GPU selection conditions changed'))
+        thermal_ready()
+        require(guard_active('gpu'), _tr('GPU monitoring stopped'))
+        record(path, dict(original=GPU_STOCK, last=hz))
+        try:
+            set_cap(hz)
+        except Exception:
+            if lease:
+                record(path, lease)
+            else:
+                path.unlink()
+            raise
+        try:
+            effective = ready()['maximum']
+            require(effective == hz, _tr('GPU limit unconfirmed'))
+            require(guard_active('gpu'), _tr('GPU monitoring stopped'))
+        except Exception:
+            restore_gpu(path)
+            raise
+        return dict(message=_tr('GPU limit available up to {arg} MHz.').format(arg=arg))
+
+
+def main():
+    p=argparse.ArgumentParser()
+    sub=p.add_subparsers(dest='op',required=True)
+    sub.add_parser('inspect'); sub.add_parser('restore')
+    sub.add_parser('inspect-panel'); sub.add_parser('cpu-off')
+    sub.add_parser('cpu-on');sub.add_parser('cpu-restore-internal')
+    sub.add_parser('gpu-restore-internal')
+    for kind in GUARDS:
+        sub.add_parser(kind+'-watch').add_argument('boot')
+    sub.add_parser('set').add_argument('mhz',type=int,choices=PRESETS)
+    a=p.parse_args()
+    try:
+        if a.op=='inspect': out=ready()
+        elif a.op=='inspect-panel':
+            out={}
+            for name,getter in (('gpu',ready),('cpu',cpu_status)):
+                try: out[name]=getter()
+                except (OSError,ValueError) as err: out[name]=None;out[name+'_error']=str(err)
+        elif a.op=='cpu-off': out=cpu_off()
+        elif a.op=='cpu-on': out=cpu_on()
+        elif a.op.endswith('-restore-internal'):out=restore_guard(a.op.split('-')[0])
+        elif a.op.endswith('-watch'):watch(a.op.split('-')[0],a.boot);return 0
+        else: out=change(a.op,getattr(a,'mhz',None))
+        print(json.dumps(out,ensure_ascii=False)); return 0
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
+        print(str(e),file=sys.stderr); return 1
+
+if __name__=='__main__': sys.exit(main())

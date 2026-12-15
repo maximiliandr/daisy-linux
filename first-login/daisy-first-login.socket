@@ -1,0 +1,11 @@
+[Unit]
+Description=Daisy first-login PIN socket
+ConditionPathExists=/var/lib/daisy-first-login/pending
+
+[Socket]
+ListenStream=/run/daisy-first-login.sock
+Accept=yes
+SocketUser=greetd
+SocketMode=0600
+MaxConnections=4
+RemoveOnStop=yes

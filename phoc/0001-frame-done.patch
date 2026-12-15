@@ -1,0 +1,40 @@
+--- a/src/xdg-toplevel.c
++++ b/src/xdg-toplevel.c
+@@ -82,6 +82,9 @@
+ 
+   self->frame_done_idle = NULL;
+ 
++  if (!phoc_view_is_mapped (PHOC_VIEW (self)) || !PHOC_VIEW (self)->wlr_surface)
++    return;
++
+   clock_gettime (CLOCK_MONOTONIC, &now);
+   wlr_surface_send_frame_done (PHOC_VIEW (self)->wlr_surface, &now);
+ }
+@@ -105,7 +108,9 @@
+   struct wl_display *display;
+   struct wl_event_loop *loop;
+ 
+-  if (phoc_desktop_view_check_visibility (desktop, view) || !phoc_view_is_mapped (view))
++  /* One source per mapping. Never leave an untracked idle after unmap. */
++  if (self->frame_done_idle || !phoc_view_is_mapped (view) ||
++      phoc_desktop_view_check_visibility (desktop, view))
+     return;
+ 
+   display = wl_client_get_display (self->xdg_toplevel->base->client->client);
+@@ -469,6 +474,7 @@
+ {
+   PhocXdgToplevel *self = wl_container_of (listener, self, destroy);
+ 
++  g_clear_pointer (&self->frame_done_idle, wl_event_source_remove);
+   g_signal_emit_by_name (self, "surface-destroy");
+   g_object_unref (self);
+ }
+@@ -512,6 +518,8 @@
+ handle_unmap (struct wl_listener *listener, void *data)
+ {
+   PhocXdgToplevel *self = wl_container_of (listener, self, unmap);
++
++  g_clear_pointer (&self->frame_done_idle, wl_event_source_remove);
+   phoc_view_unmap (PHOC_VIEW (self));
+ }
+ 

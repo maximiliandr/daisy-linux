@@ -1,0 +1,25 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Six explicit Daisy Lab operations; no interpreter or arbitrary arguments."""
+import os
+import sys
+
+BACKEND = '/usr/local/libexec/daisy-lab-control'
+ALLOWED = frozenset({('cpu-on',), ('cpu-off',), ('restore',),
+                     ('set', '650'), ('set', '685'), ('set', '725')})
+
+
+def main():
+    args = tuple(sys.argv[1:])
+    if args not in ALLOWED:
+        print('Unsupported Daisy Lab frequency choice', file=sys.stderr)
+        return 2
+    if os.geteuid() != 0:
+        print('Use the Daisy Lab polkit action', file=sys.stderr)
+        return 1
+    os.execve(BACKEND, [BACKEND, *args],
+              {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'})
+
+
+if __name__ == '__main__':
+    sys.exit(main())

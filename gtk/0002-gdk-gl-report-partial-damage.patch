@@ -1,0 +1,11 @@
+--- a/gdk/gdkglcontext.c
++++ b/gdk/gdkglcontext.c
+@@ -790,7 +790,7 @@
+                                        &(cairo_rectangle_int_t) {
+                                            0, 0,
+                                            buffer_width, buffer_height
+-                                       }) == CAIRO_REGION_OVERLAP_IN)
++                                       }) != CAIRO_REGION_OVERLAP_IN)
+     {
+       EGLint stack_rects[4 * 4]; /* 4 rects */
+       EGLint *heap_rects = NULL;

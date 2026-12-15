@@ -1,0 +1,3 @@
+export GSK_RENDERER=opengl
+export GSK_GPU_DISABLE=gradients
+export DAISY_ROTATION_HOLD=1

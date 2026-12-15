@@ -1,0 +1,2 @@
+enable daisy-fingerprint-display.service
+enable daisy-fingerprint-feedback.service

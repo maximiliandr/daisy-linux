@@ -1,0 +1,9 @@
+[Unit]
+Description=Daisy fingerprint session feedback (daisy-fingerprint-display)
+PartOf=graphical-session.target
+[Service]
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/daisy-map-plus/daisy-fingerprint-display.py
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=graphical-session.target

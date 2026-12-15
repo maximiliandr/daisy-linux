@@ -1,0 +1,388 @@
+{
+  "boot/dtbs/qcom/msm8953-xiaomi-daisy-lab.dtb": {
+    "kind": "input",
+    "mode": "0644",
+    "sha256": "e63c6df30f1732bf7235597edf762f8994fb08ceee01b0475c210a75cd71c0c1"
+  },
+  "etc/environment.d/90-daisy-graphics.conf": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "etc/profile.d/zz-daisy-graphics.sh": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "etc/skel/.config/gtk-4.0/gtk.css": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "etc/systemd/system/multi-user.target.wants/daisy-session-finger.service": {
+    "link": "/usr/lib/systemd/system/daisy-session-finger.service"
+  },
+  "etc/systemd/system/sockets.target.wants/daisy-map-plus.socket": {
+    "link": "/usr/lib/systemd/system/daisy-map-plus.socket"
+  },
+  "etc/systemd/user/graphical-session.target.wants/daisy-fingerprint-display.service": {
+    "link": "/usr/lib/systemd/user/daisy-fingerprint-display.service"
+  },
+  "etc/systemd/user/graphical-session.target.wants/daisy-fingerprint-feedback.service": {
+    "link": "/usr/lib/systemd/user/daisy-fingerprint-feedback.service"
+  },
+  "etc/xdg/gtk-4.0/gtk.css": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-libcamera-v0.8.0/bin/cam": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "294b84f00a2036e95d81beab03662f7c5710416b9684a040e8b9c083ce1874ae"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera-base.so": {
+    "link": "libcamera-base.so.0.8"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera-base.so.0.8": {
+    "link": "libcamera-base.so.0.8.0"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera-base.so.0.8.0": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "743f47ed04b126f8dbe192941d5c40767114e9b978146d590653b5ba386b0936"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera.so": {
+    "link": "libcamera.so.0.8"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera.so.0.8": {
+    "link": "libcamera.so.0.8.0"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera.so.0.8.0": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "d72f0f661f868173ea43ba905926e3df686446c798039effba09b787d17804d1"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera/ipa/ipa_softisp.so": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "829f78e1df3d86e64d54d078c59fdbce8b7a71cdb4cf470f5b3f9636e7ed1085"
+  },
+  "opt/daisy-libcamera-v0.8.0/lib/libcamera/ipa/ipa_softisp.so.sign": {
+    "kind": "input",
+    "mode": "0644",
+    "sha256": "9552e64784d46ba5f5b2b5bca99c0a28ae4de111757bd6165017956599389209"
+  },
+  "opt/daisy-libcamera-v0.8.0/libexec/libcamera/softisp_ipa_proxy": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "46ae22d3f7e4631720f398accea8807671046db837703077181d9817aa5982ff"
+  },
+  "opt/daisy-libcamera-v0.8.0/share/libcamera/ipa/softisp/uncalibrated.yaml": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/camera-release.json": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/daisy-camera": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "80ad6ffb70cf37e14a06c176b88d599848eda56e5a04e4ecd6eaf46fc2ea85bd"
+  },
+  "opt/daisy-photo-app-v1/inventory.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/launch.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/media.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/raw8/libcamera.so.0.8": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "fb6ac5d651fb064174f7ded0ed621deb2a8fdd4d93c33d253572817490687bad"
+  },
+  "opt/daisy-photo-app-v1/resources.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/session.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/softisp/daisy_imx486_capture.yaml": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "opt/daisy-photo-app-v1/supervisor.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/bin/phoc": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "fc1f30b9479a51f81aa670ce5e47a49eb1e251a5807ca6f4477acc1aa1389982"
+  },
+  "usr/lib/daisy-fingerprint/lib/fp-client": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "16aaee80a7b5a2b4d83f99444b314e120f7c91742bf7ceef9a26c1f39f78d211"
+  },
+  "usr/lib/daisy-fingerprint/lib/libfprint-2.so.2": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "17011c6389200b473cedf69f3936d240ce0dcd114ec007d4f17ecf9c79a0529b"
+  },
+  "usr/lib/daisy-fingerprint/lib/stream": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "ed0f856bb6e0d089e0e2112324df048acf4cb6d975af25b60cc12c80e501756a"
+  },
+  "usr/lib/daisy-fingerprint/matcher/exact": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "9829e722515f70fee75532b1309f2ae4f690d8abd7015a6ddf9c0ffa95844c1d"
+  },
+  "usr/lib/daisy-fingerprint/matcher/fast.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/daisy-fingerprint/matcher/step.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/daisy-fingerprint/service.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/daisy-video/controls.lua": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/daisy-video/video.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/libgtk-4.so.1.2200.4": {
+    "kind": "input",
+    "mode": "0755",
+    "sha256": "af57d7f2a5595ab5ad87cc6782a8c3eeff9304a34a0fc8fb21a9f8b414554c04"
+  },
+  "usr/lib/modules-load.d/daisy-camera.conf": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/modules/7.3.9-msm8953-daisy-rc1/extra/pmi8998-haptics.ko": {
+    "kind": "input",
+    "mode": "0644",
+    "sha256": "a7e3e6ad9d476c7532401654567a52893c44c3c7261fdcc45930f6b16a933ae7"
+  },
+  "usr/lib/systemd/system-preset/75-daisy-full.preset": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/system/daisy-goodix.service": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/system/daisy-map-plus.socket": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/system/daisy-map-plus@.service": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/system/daisy-photo-app.service": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/system/daisy-session-finger.service": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/user-preset/75-daisy-full.preset": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/user/daisy-fingerprint-display.service": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/systemd/user/daisy-fingerprint-feedback.service": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/lib/tmpfiles.d/daisy-fingerprint.conf": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/libexec/daisy-phosh-session": {
+    "kind": "source",
+    "mode": "0755"
+  },
+  "usr/local/bin/daisy-lab": {
+    "kind": "source",
+    "mode": "0755"
+  },
+  "usr/local/lib/daisy-fingerprint/begin.wav": {
+    "kind": "tone",
+    "mode": "0644",
+    "sha256": "849aeb588f03bec57159675525f0b522bd6c1fb50b9f4e54f9fb4c037ece9f14"
+  },
+  "usr/local/lib/daisy-fingerprint/done.wav": {
+    "kind": "tone",
+    "mode": "0644",
+    "sha256": "3e06b223105d15dbdb1f66dc78b1539526b96b1660fedd5bb84521987eab0d71"
+  },
+  "usr/local/lib/daisy-map-plus/app.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/auth/desktop.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/auth/enrollment.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/auth/lockscreen.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/capture.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/checklog.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/daisy-fingerprint-display.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/daisy-fingerprint-feedback.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/gate_new.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/gate_start.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/profile.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/release_runtime.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/runtime-files.json": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/scanner.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/scope/pixels.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/scope/reader.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/style.css": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/lib/daisy-map-plus/worker.py": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/local/libexec/daisy-lab-control": {
+    "kind": "source",
+    "mode": "0755"
+  },
+  "usr/local/libexec/daisy-lab-frequency-choice": {
+    "kind": "source",
+    "mode": "0755"
+  },
+  "usr/share/applications/org.daisy.Camera.desktop": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/applications/org.daisytools.DaisyLab.desktop": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/applications/org.daisytools.Fingerprint.desktop": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/applications/org.daisytools.ReleaseNotes.desktop": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/applications/org.daisytools.Video.desktop": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/doc/daisy-release/about.html": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/doc/daisy-release/about.ru.html": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/glib-2.0/schemas/91_daisy_test.gschema.override": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/icons/hicolor/scalable/apps/daisy-camera.svg": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/icons/hicolor/scalable/apps/org.daisytools.DaisyLab.svg": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/icons/hicolor/scalable/apps/org.daisytools.Fingerprint.svg": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/icons/hicolor/scalable/apps/org.daisytools.Video.svg": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/polkit-1/actions/org.daisytools.DaisyLab.frequency.policy": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/polkit-1/actions/org.daisytools.MapPlus.policy": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/polkit-1/rules.d/50-daisy-photo-app.rules": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/wayland-sessions/phosh.desktop": {
+    "kind": "source",
+    "mode": "0644"
+  },
+  "usr/share/wireplumber/wireplumber.conf.d/75-daisy-camera.conf": {
+    "kind": "source",
+    "mode": "0644"
+  }
+}

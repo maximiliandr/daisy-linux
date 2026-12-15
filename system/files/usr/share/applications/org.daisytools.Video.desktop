@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Daisy Видео
+Comment=Ролики с камеры Daisy
+Exec=/usr/bin/python3 -I -B /usr/lib/daisy-video/video.py %f
+TryExec=/usr/bin/mpv
+Icon=org.daisytools.Video
+Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;
+Terminal=false
+StartupNotify=false
+X-Purism-FormFactor=Workstation;Mobile;

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<policyconfig>
+  <vendor>Daisy</vendor>
+  <icon_name>org.daisytools.Fingerprint</icon_name>
+  <action id="org.daisytools.MapPlus.manage">
+    <description>Manage your fingerprint profile</description>
+    <message>Authenticate to manage or test your fingerprint for screen unlock</message>
+    <message xml:lang="ru">Подтверди управление отпечатком для разблокировки экрана</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

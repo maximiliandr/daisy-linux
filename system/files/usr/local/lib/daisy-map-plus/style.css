@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.daisy, .daisy viewport, .daisy scrolledwindow { background: #0c202a; color: #ecf8f6; }
+.daisy * { font-family: Cantarell, "DejaVu Sans", sans-serif; font-size: 15px; text-shadow: none; -gtk-icon-shadow: none; }
+.daisy .heading { font-size: 22px; font-weight: bold; color: #f0faf9; }
+.daisy .hero { font-size: 23px; font-weight: bold; color: #eef9f8; }
+.daisy .body { color: #e0efef; }
+.daisy .detail { color: #b0c9cf; font-size: 14px; }
+.daisy .muted { color: #a7c4c9; font-size: 13px; }
+.daisy .mint { color: #8be6c7; font-weight: bold; }
+.daisy .warning { color: #ffce76; font-weight: bold; }
+.daisy .section { margin: 10px 0 0 4px; font-weight: bold; font-size: 14px; color: #9dcacb; }
+.daisy .row-title { font-weight: bold; font-size: 16px; }
+.daisy .chevron { font-size: 23px; color: #83b1b8; }
+.daisy button { background: #173740; color: #effbf9; border: 0; border-radius: 15px;
+  padding: 8px 14px; min-height: 34px; box-shadow: none; transition: none; }
+.daisy button:hover { background: #1c424b; }
+.daisy button:active { background: #285660; }
+.daisy button.primary { background: #87e4c3; color: #072b2d; font-weight: bold; }
+.daisy button.primary:active { background: #60c6ac; }
+.daisy button.danger { background: #4a2d37; color: #ffb3af; }
+.daisy button.bare { background: transparent; padding: 3px; min-width: 40px; min-height: 40px; }
+.daisy button.bare:active { background: #173740; }
+.daisy button.row { padding: 12px 15px; }
+.daisy button:disabled { opacity: .58; }
+.daisy .card { padding: 15px; background: #14313b; border-radius: 16px; }
+.daisy .switch-hand { padding: 14px; border-radius: 15px; background: #442f24; color: #ffcf80; }
+.daisy .footer { padding: 8px 18px 22px; }
+.daisy progressbar trough { background: #25434c; border-radius: 6px; min-height: 8px; border: 0; }
+.daisy progressbar progress { background: #81e3c2; min-height: 8px; border: 0; border-radius: 6px; }

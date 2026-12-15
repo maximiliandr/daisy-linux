@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=About Daisy
+Name[ru]=О сборке Daisy
+Comment=Read the offline notes for this test image
+Comment[ru]=Краткая памятка об установленной сборке
+Exec=gio open file:///usr/share/doc/daisy-release/about.html
+Icon=dialog-information-symbolic
+Categories=Documentation;Utility;
+Terminal=false
+StartupNotify=false

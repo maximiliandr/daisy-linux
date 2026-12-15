@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Unit]
+Description=Daisy camera session
+After=systemd-user-sessions.service systemd-modules-load.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B /opt/daisy-photo-app-v1/supervisor.py
+RuntimeDirectory=daisy-photo-app
+RuntimeDirectoryMode=0711
+TemporaryFileSystem=/dev/dma_heap:ro
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+KillMode=mixed
+TimeoutStopSec=180
+Restart=no
