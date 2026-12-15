@@ -2,7 +2,8 @@
 # Daisy, 2026-12-13. Service frontend with the Phoc panel fix.
 """Real, dismissible user window for the fixed Daisy camera service."""
 import gettext
-_tr = gettext.translation("daisy", localedir="/usr/share/locale", fallback=True).gettext
+catalog = gettext.translation("daisy", localedir="/usr/share/locale", fallback=True)
+_tr = catalog.gettext
 
 import time
 started = time.monotonic()
@@ -227,6 +228,11 @@ def main():
         if not winding_down and state not in (b'inactive',b'failed'):
             notify(FINISHING if state==b'deactivating' else BUSY)
             return 0
+        # The unprivileged camera child reads this under the same seat account.
+        lock.seek(0)
+        lock.truncate()
+        lock.write('ru' if catalog.info().get('language') == 'ru' else 'en')
+        lock.flush()
         # The same narrow local-session action as before. GUI loads in parallel.
         process = None if winding_down else subprocess.Popen(['systemctl','start',UNIT], **QUIET)
         session = Session(prior.get('ui'),process)

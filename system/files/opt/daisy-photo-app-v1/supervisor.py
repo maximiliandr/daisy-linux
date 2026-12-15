@@ -129,7 +129,15 @@ def client(sensor, ui):
     (HOME / '.config/daisy-camera').mkdir(parents=True, exist_ok=True)
     resource.setrlimit(resource.RLIMIT_FSIZE, (96 * 1024**2,) * 2)
     app = str(PREFIX / 'daisy-camera')
-    os.execve(app, [app, sensor, str(album), str(ui)], dict(os.environ, **camera_environment(ui)))
+    env = dict(os.environ, **camera_environment(ui))
+    try:
+        fd = os.open(RUNTIME / 'daisy-camera-launch.lock', os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as choice:
+            if stat.S_ISREG(os.fstat(fd).st_mode) and choice.read(3) == b'ru':
+                env.update(LANG='ru_RU.UTF-8', LANGUAGE='ru')
+    except OSError:
+        pass
+    os.execve(app, [app, sensor, str(album), str(ui)], env)
 
 
 def stop(process, grace=5):

@@ -21,6 +21,6 @@ path.write_text(source)
 PY
 make -j"${JOBS:-4}" TOOLCHAIN_PREFIX=arm-none-eabi- \
     LK2ND_VERSION=22.0-r0-postmarketos-daisy-36m-ram \
-    BOOTLOADER_OUT="$work/build" lk2nd-msm8953
+    BOOTLOADER_OUT="$work/build" QCDTBS= lk2nd-msm8953
 install -m644 "$work/build/build-lk2nd-msm8953/lk2nd.img" "$work/lk2nd-daisy-36m.img"
 sha256sum "$work/lk2nd-daisy-36m.img"
