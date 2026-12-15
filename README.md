@@ -16,10 +16,10 @@ The tested phone has the 64 GB storage configuration and a Goodix GF3258DN2 read
 
 ## Photos from the test handset
 
-| Daisy Camera | Fingerprint |
-| --- | --- |
-| <img src="docs/photos/rear-camera.jpg" width="300" alt="Daisy Camera showing the rear camera viewfinder and 12 MP photo mode"> | <img src="docs/photos/fingerprint-settings.jpg" width="300" alt="Fingerprint settings with one enrolled finger enabled for unlock"> |
-| Live preview from the IMX486, with the focus area visible. | An enrolled finger enabled for screen unlock. |
+| Daisy Camera | Fingerprint | Scanner |
+| --- | --- | --- |
+| <img src="docs/photos/rear-camera.jpg" width="300" alt="Daisy Camera showing the rear camera viewfinder and 12 MP photo mode"> | <img src="docs/photos/fingerprint-settings.jpg" width="300" alt="Fingerprint settings with one enrolled finger enabled for unlock"> | <img src="docs/photos/fingerprint-scanner.jpg" width="300" alt="Scanner showing a grayscale sensor frame above the Freeze frame control"> |
+| Live preview from the IMX486, with the focus area visible. | An enrolled finger enabled for screen unlock. | Live view from the Goodix reader during a touch. Tap **Freeze frame** to inspect a single frame. |
 
 | Phosh app drawer | Daisy Lab |
 | --- | --- |
