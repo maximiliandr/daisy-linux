@@ -11,6 +11,8 @@ Download these four files from **Assets** for a clean install from Windows or Li
 | `daisy-phosh-7.3.9-r8-rootfs1.sparse.img` and its `.sha256` | System image for fastboot and its checksum |
 | `lk2nd-daisy-36m.img` and its `.sha256` | Compatible second-stage loader and checksum |
 
+The optional `.img.gz` download contains the same system as a gzip-compressed raw image. For the fastboot instructions, use the `.sparse.img` file.
+
 **Flashing the system image erases `userdata`, including your files and settings.** The handset test started with lk2nd already installed in slot A. The full route from factory Android and the return to stock are still untested. [Install with an existing lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Install from factory Android](INSTALL.md#start-with-factory-android)
 
 ## Handset checks and known issues

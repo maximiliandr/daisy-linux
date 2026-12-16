@@ -1,6 +1,6 @@
 # Daisy Linux for the Xiaomi Mi A2 Lite
 
-Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). On my 4 GB / 64 GB phone I tested the camera, fingerprint unlock, media playback and the CPU/GPU frequency controls in Daisy Lab. After a clean r8 install and a reboot, I had **44.34 GiB free**. [Handset test results](VERIFICATION.md)
+Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). On my 4 GB / 64 GB phone I tested the camera, fingerprint unlock, media playback and the CPU/GPU frequency controls in Daisy Lab. [Handset test results](VERIFICATION.md)
 
 ## What changes from stock Nura?
 
@@ -45,7 +45,7 @@ To find your build number, open **Console** on the phone and run `apk list --ins
 | Other hardware | Result on the test handset |
 | --- | --- |
 | Auxiliary rear camera | ❔ Xiaomi lists the Samsung S5K5E8. Its chip ID and image capture still need verification on this handset. |
-| Rear LED flash | ❌ Support in Daisy Camera is planned. |
+| Rear LED | ❌ I plan to add flash for photos in Daisy Camera and a flashlight toggle in Phosh quick settings. |
 | Touchscreen | ✅ Linux registered a Goodix touchscreen. The active device tree identifies it as GT917D. |
 | Motion and ambient light | ✅ Earlier tests on this handset recorded accelerometer and gyroscope readings from the ST LSM6DSL and light readings from the Lite-On LTRF216A. |
 

@@ -26,7 +26,7 @@ Set `LIBCAMERA_LIBDIR` as well if your libraries use a different directory. Star
 * `make -C camera check` runs the [preview test](preview/README.md) and executes the camera with `--verify-hd-conversion`. It checks scalar and NEON paths for NV12, area scaling, denoising, preview reduction and display packing. Successful output includes `87 preview checks passed` and `DISPLAY_PACK_PASS direct=4 fused=6`.
 * On an ordinary x86 Linux computer, `make -C camera check-preview` runs just the portable preview test. The complete app requires an ARM64 environment.
 
-The r8 camera adds GNU gettext. The application links against libintl and loads the Daisy catalog from the image. The ARM64 build was exercised with both the preview and conversion checks. The current hardware results concern r7.
+The r8 camera uses GNU gettext and loads the Daisy catalog from the image. On the 4 GB / 64 GB handset running r8, the installed app passed its ARM64 conversion checks and delivered live preview frames from both cameras. The detailed 720p30 recordings with microphone audio were tested on r7. [Handset results](../VERIFICATION.md#clean-install-on-16-december-2026)
 
 ## What happens on the phone
 

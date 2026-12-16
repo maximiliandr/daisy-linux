@@ -14,6 +14,8 @@ The previous candidate left its ext4 filesystem at 2,675,965,952 bytes. The rele
 
 The owner confirmed camera operation, fingerprint unlock, media playback and switching CPU/GPU frequency limits in Daisy Lab on this installation. The detailed recording tests below apply to r7.
 
+A follow-up USB check on the running r8 handset matched all 1,203 installed package names and versions to the release inventory. The installed kernel file matched the reference SHA-256. Daisy Camera delivered advancing preview frames from the rear and front sensors in the same session and closed normally. Its conversion checks passed on the phone. mpv decoded both tracks of a synthetic two-second clip through end of file using null audio and video outputs. The fingerprint services were active. The owner performed the physical unlock test.
+
 The owner saw a transient visual glitch when opening the notification shade. Phoc was using the FD506 renderer at 1080 × 2280 and 60 Hz. The logs showed rejected display updates. Five boot journals showed no GPU hang or desktop crash, and the timing did not establish the cause. The lock-screen wallpaper reappeared after reboot. The default wallpaper setting points to a missing file. [Select the installed wallpaper](INSTALL.md#lock-screen-wallpaper)
 
 ## Release image digests
