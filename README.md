@@ -64,7 +64,7 @@ The 32 GB models and phones with other camera or fingerprint sensors still need 
 
 Daisy Camera r8 stops **720p and 1080p recordings after 60 seconds** and **4:3 recordings after 120 seconds**. These fixed limits keep test clips short. The settings screen shows the limit for the selected mode. Changing or disabling the timer requires editing the [camera source](camera/daisy_camera.cpp#L1424) and rebuilding Daisy Camera. Longer recordings still need testing on the phone.
 
-A separate **96 MiB** limit applies to the temporary video file when saving rear-camera **720p at 60 fps** or recovering an interrupted recording. Above that size, those operations can leave the clip without a playable MP4. Recovery also needs free storage for a second copy. [Camera source](camera/daisy_camera.cpp) · [Recovery code](system/files/opt/daisy-photo-app-v1/media.py)
+The camera launcher also limits each file it writes to **96 MiB**. A recording that reaches this limit may end without a playable MP4, even if the phone has free storage. The rear-camera 720p60 finalization step and the recovery tool also check the size of the temporary file. Recovery needs free storage for a second copy. [Camera launcher](system/files/opt/daisy-photo-app-v1/supervisor.py#L130) · [Camera source](camera/daisy_camera.cpp) · [Recovery code](system/files/opt/daisy-photo-app-v1/media.py)
 
 ## Development and AI assistance
 
