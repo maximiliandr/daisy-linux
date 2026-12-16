@@ -1,6 +1,6 @@
 # Daisy Linux for the Xiaomi Mi A2 Lite
 
-Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). I tested r8 on my 4 GB / 64 GB handset. This repository contains the drivers, apps and build recipes for the port.
+Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). I tested camera recording, playback and fingerprint unlock on r7. On the same 4 GB / 64 GB phone I verified that a clean r8 install boots, brings up USB networking and opens the first-login PIN setup. [Handset test results](VERIFICATION.md)
 
 ## What changes from stock Nura?
 
