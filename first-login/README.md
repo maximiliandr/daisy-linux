@@ -4,4 +4,4 @@ On a clean install the owner selects and confirms a 6–12 digit PIN on the phon
 
 The GTK keypad runs as the greeter. The [broker](broker.py) checks the connecting local UID, validates the requested PIN and sends it to the system password tool on standard input. A lock serializes setup requests. The broker synchronizes the password change before removing the marker and can complete an interrupted setup on the next boot.
 
-The [ARM64 integration test](test-isolated.py) exercises the broker in a disposable rootfs. The [graphical test](test-screen.py) runs in headless Phoc. Both English and Russian were checked against the installed r8 image, including a mismatched PIN followed by successful confirmation. The owner previously reached the desktop on the r7 hardware reference. Hardware acceptance of r8 is pending.
+The [ARM64 integration test](test-isolated.py) exercises the broker in a disposable rootfs. The [graphical test](test-screen.py) runs in headless Phoc. On r8, the greeter rejected mismatched PINs and accepted matching entries in both tested locales. The owner also reached first-login setup on the handset. [Handset checks](../VERIFICATION.md)

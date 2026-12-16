@@ -80,9 +80,9 @@ You can build individual components without assembling the system image. For exa
 | Bootloader | [lk2nd 22.0 build with the 36 MiB kernel layout](bootloader/build.sh) |
 | Camera, media player and UI | [Camera](camera/README.md), [camera supervisor](system/files/opt/daisy-photo-app-v1), [player](system/files/usr/lib/daisy-video), [application payload](system/files) |
 | Fingerprints and login | [Goodix capture](fingerprint/driver), [wake driver](fingerprint/driver-wake), [libfprint backend](fingerprint/libfprint), [matching code](fingerprint/native), [service](system/files/usr/lib/daisy-fingerprint), [PIN setup](first-login) |
-| Rendering and translations | [GTK patches](gtk), [Phoc patches](phoc), [Russian catalog](po/ru.po) |
+| Desktop rendering | [GTK patches](gtk), [Phoc patches](phoc) |
 | Image and packages | [Build instructions](BUILDING.md), [input manifest](system/payload.json), [installation and recovery](INSTALL.md) |
 
 Both rear-camera drivers include the complete register programs. The driver notes identify Xiaomi's source firmware and explain how to verify each table. The Goodix profile generator uses a segment of the matching vendor firmware as a local build input. [Camera register tables](kernel/imx486/README.md) · [Build inputs](BUILDING.md) · [Component notices](NOTICES.md)
 
-[Build and image verification](VERIFICATION.md) · [Кратко по-русски](README.ru.md)
+[Build and image verification](VERIFICATION.md)

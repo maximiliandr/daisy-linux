@@ -1,6 +1,6 @@
 # Daisy Linux r8 for the Xiaomi Mi A2 Lite
 
-This Nura image for the Xiaomi Mi A2 Lite (`daisy`) adds rear-camera capture and fingerprint unlock. The Daisy apps follow the desktop language and include English and Russian. [Compare r8 with stock Nura](README.md#what-changes-from-stock-nura) · [Test handset photos](README.md#photos-from-the-test-handset)
+This Nura image for the Xiaomi Mi A2 Lite (`daisy`) adds rear-camera capture and fingerprint unlock. [Compare r8 with stock Nura](README.md#what-changes-from-stock-nura) · [Test handset photos](README.md#photos-from-the-test-handset)
 
 ## Download and install
 

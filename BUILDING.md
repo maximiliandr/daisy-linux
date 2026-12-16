@@ -39,7 +39,7 @@ echo 'fe25dae20a4a8d25da19d2d4470351828d1cd885e07d4483ae7090a1e23609b0  build-lk
 
 ## Userspace
 
-Build the [camera application](camera/README.md) against libcamera 0.8.0, SDL2, SDL2_ttf, libjpeg-turbo and gettext libintl. Build the [Russian message catalog](po/ru.po) with GNU gettext. The portable preview test also runs on x86.
+Build the [camera application](camera/README.md) against libcamera 0.8.0, SDL2, SDL2_ttf, libjpeg-turbo and gettext libintl. Compile the [app translations](po/) with GNU gettext. The portable preview test also runs on x86.
 
 ```sh
 make -C camera check-preview
