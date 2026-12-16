@@ -1,6 +1,6 @@
 # Daisy Linux for the Xiaomi Mi A2 Lite
 
-Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). I tested camera recording, playback and fingerprint unlock on r7. On the same 4 GB / 64 GB phone I verified that a clean r8 install boots, brings up USB networking and opens the first-login PIN setup. [Handset test results](VERIFICATION.md)
+Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). I installed r8 on my 4 GB / 64 GB phone, unlocked the screen with my fingerprint and saw the photos and videos saved by Daisy Camera. [Handset test results](VERIFICATION.md)
 
 ## What changes from stock Nura?
 
@@ -12,7 +12,7 @@ Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xia
 | Desktop rendering | Phosh with stock GTK and Phoc | GTK and Phoc limit how much of the screen is redrawn. [Measurements](RELEASE.md#desktop-performance) |
 | Kernel | Linux 7.0.9 | Linux 7.3.9 with Daisy board and driver changes |
 
-Both cameras recorded 720p at 30 fps with microphone audio, and the clips played back on the phone. The rear camera also offers 4:3 video, 1080p and a 60 fps setting at 720p. [Nura device page](https://wiki.nura.eco/wiki/Xiaomi_Mi_A2_Lite_%28xiaomi-daisy%29) · [Recording limits](#why-does-video-recording-stop)
+On r7, both cameras recorded 720p at 30 fps with microphone audio, and the clips played back on the phone. The rear camera also offers 4:3 video, 1080p and a 60 fps setting at 720p. [Nura device page](https://wiki.nura.eco/wiki/Xiaomi_Mi_A2_Lite_%28xiaomi-daisy%29) · [Recording limits](#why-does-video-recording-stop)
 
 ## How fingerprint unlock works
 
@@ -25,6 +25,8 @@ Matching runs **locally in Linux, outside a Trusted Execution Environment (TEE)*
 The full image installs to internal storage and needs the Daisy 36 MiB build of lk2nd in the active boot slot. **Installation erases user data.** The guide covers Windows and Linux. [Download r8](RELEASE.md#download-and-install) · [Already using lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Starting from factory Android](INSTALL.md#start-with-factory-android)
 
 I share this build as is, without warranty. Test reports and suggestions are welcome in **Issues**. Include the build, your phone’s RAM and storage sizes, what you tried and what happened.
+
+To find your build number, open **Console** on the phone and run `apk list --installed daisy-full-test`. For r8 the package version is `1.0_rc2-r8`.
 
 ## Photos from the test handset
 

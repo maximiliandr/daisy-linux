@@ -2,7 +2,7 @@
 
 The owner tested r7 on a physical Xiaomi Mi A2 Lite. The offline r8 checks used Linux build hosts, QEMU AArch64 and two disposable Phoc sessions. On 15 December 2026 the bilingual r8 image was also installed on that handset from Xiaomi OEM fastboot on slot A. All 33 userdata writes succeeded in 277.831 seconds. After a normal reboot using the installed 36 MiB lk2nd, the Linux USB gadget returned on the same physical port and answered three consecutive pings over USB.
 
-The owner confirmed that the first-login wizard appeared on the phone after this clean r8 boot. The camera, playback and fingerprint results listed for r7 remain the comparison for the next application tests.
+The owner confirmed that the first-login wizard appeared after the clean r8 boot. Later that evening, [photos of the handset](README.md#photos-from-the-test-handset) showed the rear camera viewfinder in 12 MP mode, a live Goodix sensor frame and one enrolled finger enabled for unlock. The owner also confirmed successful fingerprint unlock and that saved camera photos and videos were visible on r8. The detailed 720p30 recordings with audio from both cameras and the on-device playback check were performed on r7.
 
 Earlier Linux hardware checks on this same phone registered a Goodix touchscreen and recorded IIO samples for `lsm6dsl_accel`, `lsm6dsl_gyro` and `ltrf216a`. Those readings identify the motion and ambient-light sensors. They predate r8. The auxiliary rear camera still lacks a handset chip-ID and capture result for r8.
 
