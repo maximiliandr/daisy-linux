@@ -8,10 +8,16 @@ Download these four files from **Assets** for a clean install from Windows or Li
 
 | File | Purpose |
 | --- | --- |
-| `daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img` and its `.sha256` | Ready-to-flash system image and checksum |
+| `daisy-phosh-7.3.9-r8-rootfs1.sparse.img` and its `.sha256` | System image for fastboot and its checksum |
 | `lk2nd-daisy-36m.img` and its `.sha256` | Compatible second-stage loader and checksum |
 
 **Flashing the system image erases `userdata`, including your files and settings.** The handset test started with lk2nd already installed in slot A. The full route from factory Android and the return to stock are still untested. [Install with an existing lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Install from factory Android](INSTALL.md#start-with-factory-android)
+
+## Handset checks and known issues
+
+The `rootfs1` image expands its root filesystem on first boot. On the tested 4 GB / 64 GB handset, the filesystem reached **50.58 GiB**, with **44.34 GiB available** after both a clean install and a normal reboot. The owner tested camera capture, fingerprint unlock, playback and clock switching. The 32 GB handset still needs a hardware test. [Handset verification](VERIFICATION.md)
+
+The lock screen can briefly lack a background, and a transient visual glitch was seen when opening the notification shade. [Lock-screen wallpaper setting](INSTALL.md#lock-screen-wallpaper)
 
 ## Desktop performance
 

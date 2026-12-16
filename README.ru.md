@@ -1,6 +1,6 @@
 # Daisy Linux для Xiaomi Mi A2 Lite
 
-Daisy Linux — мой личный эксперимент с Nura на Xiaomi Mi A2 Lite (`daisy`). Я установил r8 на свой телефон с 4 ГБ ОЗУ и накопителем 64 ГБ. На нём я разблокировал экран отпечатком и увидел снимки и видео, сохранённые камерой. Приложения Daisy поддерживают русский и английский языки. [Результаты проверок](VERIFICATION.md) · [Фотографии с телефона](README.md#photos-from-the-test-handset) · [Описание релиза](RELEASE.md)
+Daisy Linux — мой личный эксперимент с Nura на Xiaomi Mi A2 Lite (`daisy`). На своём телефоне 4/64 ГБ я проверил камеру, разблокировку по отпечатку, проигрыватель и переключение частот CPU/GPU в Daisy Lab. После чистой установки r8 и перезагрузки осталось **44,34 ГиБ свободного места**. Приложения Daisy поддерживают русский и английский языки. [Результаты проверок](VERIFICATION.md) · [Фотографии с телефона](README.md#photos-from-the-test-handset) · [Описание релиза](RELEASE.md)
 
 ## Чем сборка отличается от обычной Nura
 
@@ -44,7 +44,7 @@ Daisy Linux — мой личный эксперимент с Nura на Xiaomi M
 
 ## Образ и установка
 
-Полный образ r8 устанавливается во внутреннюю память. В активном слоте нужен lk2nd для Daisy с границей 36 МиБ. **Установка стирает пользовательские данные.** В инструкции есть команды для Windows и Linux. [Файлы релиза](RELEASE.md#download-and-install) · [Для телефона с lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Для заводского Android](INSTALL.md#start-with-factory-android)
+Полный образ r8 устанавливается во внутреннюю память. В активном слоте нужен lk2nd для Daisy с границей 36 МиБ. **Установка стирает пользовательские данные.** В инструкции есть команды для Windows и Linux. [Скачать с GitHub](https://github.com/maximiliandr/daisy-linux/releases) · [Какие файлы нужны](RELEASE.md#download-and-install) · [Для телефона с lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Для заводского Android](INSTALL.md#start-with-factory-android)
 
 Чтобы узнать номер своей сборки, откройте на телефоне **Консоль** и введите `apk list --installed daisy-full-test`. У r8 версия пакета — `1.0_rc2-r8`.
 

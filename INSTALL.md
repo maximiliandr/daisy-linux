@@ -17,14 +17,14 @@ Download these files from **Assets** into a new private working directory and op
 
 | Download | Purpose |
 | --- | --- |
-| `daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img` and its `.sha256` | Ready for fastboot on either OS. This is the Android sparse image used in the handset test. The separate `.img.gz` download contains the compressed raw disk image. |
+| `daisy-phosh-7.3.9-r8-rootfs1.sparse.img` and its `.sha256` | Ready for fastboot on either OS. This is the Android sparse image used in the handset test. The separate `.img.gz` download contains the compressed raw disk image. |
 | `lk2nd-daisy-36m.img` and its `.sha256` | The second-stage loader with the 36 MiB kernel layout needed by this build. Stock lk2nd 22.0 places the device tree inside the new kernel’s RAM range. |
 
 **Windows PowerShell** — verify both downloads.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-foreach ($file in 'daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img', 'lk2nd-daisy-36m.img') {
+foreach ($file in 'daisy-phosh-7.3.9-r8-rootfs1.sparse.img', 'lk2nd-daisy-36m.img') {
     $expected = ((Get-Content -LiteralPath "$file.sha256" -TotalCount 1) -split '\s+')[0]
     if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) {
         throw "SHA-256 mismatch for $file"
@@ -36,7 +36,7 @@ foreach ($file in 'daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img', 'lk2nd-daisy-
 **Linux** — verify the same files.
 
 ```sh
-sha256sum -c daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img.sha256
+sha256sum -c daisy-phosh-7.3.9-r8-rootfs1.sparse.img.sha256
 sha256sum -c lk2nd-daisy-36m.img.sha256
 ```
 
@@ -159,7 +159,7 @@ Exit status 0 means the loader matches, 1 means it differs, and a higher value m
 **This is the step that overwrites `userdata` for both routes.** From Xiaomi fastboot on the verified unlocked handset, run the following command and wait for every chunk to succeed. The reference installation wrote 33 chunks. On failure, stay in fastboot and keep the original boot slot intact.
 
 ```text
-fastboot -s "$SERIAL" -S 64M flash userdata daisy-phosh-7.3.9-rc2-r8-bilingual.sparse.img
+fastboot -s "$SERIAL" -S 64M flash userdata daisy-phosh-7.3.9-r8-rootfs1.sparse.img
 ```
 
 Continue with the reboot or RAM-boot step in the branch you chose.
@@ -206,6 +206,16 @@ Continue only after the new loader prefix and original tail both verify and the 
 A clean r8 installation opens the PIN setup screen. Choose the PIN on the phone. A normal reboot after setup should return to the lock screen and accept that PIN. SSH starts disabled. Check pictures and video from both cameras, playback, fingerprint enrollment, accepted and rejected unlocks, and PIN fallback.
 
 During normal startup, lk2nd can briefly show the board name and loader version before the Nura splash. The r8 loader omits the optional scrolling framebuffer log, and Linux starts with `quiet splash` and `loglevel=2`. The installation leaves Xiaomi's separate splash partition in place.
+
+Open **Console** and run `df -h /`. On the tested 64 GB phone the `Avail` column showed about 44 GiB after first boot and after the next restart. The desktop account is `user`. The maintainer enabled a separate USB administrator, automatic USB login and scrolling bootloader logs on the lab handset after testing the clean image.
+
+## Lock-screen wallpaper
+
+If the lock-screen background is missing, open **Console** as `user` and select the wallpaper that ships with the image. This setting applies only to that user's lock screen.
+
+```sh
+gsettings set org.gnome.desktop.screensaver picture-uri 'file:///usr/share/wallpapers/postmarketos/contents/images/2000x2000.png'
+```
 
 ## Recovery
 

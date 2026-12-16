@@ -81,8 +81,11 @@ bash system/packages.sh "$APK_STATIC" "$INPUTS" camera/build/daisy-camera "$APK_
 sudo unshare --mount --propagation private bash system/image.sh \
     "$APK_STATIC" "$BASE_RC2_RAW" packages "$FONT_APKS" "$APK_PUBLIC_KEY" image
 (cd image && sha256sum -c SHA256SUMS)
+python3 system/finish-rootfs1.py image/daisy.img release-assets
 ```
+
+The last step needs `img2simg` and `simg2img` from the Android sparse image tools. It copies the compact raw image, records a full offline check of the unmounted root ext4 after its last mount, then packages both gzip and Android sparse files. Both files must expand to the same corrected raw bytes. This recorded check lets the first-boot resize use the available space. [Reference image digests](VERIFICATION.md#release-image-digests)
 
 For a prepared qcom-msm8953 Phosh root, [image-prepared-root.py](system/image-prepared-root.py) runs the pinned pmbootstrap image stage. The [kernel packaging script](kernel/rc7/package-kernel.sh) signs a staged kernel APK with your build key. These two entry points require the configured root filesystem and matching kernel.
 
-The OS base was built with Nura [pmaports](https://gitlab.nura.eco/nura/pmaports) at `5c69b0b1e690f44f3f231700180f4253c3e4b64b` and [pmbootstrap](https://gitlab.nura.eco/postmarketOS/pmbootstrap) at `c062aa7662b709139815d37ebbb5a0b35e23dc66`, with the Nura v26.06 systemd and Alpine v3.24 repositories. Reproducing the entire distribution from upstream source, replacing all pinned intermediate libraries and establishing a distributable image remain release work. A different signing key and filesystem metadata can change image digests.
+The OS base was built with Nura [pmaports](https://gitlab.nura.eco/nura/pmaports) at `5c69b0b1e690f44f3f231700180f4253c3e4b64b` and [pmbootstrap](https://gitlab.nura.eco/postmarketOS/pmbootstrap) at `c062aa7662b709139815d37ebbb5a0b35e23dc66`, with the Nura v26.06 systemd and Alpine v3.24 repositories. Reproducing the entire distribution from upstream source and replacing all pinned intermediate libraries remain open tasks. A different signing key, build time or filesystem metadata can change image digests.

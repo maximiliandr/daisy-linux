@@ -1,6 +1,6 @@
 # Daisy Linux for the Xiaomi Mi A2 Lite
 
-Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). I installed r8 on my 4 GB / 64 GB phone, unlocked the screen with my fingerprint and saw the photos and videos saved by Daisy Camera. [Handset test results](VERIFICATION.md)
+Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). On my 4 GB / 64 GB phone I tested the camera, fingerprint unlock, media playback and the CPU/GPU frequency controls in Daisy Lab. After a clean r8 install and a reboot, I had **44.34 GiB free**. [Handset test results](VERIFICATION.md)
 
 ## What changes from stock Nura?
 
@@ -22,7 +22,7 @@ Matching runs **locally in Linux, outside a Trusted Execution Environment (TEE)*
 
 ## Installing this build
 
-The full image installs to internal storage and needs the Daisy 36 MiB build of lk2nd in the active boot slot. **Installation erases user data.** The guide covers Windows and Linux. [Download r8](RELEASE.md#download-and-install) · [Already using lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Starting from factory Android](INSTALL.md#start-with-factory-android)
+The full image installs to internal storage and needs the Daisy 36 MiB build of lk2nd in the active boot slot. **Installation erases user data.** The guide covers Windows and Linux. [GitHub downloads](https://github.com/maximiliandr/daisy-linux/releases) · [Files to download](RELEASE.md#download-and-install) · [Already using lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Starting from factory Android](INSTALL.md#start-with-factory-android)
 
 I share this build as is, without warranty. Test reports and suggestions are welcome in **Issues**. Include the build, your phone’s RAM and storage sizes, what you tried and what happened.
 

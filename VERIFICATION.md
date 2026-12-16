@@ -1,4 +1,32 @@
-# RC2 release preparation, 15 December 2026
+# Daisy Linux r8 verification
+
+## Clean install on 16 December 2026
+
+The owner tested the `rootfs1` image on a 4 GB / 64 GB Xiaomi Mi A2 Lite with the release 36 MiB lk2nd in slot A. Xiaomi fastboot completed all 33 writes to `userdata` in 269.492 seconds.
+
+| Internal storage | First boot | After a normal reboot |
+| --- | ---: | ---: |
+| Space allocated to the root partition | 54,307,831,296 bytes | 54,307,831,296 bytes |
+| Size of the ext4 filesystem | 54,307,827,712 bytes | 54,307,827,712 bytes |
+| Available to the user | 47,610,720,256 bytes (44.34 GiB) | 47,605,104,640 bytes (44.34 GiB) |
+
+The previous candidate left its ext4 filesystem at 2,675,965,952 bytes. The release packaging now records a full filesystem check after the last offline mount. First boot then expands ext4 to within one block of the partition boundary. A separate offline test with a 20 GiB `userdata` also passed. A physical 32 GB handset still needs testing.
+
+The owner confirmed camera operation, fingerprint unlock, media playback and switching CPU/GPU frequency limits in Daisy Lab on this installation. The detailed recording tests below apply to r7.
+
+The owner saw a transient visual glitch when opening the notification shade. Phoc was using the FD506 renderer at 1080 × 2280 and 60 Hz. The logs showed rejected display updates. Five boot journals showed no GPU hang or desktop crash, and the timing did not establish the cause. The lock-screen wallpaper reappeared after reboot. The default wallpaper setting points to a missing file. [Select the installed wallpaper](INSTALL.md#lock-screen-wallpaper)
+
+## Release image digests
+
+Both downloads decode to the same raw image. Each download has a matching `.sha256` file in the release.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Uncompressed raw image | 3,187,671,040 | `fec576869394373b2347ead366f1aad0d2506bfd0f50f103ee33bcc32155e97b` |
+| `daisy-phosh-7.3.9-r8-rootfs1.img.gz` | 889,415,509 | `6939ed5aaef1b6dffb32921bdf45c8b2278d7e8b503934f1ce78580a36054231` |
+| `daisy-phosh-7.3.9-r8-rootfs1.sparse.img` | 2,130,086,320 | `c4dc48736a51ca9ebaa0e426f55b952e0de46a8bccb3b1dd84443515130aef46` |
+
+## Earlier r7 and r8 checks, 15 December 2026
 
 The owner tested r7 on a physical Xiaomi Mi A2 Lite. The offline r8 checks used Linux build hosts, QEMU AArch64 and two disposable Phoc sessions. On 15 December 2026 the bilingual r8 image was also installed on that handset from Xiaomi OEM fastboot on slot A. All 33 userdata writes succeeded in 277.831 seconds. After a normal reboot using the installed 36 MiB lk2nd, the Linux USB gadget returned on the same physical port and answered three consecutive pings over USB.
 
@@ -19,7 +47,7 @@ Before that r8 install, the 36 MiB lk2nd had booted from RAM on the same handset
 | First-login UI | Bootstrapped a headless ARM64 Phoc greeter over two separate copies of the r8 root filesystem | English and Russian both presented the expected initial label, masked input, reported mismatch, allowed a fresh entry and confirmed the PIN with the real local broker. |
 | Installed image | Installed the signed local application and PIN packages into a copy of the clean RC2 base and verified the files and links | Source manifest contains 94 original app payload entries plus a staged translation catalog. The resulting package database contains 1,203 entries. NetSurf is absent. Both filesystems passed offline checks. |
 
-## Retained image digests
+## Earlier image digests
 
 | File | SHA-256 |
 | --- | --- |
