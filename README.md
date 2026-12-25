@@ -58,7 +58,7 @@ The 32 GB models and phones with other camera or fingerprint sensors still need 
 | USB networking and SSH | ✅ USB networking to my PC and SSH sessions over it have been stable so far. SSH is off by default. |
 | SIM, mobile data, Wi-Fi and incoming SMS | 🟡 The phone recognized the SIM, connected over mobile data and Wi-Fi, and received text messages in ordinary use. |
 | Voice calls and outgoing SMS | ❔ Untested. |
-| Charging | 🟡 Charging was consistent from my PC. I tried two USB cables, several wall chargers and a power bank. The phone seemed to draw less current than expected from the chargers and the power bank. I plan to repeat the tests. |
+| Charging | ✅ The low charging current I saw earlier did not recur on r8 with a new 1 m Baseus Cafule Micro-USB cable. With the screen on, net battery current averaged about 970 mA on either wall charger and 759–865 mA across three power bank tests. |
 
 ## Why does video recording stop?
 
