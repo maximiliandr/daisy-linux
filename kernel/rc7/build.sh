@@ -30,7 +30,8 @@ git -C "$graph" -c diff.renames=false diff --binary --full-index "$stable" "$mer
 (
     cd src
     git apply --no-index --whitespace=nowarn "$work/msm8953.patch"
-    for p in base/0001-scm.patch base/0002-smbchg.patch patches/0001-csiphy.patch \
+    for p in base/0001-scm.patch base/0002-smbchg.patch base/0003-daisy-thermal.patch \
+             patches/0001-csiphy.patch \
              patches/0003-camss.patch usb/0001-keep-ncm-requests.patch clocks/0001-daisy-gpu-default.patch; do
         git apply --no-index "$recipe/$p"
     done

@@ -1,0 +1,863 @@
+--- a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-daisy.dts
++++ b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-daisy.dts
+@@ -122,6 +122,30 @@
+ 	voltage-max-design-microvolt = <4400000>;
+ };
+ 
++/* Preserve the SoC's existing cooling devices and passive trip points. */
++#define DAISY_CHARGE_MAP(sensor) \
++	sensor-thermal { \
++		cooling-maps { \
++			charger { \
++				trip = <&sensor##_alert>; \
++				cooling-device = <&pmi8950_smbcharger 0 2>; \
++			}; \
++		}; \
++	};
++
++&{/thermal-zones} {
++	DAISY_CHARGE_MAP(cpu0)
++	DAISY_CHARGE_MAP(cpu1)
++	DAISY_CHARGE_MAP(cpu2)
++	DAISY_CHARGE_MAP(cpu3)
++	DAISY_CHARGE_MAP(cpu4)
++	DAISY_CHARGE_MAP(cpu5)
++	DAISY_CHARGE_MAP(cpu6)
++	DAISY_CHARGE_MAP(cpu7)
++	DAISY_CHARGE_MAP(gpu)
++};
++#undef DAISY_CHARGE_MAP
++
+ &camss {
+ 	status = "okay";
+ 	vdda-supply = <&pm8953_s3>;
+@@ -220,6 +244,10 @@
+ 	status = "okay";
+ };
+ 
++&pmi8950_smbcharger {
++	#cooling-cells = <2>;
++};
++
+ &pmi8950_wled {
+ 	qcom,num-strings = <3>;
+ };
+--- a/drivers/power/supply/pmi8994_fg.c
++++ b/drivers/power/supply/pmi8994_fg.c
+@@ -17,6 +17,8 @@
+ #include <linux/wait.h>
+ #include <linux/workqueue.h>
+ 
++#include "qcom-smbchg-daisy.h"
++
+ /* SOC */
+ #define BATT_MONOTONIC_SOC		0x009
+ 
+@@ -196,7 +198,10 @@
+ 	bool sram_accessible;
+ 	int ret;
+ 
+-	cancel_delayed_work_sync(&chip->sram_release_access_work);
++	/* A running release worker takes chip->lock too. It can only release
++	 * access after the current locked transaction has finished.
++	 */
++	cancel_delayed_work(&chip->sram_release_access_work);
+ 
+ 	sram_accessible = pmi8994_fg_sram_check_access(chip);
+ 
+@@ -243,7 +248,7 @@
+ 
+ 	ret = wait_event_timeout(chip->sram_waitq,
+ 				 !pmi8994_fg_sram_check_access(chip),
+-				 secs_to_jiffies(MEM_IF_TIMEOUT_MS));
++				 msecs_to_jiffies(MEM_IF_TIMEOUT_MS));
+ 	if (ret <= 0)
+ 		dev_err(chip->dev, "SRAM release timeout\n");
+ }
+@@ -890,15 +895,84 @@
+ 	.sram_regs = &sram_regs_rev3,
+ };
+ 
++static void pmi8994_fg_unregister_notifier(void *data)
++{
++	struct pmi8994_fg_chip *chip = data;
++
++	power_supply_unreg_notifier(&chip->nb);
++	disable_delayed_work_sync(&chip->status_changed_work);
++}
++
+ static void pmi8994_fg_cleanup(void *data)
+ {
+ 	struct pmi8994_fg_chip *chip = data;
+ 
+ 	disable_delayed_work_sync(&chip->sram_release_access_work);
+-	disable_delayed_work_sync(&chip->status_changed_work);
+ 	destroy_workqueue(chip->sram_wq);
+ }
+ 
++static int pmi8994_fg_init_jeita(struct pmi8994_fg_chip *chip)
++{
++	/* SRAM 0x454: soft cold/hot, then hard cold/hot, in C + 30. */
++	u8 thresholds[] = {
++		DAISY_COOL_TEMP / 10 + 30, DAISY_WARM_TEMP / 10 + 30,
++		DAISY_COLD_TEMP / 10 + 30, DAISY_HOT_TEMP / 10 + 30,
++	};
++	u8 actual[sizeof(thresholds)];
++	int ret;
++
++	guard(mutex)(&chip->lock);
++	if (of_machine_is_compatible("xiaomi,daisy")) {
++		ret = pmi8994_fg_sram_write(chip, thresholds, TEMP_THRESHOLD,
++					    sizeof(thresholds), 0);
++		if (ret)
++			return ret;
++		ret = pmi8994_fg_sram_read(chip, actual, TEMP_THRESHOLD,
++					   sizeof(actual), 0);
++		if (ret)
++			return ret;
++		return memcmp(actual, thresholds, sizeof(actual)) ? -EIO : 0;
++	}
++
++	/* Set default temperature thresholds */
++	ret = pmi8994_fg_set_temp_threshold(chip,
++					    POWER_SUPPLY_PROP_TEMP_MIN,
++					    BATT_TEMP_JEITA_COLD);
++	if (ret) {
++		dev_err(chip->dev,
++			"Failed to set cold threshold: %d\n", ret);
++		return ret;
++	}
++
++	ret = pmi8994_fg_set_temp_threshold(chip,
++					    POWER_SUPPLY_PROP_TEMP_MAX,
++					    BATT_TEMP_JEITA_WARM);
++	if (ret) {
++		dev_err(chip->dev,
++			"Failed to set warm threshold: %d\n", ret);
++		return ret;
++	}
++
++	ret = pmi8994_fg_set_temp_threshold(chip,
++					    POWER_SUPPLY_PROP_TEMP_ALERT_MIN,
++					    BATT_TEMP_JEITA_COOL);
++	if (ret) {
++		dev_err(chip->dev,
++			"Failed to set cool threshold: %d\n", ret);
++		return ret;
++	}
++
++	ret = pmi8994_fg_set_temp_threshold(chip,
++					    POWER_SUPPLY_PROP_TEMP_ALERT_MAX,
++					    BATT_TEMP_JEITA_HOT);
++	if (ret) {
++		dev_err(chip->dev,
++			"Failed to set hot threshold: %d\n", ret);
++		return ret;
++	}
++	return 0;
++}
++
+ static int pmi8994_fg_probe(struct platform_device *pdev)
+ {
+ 	struct power_supply_config supply_config = {};
+@@ -992,16 +1066,6 @@
+ 		chip->chg_psy = NULL;
+ 	}
+ 
+-	supply_config.drv_data = chip;
+-	supply_config.fwnode = dev_fwnode(&pdev->dev);
+-
+-	chip->batt_psy = devm_power_supply_register(chip->dev, &batt_psy_desc, &supply_config);
+-	if (IS_ERR(chip->batt_psy)) {
+-		if (PTR_ERR(chip->batt_psy) != -EPROBE_DEFER)
+-			dev_err(&pdev->dev, "Failed to register battery\n");
+-		return PTR_ERR(chip->batt_psy);
+-	}
+-
+ 	platform_set_drvdata(pdev, chip);
+ 
+ 	/* Initialize SRAM */
+@@ -1020,43 +1084,21 @@
+ 		return ret;
+ 	}
+ 
+-	/* Set default temperature thresholds */
+-	ret = pmi8994_fg_set_temp_threshold(chip,
+-					    POWER_SUPPLY_PROP_TEMP_MIN,
+-					    BATT_TEMP_JEITA_COLD);
+-	if (ret) {
+-		dev_err(chip->dev,
+-			"Failed to set cold threshold: %d\n", ret);
+-		return ret;
+-	}
++	/* Do not publish a temperature until the PMIC limits are in place. */
++	ret = pmi8994_fg_init_jeita(chip);
++	if (ret)
++		return dev_err_probe(chip->dev, ret, "Failed to configure JEITA limits\n");
+ 
+-	ret = pmi8994_fg_set_temp_threshold(chip,
+-					    POWER_SUPPLY_PROP_TEMP_MAX,
+-					    BATT_TEMP_JEITA_WARM);
+-	if (ret) {
+-		dev_err(chip->dev,
+-			"Failed to set warm threshold: %d\n", ret);
+-		return ret;
+-	}
++	supply_config.drv_data = chip;
++	supply_config.fwnode = dev_fwnode(&pdev->dev);
+ 
+-	ret = pmi8994_fg_set_temp_threshold(chip,
+-					    POWER_SUPPLY_PROP_TEMP_ALERT_MIN,
+-					    BATT_TEMP_JEITA_COOL);
+-	if (ret) {
+-		dev_err(chip->dev,
+-			"Failed to set cool threshold: %d\n", ret);
+-		return ret;
++	chip->batt_psy = devm_power_supply_register(chip->dev, &batt_psy_desc, &supply_config);
++	if (IS_ERR(chip->batt_psy)) {
++		if (PTR_ERR(chip->batt_psy) != -EPROBE_DEFER)
++			dev_err(&pdev->dev, "Failed to register battery\n");
++		return PTR_ERR(chip->batt_psy);
+ 	}
+ 
+-	ret = pmi8994_fg_set_temp_threshold(chip,
+-					    POWER_SUPPLY_PROP_TEMP_ALERT_MAX,
+-					    BATT_TEMP_JEITA_HOT);
+-	if (ret) {
+-		dev_err(chip->dev,
+-			"Failed to set hot threshold: %d\n", ret);
+-		return ret;
+-	}
+-
+ 	/* Get soc-delta IRQ */
+ 	irq = of_irq_get_byname(pdev->dev.of_node, "soc-delta");
+ 	if (irq < 0) {
+@@ -1080,6 +1122,9 @@
+ 				"Failed to register notifier: %d\n", ret);
+ 			return ret;
+ 		}
++		ret = devm_add_action_or_reset(chip->dev, pmi8994_fg_unregister_notifier, chip);
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	return 0;
+--- a/drivers/power/supply/qcom-smbchg.c
++++ b/drivers/power/supply/qcom-smbchg.c
+@@ -23,6 +23,7 @@
+ #include <linux/slab.h>
+ #include <linux/reboot.h>
+ #include <linux/regulator/driver.h>
++#include <linux/thermal.h>
+ #include <linux/usb/role.h>
+ #include <linux/util_macros.h>
+ #include <linux/workqueue.h>
+@@ -99,6 +100,11 @@
+ {
+ 	int ret;
+ 
++	/* Serialize USB restarts against the latched PMIC shutdown. */
++	guard(mutex)(&chip->charge.lock);
++	if (enable && chip->charge.emergency)
++		return -EPERM;
++
+ 	dev_dbg(chip->dev, "%sabling USB charge path\n", enable ? "En" : "Dis");
+ 
+ 	ret = regmap_update_bits(chip->regmap,
+@@ -485,8 +491,7 @@
+ 				 chip->base + SMBCHG_BAT_IF_CMD_CHG, CHG_EN_BIT,
+ 				 enable ? 0 : CHG_EN_BIT);
+ 	if (ret)
+-		dev_err(chip->dev, "Failed to enable battery charging: %pe\n",
+-			ERR_PTR(ret));
++		dev_err(chip->dev, "Charging command failed: %pe\n", ERR_PTR(ret));
+ 
+ 	return ret;
+ }
+@@ -526,6 +531,14 @@
+ 		return ret;
+ 	}
+ 
++	if (chip->charge.enabled) {
++		unsigned int value;
++
++		ret = regmap_read(chip->regmap, chip->base + SMBCHG_CHGR_FV_CFG, &value);
++		if (ret || (value & FV_MASK) != fv_index)
++			return ret ?: -EIO;
++	}
++
+ 	fv = smbchg_fv_table[fv_index - 5];
+ 
+ 	dev_dbg(chip->dev, "Float voltage set to %duV (%duV requested)", fv,
+@@ -650,6 +663,14 @@
+ 		return ret;
+ 	}
+ 
++	if (chip->charge.enabled) {
++		unsigned int value;
++
++		ret = regmap_read(chip->regmap, chip->base + SMBCHG_CHGR_FCC_CFG, &value);
++		if (ret || (value & FCC_MASK) != ilim_index)
++			return ret ?: -EIO;
++	}
++
+ 	dev_dbg(chip->dev,
+ 		"Constant charge current limit set to %duA (%duA requested)\n",
+ 		ilim, current_ua);
+@@ -680,6 +701,223 @@
+ 	return !(value & BAT_MISSING_BIT);
+ }
+ 
++/* All battery commands below run under charge.lock. Do not hold it across
++ * a fuel gauge transaction: a thermal IRQ must be able to stop charging
++ * even while the gauge is waiting for SRAM access.
++ */
++static int daisy_check_gate(struct smbchg_chip *chip)
++{
++	unsigned int cfg;
++	int ret;
++
++	ret = regmap_read(chip->regmap, chip->base + SMBCHG_CHGR_CHGR_CFG2, &cfg);
++	if (ret)
++		return ret;
++	if ((cfg & (CHG_EN_SRC_BIT | CHG_EN_POLARITY_BIT)) != CHG_EN_POLARITY_BIT)
++		return -EIO;
++	return 0;
++}
++
++static int daisy_stop(struct smbchg_chip *chip)
++{
++	unsigned int value;
++	int ret;
++
++	chip->charge.applied = (struct daisy_limits) {};
++	ret = smbchg_charging_enable(chip, false);
++	if (!ret)
++		ret = regmap_read(chip->regmap, chip->base + SMBCHG_BAT_IF_CMD_CHG,
++				  &value);
++	if (!ret && (value & CHG_EN_BIT) && !daisy_check_gate(chip))
++		return 0;
++
++	chip->charge.emergency = true;
++	dev_crit(chip->dev, "Cannot confirm charge stop; suspending USB\n");
++	if (regmap_update_bits(chip->regmap, chip->base + SMBCHG_USB_CHGPTH_CMD_IL,
++			       USBIN_SUSPEND_BIT, USBIN_SUSPEND_BIT))
++		hw_protection_trigger("Charger stop failed", 100);
++	return ret ?: -EIO;
++}
++
++static int daisy_check_jeita(struct smbchg_chip *chip)
++{
++	unsigned int cfg;
++	int ret;
++
++	ret = daisy_check_gate(chip);
++	if (ret)
++		return ret;
++	ret = regmap_read(chip->regmap, chip->base + SMBCHG_CHGR_CCMP_CFG, &cfg);
++	if (ret)
++		return ret;
++	if ((cfg & (JEITA_TEMP_MONITOR_EN | JEITA_HARD_LIMIT_DISABLE)) !=
++	    JEITA_TEMP_MONITOR_EN)
++		return -EIO;
++	return 0;
++}
++
++static int daisy_apply(struct smbchg_chip *chip, struct daisy_limits next)
++{
++	struct daisy_charge *charge = &chip->charge;
++	unsigned int cmd;
++	int ret;
++
++	if (charge->emergency)
++		return -EPERM;
++	if (next.ua && charge->applied.ua == next.ua && charge->applied.uv == next.uv)
++		return 0;
++
++	/* Do not charge during a partial current/voltage transition. */
++	ret = daisy_stop(chip);
++	if (ret || !next.ua)
++		return ret;
++	ret = smbchg_charging_set_ilim(chip, next.ua);
++	if (ret < 0)
++		return ret;
++	ret = smbchg_charging_set_vfloat(chip, next.uv);
++	if (ret < 0)
++		return ret;
++	ret = daisy_check_jeita(chip);
++	if (ret)
++		return ret;
++	ret = smbchg_charging_enable(chip, true);
++	if (!ret)
++		ret = regmap_read(chip->regmap, chip->base + SMBCHG_BAT_IF_CMD_CHG, &cmd);
++	if (!ret && (cmd & CHG_EN_BIT))
++		ret = -EIO;
++	if (ret) {
++		daisy_stop(chip);
++		return ret;
++	}
++	charge->applied = next;
++	return 0;
++}
++
++static int daisy_read_temp(struct smbchg_chip *chip, union power_supply_propval *temp)
++{
++	struct device_node *node __free(device_node) =
++		of_get_compatible_child(chip->dev->parent->of_node, "qcom,pmi8996-fg");
++	struct device *dev __free(put_device) = node ?
++		device_find_child(chip->dev->parent, node, device_match_of_node) : NULL;
++	struct power_supply *fg;
++	int ret = -ENODEV;
++
++	/* A power_supply reference alone does not pin the gauge's devres.
++	 * Don't race probe/unbind or block behind a device PM callback.
++	 */
++	if (!dev || !device_trylock(dev))
++		return -EAGAIN;
++	if (device_is_bound(dev)) {
++		fg = power_supply_get_by_name("qcom-battery");
++		if (fg) {
++			if (fg->dev.parent == dev)
++				ret = power_supply_get_property(fg, POWER_SUPPLY_PROP_TEMP, temp);
++			power_supply_put(fg);
++		}
++	}
++	device_unlock(dev);
++	return ret;
++}
++
++static void daisy_work(struct work_struct *work)
++{
++	struct smbchg_chip *chip = container_of(work, struct smbchg_chip, charge.work.work);
++	struct daisy_charge *charge = &chip->charge;
++	union power_supply_propval temp = {};
++	struct daisy_limits next;
++	unsigned int status = 0;
++	int ret = -ENODEV;
++	bool valid, present;
++
++	present = smbchg_usb_is_present(chip);
++	if (present)
++		ret = daisy_read_temp(chip, &temp);
++
++	guard(mutex)(&charge->lock);
++	/* A newer IRQ, plug event or vote invalidates an in-flight sample. */
++	if (!charge->ready || charge->emergency || delayed_work_pending(&charge->work))
++		return;
++
++	valid = !ret && !daisy_check_jeita(chip) &&
++		!regmap_read(chip->regmap, chip->base + SMBCHG_BAT_IF_RT_STS, &status) &&
++		!(status & (HOT_BAT_HARD_BIT | COLD_BAT_HARD_BIT | BAT_OV_BIT |
++			    BAT_MISSING_BIT | BAT_TERM_MISSING_BIT));
++	charge->zone = daisy_zone(charge->zone, temp.intval, valid,
++				  status & COLD_BAT_SOFT_BIT, status & HOT_BAT_SOFT_BIT);
++	next = daisy_limits(charge->zone, charge->cooling, charge->requested_ua,
++			    chip->batt_info->voltage_max_design_uv);
++	if (next.ua != charge->applied.ua || next.uv != charge->applied.uv) {
++		ret = daisy_apply(chip, next);
++		if (ret)
++			dev_err_ratelimited(chip->dev, "Daisy charge limits failed: %d\n", ret);
++		power_supply_changed(chip->usb_psy);
++	}
++	if (present && !charge->emergency)
++		queue_delayed_work(system_freezable_wq, &charge->work, msecs_to_jiffies(5000));
++}
++
++static int daisy_refresh_locked(struct smbchg_chip *chip, bool stop)
++{
++	struct daisy_charge *charge = &chip->charge;
++	int ret;
++
++	if (!charge->ready || charge->emergency)
++		return -EAGAIN;
++	if (stop && charge->applied.ua) {
++		ret = daisy_stop(chip);
++		if (ret)
++			return ret;
++		power_supply_changed(chip->usb_psy);
++	}
++	mod_delayed_work(system_freezable_wq, &charge->work, 0);
++	return 0;
++}
++
++static void daisy_refresh(struct smbchg_chip *chip, bool stop)
++{
++	if (!chip->charge.enabled)
++		return;
++	guard(mutex)(&chip->charge.lock);
++	daisy_refresh_locked(chip, stop);
++}
++
++static int daisy_get_max_state(struct thermal_cooling_device *cdev, unsigned long *state)
++{
++	*state = 2;
++	return 0;
++}
++
++static int daisy_get_cur_state(struct thermal_cooling_device *cdev, unsigned long *state)
++{
++	struct smbchg_chip *chip = cdev->devdata;
++
++	guard(mutex)(&chip->charge.lock);
++	*state = chip->charge.cooling;
++	return 0;
++}
++
++static int daisy_set_cur_state(struct thermal_cooling_device *cdev, unsigned long state)
++{
++	struct smbchg_chip *chip = cdev->devdata;
++	struct daisy_charge *charge = &chip->charge;
++	bool stricter;
++
++	if (state > 2)
++		return -EINVAL;
++	guard(mutex)(&charge->lock);
++	if (state == charge->cooling)
++		return 0;
++	stricter = state > charge->cooling;
++	charge->cooling = state;
++	return charge->ready ? daisy_refresh_locked(chip, stricter) : 0;
++}
++
++static const struct thermal_cooling_device_ops daisy_cooling_ops = {
++	.get_max_state = daisy_get_max_state,
++	.get_cur_state = daisy_get_cur_state,
++	.set_cur_state = daisy_set_cur_state,
++};
++
+ /**
+  * @brief smbchg_otg_is_present() - Check for OTG presence
+  *
+@@ -911,6 +1149,7 @@
+ 	int ret;
+ 
+ 	dev_dbg(chip->dev, "USB %spresent\n", usb_present ? "" : "not ");
++	daisy_refresh(chip, !usb_present);
+ 
+ 	usb_type = smbchg_usb_get_type(chip);
+ 
+@@ -1020,6 +1259,7 @@
+ {
+ 	struct smbchg_chip *chip = data;
+ 
++	daisy_refresh(chip, true);
+ 	power_supply_changed(chip->usb_psy);
+ 
+ 	return IRQ_HANDLED;
+@@ -1032,6 +1272,7 @@
+ 
+ 	dev_dbg(chip->dev, "Battery %spresent\n", batt_present ? "" : "not ");
+ 
++	daisy_refresh(chip, true);
+ 	power_supply_changed(chip->usb_psy);
+ 
+ 	return IRQ_HANDLED;
+@@ -1041,6 +1282,8 @@
+ {
+ 	struct smbchg_chip *chip = data;
+ 
++	/* Invalidate a pending gauge sample before deferring USB role detection. */
++	daisy_refresh(chip, true);
+ 	schedule_delayed_work(&chip->detect_work, msecs_to_jiffies(20));
+ 	power_supply_changed(chip->usb_psy);
+ 
+@@ -1138,7 +1381,10 @@
+ 
+ 	hw_protection_trigger("Charger thermal emergency", 100);
+ 
+-	smbchg_charging_enable(chip, false);
++	scoped_guard(mutex, &chip->charge.lock) {
++		chip->charge.emergency = true;
++		smbchg_charging_enable(chip, false);
++	}
+ 	smbchg_usb_enable(chip, false);
+ 
+ 	power_supply_changed(chip->usb_psy);
+@@ -1380,6 +1626,17 @@
+ 		ret = smbchg_usb_enable(chip, val->intval);
+ 		break;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++		if (chip->charge.enabled) {
++			guard(mutex)(&chip->charge.lock);
++			if (!chip->charge.ready)
++				return -EAGAIN;
++			if (val->intval < chip->data->ilim_table[0] ||
++			    val->intval > chip->batt_info->constant_charge_current_max_ua ||
++			    val->intval > 1000000)
++				return -EINVAL;
++			chip->charge.requested_ua = val->intval;
++			return daisy_refresh_locked(chip, val->intval < chip->charge.applied.ua);
++		}
+ 		/*
+ 		 * Prevent exceeding the maximum constant charge current
+ 		 * allowed by the battery
+@@ -1457,6 +1714,35 @@
+ {
+ 	int ret;
+ 
++	if (chip->charge.enabled) {
++		guard(mutex)(&chip->charge.lock);
++		/* Match Xiaomi's active-low command source, not a bootloader
++		 * default. Stage the disable bit before switching control.
++		 */
++		ret = smbchg_charging_enable(chip, false);
++		if (!ret)
++			ret = qcom_pmic_sec_masked_write(chip->regmap,
++							 chip->base + SMBCHG_CHGR_CHGR_CFG2,
++							 CHG_EN_SRC_BIT | CHG_EN_POLARITY_BIT,
++							 CHG_EN_POLARITY_BIT);
++		if (ret) {
++			daisy_stop(chip);
++			return ret;
++		}
++		ret = daisy_stop(chip);
++		if (ret)
++			return ret;
++		ret = qcom_pmic_sec_masked_write(chip->regmap,
++						 chip->base + SMBCHG_CHGR_CCMP_CFG,
++						 JEITA_HARD_LIMIT_DISABLE | JEITA_TEMP_MONITOR_EN,
++						 JEITA_TEMP_MONITOR_EN);
++		if (ret)
++			return ret;
++		ret = daisy_check_jeita(chip);
++		if (ret)
++			return ret;
++	}
++
+ 	/*
+ 	 * Charger configuration, part 1:
+ 	 * - Set recharge voltage reading source to fuel gauge
+@@ -1505,6 +1791,9 @@
+ 		}
+ 	}
+ 
++	if (chip->charge.enabled)
++		goto usb_config;
++
+ 	/* Set constant charge current limit */
+ 	ret = smbchg_charging_set_ilim(
+ 		chip, chip->batt_info->constant_charge_current_max_ua);
+@@ -1532,6 +1821,7 @@
+ 		return ret;
+ 	}
+ 
++usb_config:
+ 	/*
+ 	 * USB charge path configuration:
+ 	 * - Set USB charge path control to command
+@@ -1565,12 +1855,6 @@
+ 		return ret;
+ 	}
+ 
+-	/*
+-	 * Call the USB source detect handler once to set USB current limit
+-	 * and enable the charge path if USB is present.
+-	 */
+-	smbchg_handle_usb_source_detect(0, chip);
+-
+ 	return 0;
+ }
+ 
+@@ -1602,6 +1886,9 @@
+ 
+ 	spin_lock_init(&chip->sec_access_lock);
+ 	mutex_init(&chip->otg_lock);
++	mutex_init(&chip->charge.lock);
++	chip->charge.enabled = of_machine_is_compatible("xiaomi,daisy");
++	INIT_DELAYED_WORK(&chip->charge.work, daisy_work);
+ 	INIT_DELAYED_WORK(&chip->otg_reset_work, smbchg_otg_reset_work);
+ 	INIT_DELAYED_WORK(&chip->detect_work, smbchg_detect_work);
+ 
+@@ -1681,6 +1968,17 @@
+ 	if (ret)
+ 		return ret;
+ 
++	if (chip->charge.enabled) {
++		struct thermal_cooling_device *cdev;
++
++		cdev = devm_thermal_of_cooling_device_register(chip->dev, 0,
++							       "daisy-charger", chip,
++							       &daisy_cooling_ops);
++		if (IS_ERR(cdev))
++			return dev_err_probe(chip->dev, PTR_ERR(cdev),
++					     "Cannot register charger cooling device\n");
++	}
++
+ 	/* Request IRQs */
+ 	for (i = 0; i < ARRAY_SIZE(smbchg_irqs); ++i) {
+ 		/* IRQ unused */
+@@ -1707,7 +2005,12 @@
+ 
+ 	platform_set_drvdata(pdev, chip);
+ 
+-	schedule_delayed_work(&chip->detect_work, msecs_to_jiffies(2000));
++	if (chip->charge.enabled) {
++		guard(mutex)(&chip->charge.lock);
++		chip->charge.requested_ua = chip->batt_info->constant_charge_current_max_ua;
++		chip->charge.ready = true;
++	}
++	smbchg_handle_usb_source_detect(0, chip);
+ 	return 0;
+ }
+ 
+@@ -1715,6 +2018,9 @@
+ {
+ 	struct smbchg_chip *chip = platform_get_drvdata(pdev);
+ 
++	scoped_guard(mutex, &chip->charge.lock)
++		chip->charge.ready = false;
++	disable_delayed_work_sync(&chip->charge.work);
+ 	disable_delayed_work_sync(&chip->otg_reset_work);
+ 	disable_delayed_work_sync(&chip->detect_work);
+ 	if (chip->role_sw) {
+@@ -1731,6 +2037,27 @@
+ {
+ 	struct smbchg_chip *chip = dev_get_drvdata(dev);
+ 
++	if (chip->charge.enabled) {
++		struct daisy_charge *charge = &chip->charge;
++
++		/* No software monitoring in suspend. Some firmware disables the
++		 * automatic battery overvoltage cutoff as a PMIC workaround.
++		 * Do not change that quirk or charge unattended without it.
++		 */
++		guard(mutex)(&charge->lock);
++		if (charge->applied.ua) {
++			struct daisy_limits limits = daisy_limits(DAISY_WARM, charge->cooling,
++								  charge->applied.ua,
++								  charge->applied.uv);
++			unsigned int cfg;
++
++			if (regmap_read(chip->regmap, chip->base + SMBCHG_CHGR_CHGR_CFG2,
++					&cfg) || !(cfg & BAT_OV_CUTOFF_EN) ||
++			    daisy_check_jeita(chip) || daisy_apply(chip, limits))
++				return daisy_stop(chip);
++		}
++	}
++
+ 	if (!chip->role_sw)
+ 		return 0;
+ 
+@@ -1759,6 +2086,7 @@
+ 		return;
+ 
+ 	chip->resume_detect_pending = false;
++	daisy_refresh(chip, true);
+ 	schedule_delayed_work(&chip->detect_work, 0);
+ }
+ 
+--- a/drivers/power/supply/qcom-smbchg.h
++++ b/drivers/power/supply/qcom-smbchg.h
+@@ -1,5 +1,7 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ 
++#include "qcom-smbchg-daisy.h"
++
+ /* Registers */
+ /* CHGR */
+ #define SMBCHG_CHGR_FV_STS			0x00c
+@@ -101,12 +103,16 @@
+ #define CHARGER_INHIBIT_BIT		BIT(0)
+ #define AUTO_RECHG_BIT			BIT(2)
+ #define I_TERM_BIT			BIT(3)
++#define BAT_OV_CUTOFF_EN		BIT(4)
+ #define P2F_CHG_TRAN_BIT		BIT(5)
+ #define CHG_EN_POLARITY_BIT		BIT(6)
+ #define CHG_EN_SRC_BIT			BIT(7)
+ 
+ /* CHGR_CFG bits */
+ #define RCHG_LVL_BIT			BIT(0)
++/* CHGR_CCMP_CFG: Qualcomm's hard JEITA limit is active low. */
++#define JEITA_HARD_LIMIT_DISABLE	BIT(5)
++#define JEITA_TEMP_MONITOR_EN		BIT(6)
+ 
+ /* BAT_IF_CMD_CHG bits */
+ #define OTG_EN_BIT			BIT(0)
+@@ -233,6 +239,18 @@
+ #define LC_ILIM_FULL_CURRENT_BIT	BIT(1)
+ #define smbchg_lc_ilim(usb_3, full_current) smbchg_lc_ilim_options[usb_3 | full_current << 1]
+ 
++struct daisy_charge {
++	struct mutex lock;
++	struct delayed_work work;
++	bool enabled;
++	bool ready;
++	bool emergency;
++	enum daisy_zone zone;
++	unsigned long cooling;
++	int requested_ua;
++	struct daisy_limits applied;
++};
++
+ struct smbchg_chip {
+ 	unsigned int base;
+ 	struct device *dev;
+@@ -240,6 +258,7 @@
+ 
+ 	struct power_supply_battery_info *batt_info;
+ 	struct power_supply *usb_psy;
++	struct daisy_charge charge;
+ 
+ 	struct regulator_desc otg_rdesc;
+ 	struct regulator_dev *otg_reg;
+--- /dev/null
++++ b/drivers/power/supply/qcom-smbchg-daisy.h
+@@ -0,0 +1,58 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef QCOM_SMBCHG_DAISY_H
++#define QCOM_SMBCHG_DAISY_H
++
++/* Deci-Celsius. Keep Nura's tighter hard stops and warm limit; use the
++ * Xiaomi Daisy cool boundary. A stopped battery must recover by 2 C.
++ */
++#define DAISY_COLD_TEMP 50
++#define DAISY_COOL_TEMP 150
++#define DAISY_WARM_TEMP 400
++#define DAISY_HOT_TEMP 450
++#define DAISY_HYST 20
++
++enum daisy_zone { DAISY_BLOCKED, DAISY_COOL, DAISY_NORMAL, DAISY_WARM };
++
++struct daisy_limits {
++	int ua;
++	int uv;
++};
++
++static inline enum daisy_zone daisy_zone(enum daisy_zone prev, int temp,
++					bool valid, bool cool, bool warm)
++{
++	if (!valid || temp <= DAISY_COLD_TEMP || temp >= DAISY_HOT_TEMP)
++		return DAISY_BLOCKED;
++	if (prev == DAISY_BLOCKED && (temp < DAISY_COLD_TEMP + DAISY_HYST ||
++				      temp > DAISY_HOT_TEMP - DAISY_HYST))
++		return DAISY_BLOCKED;
++
++	cool |= temp <= DAISY_COOL_TEMP ||
++		(prev == DAISY_COOL && temp < DAISY_COOL_TEMP + DAISY_HYST);
++	warm |= temp >= DAISY_WARM_TEMP ||
++		(prev == DAISY_WARM && temp > DAISY_WARM_TEMP - DAISY_HYST);
++	if (cool && warm)
++		return DAISY_BLOCKED;
++	if (warm)
++		return DAISY_WARM;
++	return cool ? DAISY_COOL : DAISY_NORMAL;
++}
++
++/* Unlike Android's USB input votes, cap the battery side so that AICL
++ * and the cable's negotiated current limit remain in control of USB.
++ */
++static inline struct daisy_limits daisy_limits(enum daisy_zone zone,
++					       unsigned long cooling, int ua, int uv)
++{
++	if (zone == DAISY_BLOCKED || cooling >= 2)
++		return (struct daisy_limits) { 0, 0 };
++	if (ua > 1000000)
++		ua = 1000000;
++	if ((zone != DAISY_NORMAL || cooling) && ua > 500000)
++		ua = 500000;
++	if (zone == DAISY_WARM && uv > 4100000)
++		uv = 4100000;
++	return (struct daisy_limits) { ua, uv };
++}
++
++#endif
