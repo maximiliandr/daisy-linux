@@ -1,8 +1,8 @@
 PMI8950 torch support from msm8953-mainline/linux PR #278.
 Adapted from Devon Openheim’s PMI8950 flash LED series:
 https://lore.kernel.org/r/20261222-pmi8950-flash-led-v3-0-c7502f8772c5@proton.me
-Driver: https://github.com/rafalopilowski1/linux/commit/a32cb55aa17002df34b4c1ca62df4f48c9ce2097
-Binding: https://github.com/rafalopilowski1/linux/commit/1c6a032595c71199ecedcf6ebc66ce92fd9a1b53
+Driver: https://github.com/msm8953-mainline/linux/commit/a32cb55aa17002df34b4c1ca62df4f48c9ce2097
+Binding: https://github.com/msm8953-mainline/linux/commit/1c6a032595c71199ecedcf6ebc66ce92fd9a1b53
 
 Assisted-by: LLM
 
