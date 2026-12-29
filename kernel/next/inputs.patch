@@ -11,8 +11,8 @@ diff --git a/board/daisy-combined.dts b/board/daisy-combined.dts
 +		reg = <0x0c>;
 +		vdd-supply = <&pm8953_l6>;
 +		vid-supply = <&pm8953_l6>;
-+		mount-matrix = "0", "1", "0",
-+			       "-1", "0", "0",
++		mount-matrix = "0", "-1", "0",
++			       "1", "0", "0",
 +			       "0", "0", "1";
 +	};
 +};
@@ -40,7 +40,7 @@ diff --git a/rc7/build.sh b/rc7/build.sh
      git apply --no-index --whitespace=nowarn "$work/msm8953.patch"
 -    for p in base/0001-scm.patch base/0002-smbchg.patch patches/0001-csiphy.patch \
 +    for p in base/0001-scm.patch base/0002-smbchg.patch base/0003-ak09918-scale.patch \
-+             patches/0001-csiphy.patch \
++             base/0004-ak09918-buffer.patch patches/0001-csiphy.patch \
               patches/0003-camss.patch usb/0001-keep-ncm-requests.patch clocks/0001-daisy-gpu-default.patch; do
          git apply --no-index "$recipe/$p"
      done

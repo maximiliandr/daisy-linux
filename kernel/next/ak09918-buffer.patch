@@ -1,0 +1,31 @@
+--- a/drivers/iio/magnetometer/ak8975.c
++++ b/drivers/iio/magnetometer/ak8975.c
+@@ -753,6 +753,10 @@
+ 	if (ret < 0)
+ 		return ret;
+ 
++	/* Polling can return a non-zero status without a fresh conversion. */
++	if (data->def->type == AK09918 && !data->eoc_irq)
++		return (ret & data->def->ctrl_masks[ST1_DRDY]) ? 0 : -EAGAIN;
++
+ 	/* Return with zero if the data is ready. */
+ 	return !data->def->ctrl_regs[ST1_DRDY];
+ }
+@@ -903,6 +907,17 @@
+ 	if (ret != sizeof(fval))
+ 		goto unlock;
+ 
++	/* AK09918: finish the sample and discard overflows, as in direct mode. */
++	if (def->type == AK09918) {
++		ret = i2c_smbus_read_byte_data(client, def->ctrl_regs[ST2]);
++		if (ret < 0)
++			goto unlock;
++		if (ret & def->ctrl_masks[ST2_HOFL]) {
++			ret = -EOVERFLOW;
++			goto unlock;
++		}
++	}
++
+ 	mutex_unlock(&data->lock);
+ 
+ 	/* Clamp to valid range. */

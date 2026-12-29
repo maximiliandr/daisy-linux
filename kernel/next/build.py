@@ -30,6 +30,7 @@ def prepare(dst):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(BASE / rel, target)
     shutil.copyfile(HERE / "ak09918-scale.patch", dst / "rc7/base/0003-ak09918-scale.patch")
+    shutil.copyfile(HERE / "ak09918-buffer.patch", dst / "rc7/base/0004-ak09918-buffer.patch")
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
                     HERE / "inputs.patch"], cwd=dst, check=True)
 
