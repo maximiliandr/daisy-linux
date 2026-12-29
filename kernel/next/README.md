@@ -15,6 +15,8 @@ The first command stops after generating both DTBs, applying the kernel patches 
 
 ## What changed
 
+The [optional rear torch](torch/README.md) exposes ten brightness levels in Phosh. It builds separately after the kernel and its modules.
+
 [PR #2](https://github.com/maximiliandr/daisy-linux/pull/2) adds the AK09918 at address `0x0c` on `i2c-sensors`. Both supplies use the 1.8 V L6 rail. The verified portrait convention has X to the right, Y toward the earpiece and Z out of the display. The [mount matrix](https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/%2B/master/Documentation/devicetree/bindings/iio/mount-matrix.txt) maps the raw magnetic vector to `(-Y, X, Z)`. Linux exposes the matrix through IIO. Apply it once when converting raw sensor values to the display frame. The r8 configuration already selects the `ak8975` module through `AK09911`. The development configuration also requests it explicitly.
 
 The additional [driver correction](ak09918-scale.patch) skips the AK09912 fuse-access sequence on the AK09918. The AK09918 has no documented factory adjustment bank at `0x60`. The [AKM electrical characteristics](https://files.waveshare.com/upload/c/cf/AKM-AK09918C.pdf#page=6) give a nominal sensitivity of 0.15 µT per count. The [register table and mode list](https://files.waveshare.com/upload/c/cf/AKM-AK09918C.pdf) describe the supported addresses and modes in section 11. The IIO scale in gauss per count is therefore `0.001500`.

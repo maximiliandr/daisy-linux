@@ -1,0 +1,2 @@
+# Keep this device out of feedbackd notification patterns only.
+SUBSYSTEM=="leds", KERNEL=="daisy:white:torch", ACTION!="remove", ENV{FEEDBACKD_TYPE}="", RUN="/bin/busybox true"

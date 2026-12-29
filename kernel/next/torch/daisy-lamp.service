@@ -1,0 +1,19 @@
+[Unit]
+Description=Daisy R9 adjustable torch for the Phosh session
+After=systemd-udev-trigger.service systemd-modules-load.service
+Before=greetd.service
+ConditionKernelVersion=7.3.9-msm8953-daisy-rc1
+ConditionPathExists=!/sys/module/daisy_lamp
+ConditionPathExists=!/sys/module/daisy_torch
+ConditionPathExists=!/sys/module/daisy_flash
+ConditionPathExistsGlob=!/sys/class/leds/*:torch
+ConditionPathExistsGlob=!/sys/class/leds/*:flash
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=5
+ExecStart=/usr/sbin/insmod /usr/local/lib/daisy-lamp/daisy_lamp.ko limit_ms=0
+
+[Install]
+WantedBy=greetd.service

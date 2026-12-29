@@ -12,6 +12,7 @@ They are provided without warranty, to the extent permitted by law.
 | Camera application, its Makefile, preview controller and C++ tests | `GPL-2.0-only` |
 | [Daisy Lab panel, controls, policy, icon and tests](system/files/usr/local/bin/daisy-lab) | `GPL-2.0-or-later` |
 | [MSM GPU startup policy patch](kernel/rc7/clocks) | `GPL-2.0-only` |
+| [PMI8950 torch module, register sequence, build script and C test](kernel/next/torch/README.md#source-notes) | `GPL-2.0-only` |
 | [Board files, build tool and board documentation](kernel/board/daisy-combined.dts) | [BSD-3-Clause](kernel/board/LICENSE) |
 | [Camera launch service, icon, policy and tests](system/files/opt/daisy-photo-app-v1) | `GPL-2.0-or-later` |
 | Python viewer, video launcher and Lua playback controls | `GPL-2.0-or-later` |
