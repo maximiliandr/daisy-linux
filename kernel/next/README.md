@@ -1,6 +1,6 @@
 # Daisy kernel for development
 
-This opt-in build includes the AK09918 magnetometer. The [r8 release recipe](../../BUILDING.md) and published images are unchanged. Building this variant does not change the phone. Keep the selected DTB, modules and kernel together.
+This opt-in build includes the AK09918 magnetometer and a fuel gauge timeout correction. The [r8 release recipe](../../BUILDING.md) and published images are unchanged. Building this variant does not change the phone. Keep the selected DTB, modules and kernel together.
 
 ## Build
 
@@ -19,7 +19,13 @@ The first command stops after generating both DTBs, applying the kernel patches 
 
 The additional [driver correction](ak09918-scale.patch) skips the AK09912 fuse-access sequence on the AK09918. The AK09918 has no documented factory adjustment bank at `0x60`. The [AKM electrical characteristics](https://files.waveshare.com/upload/c/cf/AKM-AK09918C.pdf#page=6) give a nominal sensitivity of 0.15 µT per count. The [register table and mode list](https://files.waveshare.com/upload/c/cf/AKM-AK09918C.pdf) describe the supported addresses and modes in section 11. The IIO scale in gauss per count is therefore `0.001500`.
 
-## Verification on one Mi A2 Lite
+## Fuel gauge
+
+The [SRAM release fix](pmi8994-fg-timeout.patch) comes from [Rafał Opiłowski’s charging proposal](https://github.com/maximiliandr/daisy-linux/pull/1). The driver now interprets a timeout of 5000 milliseconds as five seconds on both acquisition and release. Successful reads can still wait for the controller to share its memory. A slow temperature reading alone does not indicate a timeout.
+
+The charging temperature thresholds, current limits and shutdown policy remain unchanged. Testing this fix does not validate a different charging policy. Do not apply the same change twice.
+
+## Magnetometer verification on one Mi A2 Lite
 
 On a running 7.3.9 r8 system, a temporary DT overlay using the original PR orientation automatically bound the stock driver. The revised mount matrix below was tested in the display calculation and checked in both compiled device trees. It has yet to be tested through a boot of the revised DTB. The device reported WIA bytes `48 0c`. The stock driver exposed `0.002244` G/count on all axes. A temporary build of the corrected driver exposed `0.001500` on all axes and supplied 15 sets of readings over three batches. The sensor entered runtime suspend after each batch and resumed for the next read. Both temporary modules were removed.
 

@@ -1,0 +1,19 @@
+power: supply: pmi8994_fg: use milliseconds for the SRAM release timeout
+
+The shared constant is in milliseconds. Match the acquisition path so that
+a failed release has a five-second timeout instead of 5,000 seconds. This
+one-line change is also in rafalopilowski1's daisy-linux PR #1 (7b1b154c).
+Apply to stock R8 only, never on top of the whole charge proposal.
+
+diff --git a/drivers/power/supply/pmi8994_fg.c b/drivers/power/supply/pmi8994_fg.c
+--- a/drivers/power/supply/pmi8994_fg.c
++++ b/drivers/power/supply/pmi8994_fg.c
+@@ -243,7 +243,7 @@
+ 
+ 	ret = wait_event_timeout(chip->sram_waitq,
+ 				 !pmi8994_fg_sram_check_access(chip),
+-				 secs_to_jiffies(MEM_IF_TIMEOUT_MS));
++				 msecs_to_jiffies(MEM_IF_TIMEOUT_MS));
+ 	if (ret <= 0)
+ 		dev_err(chip->dev, "SRAM release timeout\n");
+ }

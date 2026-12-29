@@ -31,6 +31,7 @@ def prepare(dst):
         shutil.copyfile(BASE / rel, target)
     shutil.copyfile(HERE / "ak09918-scale.patch", dst / "rc7/base/0003-ak09918-scale.patch")
     shutil.copyfile(HERE / "ak09918-buffer.patch", dst / "rc7/base/0004-ak09918-buffer.patch")
+    shutil.copyfile(HERE / "pmi8994-fg-timeout.patch", dst / "rc7/base/0005-pmi8994-fg-timeout.patch")
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
                     HERE / "inputs.patch"], cwd=dst, check=True)
 

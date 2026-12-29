@@ -34,13 +34,14 @@ diff --git a/daisy_defconfig b/daisy_defconfig
 diff --git a/rc7/build.sh b/rc7/build.sh
 --- a/rc7/build.sh
 +++ b/rc7/build.sh
-@@ -30,7 +30,8 @@
+@@ -30,7 +30,9 @@
  (
      cd src
      git apply --no-index --whitespace=nowarn "$work/msm8953.patch"
 -    for p in base/0001-scm.patch base/0002-smbchg.patch patches/0001-csiphy.patch \
 +    for p in base/0001-scm.patch base/0002-smbchg.patch base/0003-ak09918-scale.patch \
-+             base/0004-ak09918-buffer.patch patches/0001-csiphy.patch \
++             base/0004-ak09918-buffer.patch base/0005-pmi8994-fg-timeout.patch \
++             patches/0001-csiphy.patch \
               patches/0003-camss.patch usb/0001-keep-ncm-requests.patch clocks/0001-daisy-gpu-default.patch; do
          git apply --no-index "$recipe/$p"
      done
