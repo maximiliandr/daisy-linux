@@ -1,0 +1,46 @@
+diff --git a/board/daisy-combined.dts b/board/daisy-combined.dts
+--- a/board/daisy-combined.dts
++++ b/board/daisy-combined.dts
+@@ -113,6 +113,18 @@
+ 	};
+ };
+ 
++&{/i2c-sensors} {
++	magnetometer@c {
++		compatible = "asahi-kasei,ak09918", "asahi-kasei,ak09912";
++		reg = <0x0c>;
++		vdd-supply = <&pm8953_l6>;
++		vid-supply = <&pm8953_l6>;
++		mount-matrix = "0", "1", "0",
++			       "-1", "0", "0",
++			       "0", "0", "1";
++	};
++};
++
+ #ifdef DAISY_REPRODUCE_LAB_OPPS
+ #include "lab-opps.dtsi"
+ #endif
+diff --git a/daisy_defconfig b/daisy_defconfig
+--- a/daisy_defconfig
++++ b/daisy_defconfig
+@@ -768,6 +768,7 @@
+ CONFIG_LTR501=m
+ CONFIG_LTRF216A=m
+ CONFIG_STK3310=m
++CONFIG_AK8975=m
+ CONFIG_AK09911=m
+ CONFIG_HID_SENSOR_MAGNETOMETER_3D=m
+ CONFIG_YAMAHA_YAS530=m
+diff --git a/rc7/build.sh b/rc7/build.sh
+--- a/rc7/build.sh
++++ b/rc7/build.sh
+@@ -30,7 +30,8 @@
+ (
+     cd src
+     git apply --no-index --whitespace=nowarn "$work/msm8953.patch"
+-    for p in base/0001-scm.patch base/0002-smbchg.patch patches/0001-csiphy.patch \
++    for p in base/0001-scm.patch base/0002-smbchg.patch base/0003-ak09918-scale.patch \
++             patches/0001-csiphy.patch \
+              patches/0003-camss.patch usb/0001-keep-ncm-requests.patch clocks/0001-daisy-gpu-default.patch; do
+         git apply --no-index "$recipe/$p"
+     done

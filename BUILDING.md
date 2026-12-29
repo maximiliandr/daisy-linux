@@ -1,5 +1,7 @@
 # Build the Daisy release candidate
 
+For the optional build with the AK09918 compass and corrected IIO scale, see [Daisy kernel for development](kernel/next/README.md). The instructions below reproduce the release configuration.
+
 Use an ordinary Linux filesystem for the checkout and all build outputs. The kernel and bootloader can be cross-compiled on an x86-64 Linux host. The full camera and userspace require an AArch64 environment, either native or a disposable Alpine 3.24 AArch64 root with QEMU user emulation. Run the commands from the root of a clean Git clone. Each output directory must be new.
 
 ## Hardware sources

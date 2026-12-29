@@ -113,18 +113,6 @@
 	};
 };
 
-&{/i2c-sensors} {
-	magnetometer@c {
-		compatible = "asahi-kasei,ak09918", "asahi-kasei,ak09912";
-		reg = <0x0c>;
-		vdd-supply = <&pm8953_l6>;
-		vid-supply = <&pm8953_l6>;
-		mount-matrix = "0", "1", "0",
-			       "-1", "0", "0",
-			       "0", "0", "1";
-	};
-};
-
 #ifdef DAISY_REPRODUCE_LAB_OPPS
 #include "lab-opps.dtsi"
 #endif
