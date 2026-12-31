@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Derived from msm8953.dtsi
+ * Copyright (c) 2022, The Linux Foundation. All rights reserved.
+ *
+ * Historical experiment. Excluded from the standard board build.
+ * The GPU limit used on the test phone is external to this description.
+ */
+
+&cpu_opp {
+	opp-2150400 {
+		opp-hz = /bits/ 64 <2150400000>;
+		opp-peak-kBps = <7400000>, <787200>;
+		opp-avg-kBps = <512000>, <0>;
+		opp-supported-hw = <0x04>;
+		required-opps = <&cpr_opp_20160>;
+		clock-latency-ns = <1000000>;
+		turbo-mode;
+	};
+};
+
+&gpu_opp_table {
+	opp-685000000 {
+		opp-hz = /bits/ 64 <685000000>;
+		opp-supported-hw = <0xff>;
+		opp-avg-kBps = <0>, <50000>;
+		opp-peak-kBps = <7449600>, <500000>;
+		required-opps = <&rpmpd_opp_turbo>;
+	};
+
+	opp-725000000 {
+		opp-hz = /bits/ 64 <725000000>;
+		opp-supported-hw = <0xff>;
+		opp-avg-kBps = <0>, <50000>;
+		opp-peak-kBps = <7449600>, <500000>;
+		required-opps = <&rpmpd_opp_turbo>;
+	};
+};

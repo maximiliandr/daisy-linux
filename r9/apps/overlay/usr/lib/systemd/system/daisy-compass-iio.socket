@@ -1,0 +1,14 @@
+# Daisy Compass IIO field v1
+[Unit]
+Description=Daisy Compass private magnetic field and tilt
+
+[Socket]
+ListenStream=/run/daisy-compass-iio.sock
+SocketUser=user
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

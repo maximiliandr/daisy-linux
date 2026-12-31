@@ -1,0 +1,129 @@
+--- a/components/isp/kernel/visibility.h
++++ b/components/isp/kernel/visibility.h
+@@ -9,7 +9,6 @@
+ #define AF_START    0x1000
+ #define AF_DECIDED  0x2000
+ #define AF_LOST     0x4000
+-#define AF_NSTEP (fast ? 14u : 7u)
+ #define AF_WARM 20u
+ 
+ /* 6 x 4 blocks of 4 x 4 samples each, only in this live session. */
+@@ -150,7 +149,7 @@
+ 		}
+ 	}
+ 	if (!g->scanning && !g->locked && g->good>=6 && frame>=g->next &&
+-	    frame+8*AF_NSTEP<=limit) {
++	    frame+8*AF_MAX_STEP<=limit) {
+ 		next_scan(frame);
+ 		g->bad=0;
+ 		g->faded=0;
+@@ -162,9 +161,17 @@
+ 	if (g->scanning) {
+ 		bool scene_bad = !y || 100*m_abs((int)y-(int)g->y0) > (int)(32*g->y0);
+ 
++		bool abort_scan;
++
+ 		g->bad = scene_bad ? g->bad+1 : 0;
+-		if (g->bad>=3 || (scene_bad && r8af.verify &&
+-		    frame==r8af.moved+AF_NSTEP)) {
++		abort_scan = g->bad>=3 || (scene_bad && r8af.verify &&
++			     frame==r8af.moved+r8af.step);
++		if (!abort_scan) {
++			rc=r8_update(path,frame,&abort_scan);
++			if (rc)
++				return rc;
++		}
++		if (abort_scan) {
+ 			g->scanning=false;
+ 			g->dropped++;
+ 			g->good=0;
+@@ -174,9 +181,6 @@
+ 			if (rc)
+ 				return rc;
+ 		} else {
+-			rc=r8_update(path,frame);
+-			if (rc)
+-				return rc;
+ 			if (r8af.confirm_frame) {
+ 				g->scanning=false;
+ 				g->locked=r8af.ok;
+--- a/components/isp/kernel/r8_focus.h
++++ b/components/isp/kernel/r8_focus.h
+@@ -2,6 +2,12 @@
+ /* Stages 11 and 12. Adapt r8's daisy_camera.cpp::measure search order to the
+  * ISP42 Gr statistics. A deliberately fixed test, not a generic camera
+  * driver. Normal integration should keep lens policy in userspace. */
++/* First eligible BF sample is two frames before a position decision.
++ * Allow three one-frame deferrals per position before aborting the scan. */
++#define AF_NSTEP (fast ? 10u : 6u)
++#define AF_MAX_STEP (AF_NSTEP + 3u)
++static u64 r8_bf_clear_ns;
++
+ struct r8_selection {
+ 	u16 positions[7]; /* five unique coarse positions + at most two fine */
+ 	u16 lens, best;
+@@ -46,11 +52,12 @@
+ 	}
+ 	r8af.lens = value;
+ 	r8af.moved = number;
++	r8af.step = AF_NSTEP;
+ 	r8af.last_move_ns = ktime_get_ns();
+ 	return 0;
+ }
+ 
+-static int r8_update(struct input_path *rear, unsigned int number)
++static int r8_update(struct input_path *rear, unsigned int number, bool *abort_scan)
+ {
+ 	struct r8_selection *r = &r8af;
+ 	u64 score;
+@@ -64,8 +71,15 @@
+ 	if (number == r->start)
+ 		return r8_lens(rear, r->positions[0], number);
+ 	if (number == r->moved + r->step - 2 &&
+-	    ktime_get_ns() - r->last_move_ns < 120000000ULL)
+-		return -ETIMEDOUT;
++	    r8_bf_clear_ns < r->last_move_ns + 120000000ULL) {
++		/* Slide the whole three-frame window. At the bound use
++		 * the normal AF abort path. Keep camera errors distinct. */
++		if (r->step < AF_MAX_STEP)
++			r->step++;
++		else
++			*abort_scan = true;
++		return 0;
++	}
+ 	if (number != r->moved + r->step)
+ 		return 0;
+ 	score = r8_median(number);
+--- a/components/isp/kernel/daisy_camera_vfe.c
++++ b/components/isp/kernel/daisy_camera_vfe.c
+@@ -104,6 +104,7 @@
+ 	int rc = 0, halt = -1;
+ 	bool write_pix = stage >= 2;
+ 	s64 first = 0, final = 0;
++	u64 last_bf_clear_ns = 0;
+ 	u32 goal = rear ? target_count() : 3;
+ 	u32 outs = 0, ping, wm0, wm1;
+ 
+@@ -156,10 +157,22 @@
+ 	/* Only detect a stalled device. No fixed recording time. */
+ 	deadline = ktime_add_ms(ktime_get(), 1800);
+ 	do {
++		u64 before_poll;
++
+ 		if (rc || (stage >= 7 && READ_ONCE(session.quit)))
+ 			break;
++		before_poll = stage >= 11 ? ktime_get_ns() : 0;
+ 		x = vr(v, IRQ0);
+ 		y = vr(v, IRQ1);
++		/* A BF event could already be pending when we wake. Only
++		 * a poll without that event gives a lower time bound. */
++		if (stage >= 11) {
++			if (x & BF_EVENT) {
++				r8_bf_clear_ns = last_bf_clear_ns;
++				last_bf_clear_ns = 0;
++			} else
++				last_bf_clear_ns = before_poll;
++		}
+ 		a |= x;
+ 		b |= y;
+ 		if (x & 1)

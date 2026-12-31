@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Derived from msm8953-xiaomi-daisy.dts
+ * Copyright (c) 2022, Alejandro Tafalla
+ *
+ * Reference hardware only. Build against msm8953-mainline/linux v7.0.9-r0.
+ * The explicit handles preserve existing IDs used by the camera guard.
+ */
+#include "msm8953-xiaomi-daisy.dts"
+#include <dt-bindings/media/video-interfaces.h>
+
+&{/reserved-memory/ramoops@9ff00000} {
+	ecc-size = <32>;
+};
+
+&tlmm {
+	/* Release GPIO 16 through 19 without enabling SPI5 or I2C5. */
+	gpio-reserved-ranges = <0 4>, <135 4>;
+
+	daisy_rear_reset: daisy-rear-id-reset-default-state {
+		pins = "gpio33";
+		function = "gpio";
+		bias-disable;
+		drive-strength = <2>;
+		phandle = <0xe0>;
+	};
+};
+
+&pm8953_l2 {
+	phandle = <0xde>;
+};
+
+&pm8953_l17 {
+	phandle = <0xdf>;
+};
+
+/* CCI0 now references this supply before the original CCI1 client. */
+&avdd_cam_front {
+	phandle = <0x5a>;
+};
+
+&camss {
+	ports {
+		port@0 {
+			reg = <0>;
+
+			daisy_csiphy0_ep: endpoint {
+				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+				clock-lanes = <7>;
+				data-lanes = <0 1 2 3>;
+				remote-endpoint = <&daisy_rear_ep>;
+				phandle = <0xe2>;
+			};
+		};
+	};
+};
+
+&cci_i2c0 {
+	camera-sensor@10 {
+		compatible = "xiaomi,daisy-imx486-capture";
+		reg = <0x10>;
+		status = "okay";
+		clocks = <&gcc GCC_CAMSS_MCLK0_CLK>;
+		clock-names = "xclk";
+		reset-gpios = <&tlmm 33 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&daisy_rear_reset>;
+
+		/* Both sensors share the board's fixed 2.8 V rail. */
+		avdd-supply = <&avdd_cam_front>;
+		dvdd-supply = <&pm8953_l2>;
+		dovdd-supply = <&pm8953_l6>;
+		vaf-supply = <&pm8953_l17>;
+
+		port {
+			daisy_rear_ep: endpoint {
+				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+				clock-lanes = <0>;
+				data-lanes = <1 2 3 4>;
+				link-frequencies = /bits/ 64 <252000000>;
+				remote-endpoint = <&daisy_csiphy0_ep>;
+				phandle = <0xe1>;
+			};
+		};
+	};
+};
+
+&cci_i2c1 {
+	/* Keep the upstream OV5675 wiring and change the address on CCI1. */
+	/delete-node/ camera-sensor@36;
+
+	camera-sensor@10 {
+		compatible = "ovti,ov5675";
+		reg = <0x10>;
+		clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
+		pinctrl-0 = <&cam_sensor_front_default>;
+		pinctrl-names = "default";
+		reset-gpios = <&tlmm 129 GPIO_ACTIVE_LOW>;
+		avdd-supply = <&avdd_cam_front>;
+		dvdd-supply = <&pm8953_l23>;
+		dovdd-supply = <&pm8953_l6>;
+		rotation = <270>;
+		orientation = <0>;
+		status = "okay";
+
+		port {
+			front_cam_ep: endpoint {
+				data-lanes = <0 1>;
+				remote-endpoint = <&csiphy2_ep>;
+				link-frequencies = /bits/ 64 <450000000>;
+			};
+		};
+	};
+};
+
+#ifdef DAISY_REPRODUCE_LAB_OPPS
+#include "lab-opps.dtsi"
+#endif

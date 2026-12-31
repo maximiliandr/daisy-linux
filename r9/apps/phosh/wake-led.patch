@@ -1,0 +1,56 @@
+--- a/src/torch-manager.h
++++ b/src/torch-manager.h
+@@ -27,4 +27,6 @@
+ void               phosh_torch_manager_set_scaled_brightness (PhoshTorchManager *self, double frac);
+ int                phosh_torch_manager_get_max_brightness (PhoshTorchManager *self);
+ 
++void               phosh_torch_manager_refresh (PhoshTorchManager *self);
++
+ G_END_DECLS
+--- a/src/torch-manager.c
++++ b/src/torch-manager.c
+@@ -89,6 +89,23 @@
+ }
+ 
+ 
++/* The LED controller can cut power while userspace is suspended. Only
++ * reread it on wake. Never write a cached, potentially nonzero level. */
++void
++phosh_torch_manager_refresh (PhoshTorchManager *self)
++{
++  g_return_if_fail (PHOSH_IS_TORCH_MANAGER (self));
++
++  if (!self->present || !self->udev_device)
++    return;
++
++  if (self->brightness > 0)
++    self->last_brightness = self->brightness;
++
++  apply_brightness (self);
++}
++
++
+ static void
+ on_brightness_set (GObject *source_object, GAsyncResult *res, gpointer user_data)
+ {
+--- a/src/screen-saver-manager.c
++++ b/src/screen-saver-manager.c
+@@ -11,6 +11,7 @@
+ #include "screen-saver-manager.h"
+ #include "session-presence.h"
+ #include "shell-priv.h"
++#include "torch-manager.h"
+ #include "idle-manager.h"
+ #include "login1-manager-dbus.h"
+ #include "login1-session-dbus.h"
+@@ -557,6 +558,10 @@
+     phosh_lockscreen_manager_set_locked (self->lockscreen_manager, TRUE);
+   } else {
+     PhoshIdleManager *idle_manager;
++    PhoshTorchManager *torch = phosh_shell_get_torch_manager (phosh_shell_get_default ());
++
++    if (torch)
++      phosh_torch_manager_refresh (torch);
+ 
+     phosh_screen_saver_manager_wakeup_screen (self);
+ 

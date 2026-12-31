@@ -1,0 +1,48 @@
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -369,6 +369,35 @@
+ 	}
+ }
+ 
++/* Query the QUP ownership command through INFO only. */
++static void qcom_scm_daisy_log_qup_capability(struct device *dev)
++{
++	const u32 svc_id = 0x04;
++	const u32 cmd_id = 0x03;
++	struct qcom_scm_desc desc = {
++		.svc = QCOM_SCM_SVC_INFO,
++		.cmd = QCOM_SCM_INFO_IS_CALL_AVAIL,
++		.arginfo = QCOM_SCM_ARGS(1),
++		.owner = ARM_SMCCC_OWNER_SIP,
++	};
++	struct qcom_scm_res res;
++	int ret;
++
++	if (__get_convention() == SMC_CONVENTION_LEGACY)
++		desc.args[0] = SCM_LEGACY_FNID(svc_id, cmd_id);
++	else
++		desc.args[0] = SCM_SMC_FNID(svc_id, cmd_id) |
++			       (ARM_SMCCC_OWNER_SIP << ARM_SMCCC_OWNER_SHIFT);
++
++	ret = qcom_scm_call(dev, &desc, &res);
++	if (ret)
++		dev_info(dev, "DAISY_SCM_QUP_CAP svc=0x04 cmd=0x03 transport_rc=%d availability_raw=not-returned\n",
++			 ret);
++	else
++		dev_info(dev, "DAISY_SCM_QUP_CAP svc=0x04 cmd=0x03 transport_rc=%d availability_raw=%#llx\n",
++			 ret, res.result[0]);
++}
++
+ static bool __qcom_scm_is_call_available(struct device *dev, u32 svc_id,
+ 					 u32 cmd_id)
+ {
+@@ -2919,6 +2948,9 @@
+ 		qcom_pas_ops_register(&qcom_pas_ops_scm);
+ 	}
+ 
++	if (of_machine_is_compatible("xiaomi,daisy"))
++		qcom_scm_daisy_log_qup_capability(scm->dev);
++
+ 	/*
+ 	 * If "download mode" is requested, from this point on warmboot
+ 	 * will cause the boot stages to enter download mode, unless

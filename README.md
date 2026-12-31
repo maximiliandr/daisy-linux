@@ -1,88 +1,45 @@
-# Daisy Linux for the Xiaomi Mi A2 Lite
+# Daisy Linux for Xiaomi Mi A2 Lite
 
-Daisy Linux is my experimental build of Nura (formerly postmarketOS) for the Xiaomi Mi A2 Lite (`daisy`). On my 4 GB / 64 GB phone I tested the camera, fingerprint unlock, media playback and the CPU/GPU frequency controls in Daisy Lab. [Handset test results](VERIFICATION.md)
+Daisy Linux R9 is an experimental Nura v26.06 build for **Xiaomi Mi A2 Lite (daisy)**. It runs Phosh on Linux 7.3.11. The current candidate identifies itself as `Daisy Linux R9-rc6`. The reference phone has 4 GB of RAM, 64 GB of internal storage and slot A active.
 
-## What changes from stock Nura?
+[Release notes](RELEASE.md) · [Installation and recovery](INSTALL.md) · [What has been tested](VERIFICATION.md) · [Build and source status](BUILDING.md) · [Firmware and factory data](r9/NOTICES.md)
 
-| Feature | Stock Nura v26.06 for Daisy | Daisy Linux r8 |
-| --- | --- | --- |
-| Main rear camera · Sony IMX486 | ❌ Unsupported | ✅ 12 MP and 3 MP photos, Ofilm autofocus, focus-area selection, denoising and video |
-| Front camera · OmniVision OV5675 | ✅ Basic capture | ✅ Full-frame 5 MP photos and fixed-focus video with sound |
-| Fingerprint reader · Goodix GF3258DN2 | ❌ Fingerprint unlock unsupported | ✅ Finger enrollment and Phosh unlock, with a short vibration and message on a rejected touch |
-| Desktop rendering | Phosh with stock GTK and Phoc | GTK and Phoc limit how much of the screen is redrawn. [Measurements](RELEASE.md#desktop-performance) |
-| Kernel | Linux 7.0.9 | Linux 7.3.9 with Daisy board and driver changes |
+**A clean installation erases userdata.** Back up your files and check the recovery procedure first. Use the 36 MiB lk2nd layout documented in the installation guide. A compatible loader can stay in place.
 
-On r7, both cameras recorded 720p at 30 fps with microphone audio, and the clips played back on the phone. The rear camera also offers 4:3 video, 1080p and a 60 fps setting at 720p. [Nura device page](https://wiki.nura.eco/wiki/Xiaomi_Mi_A2_Lite_%28xiaomi-daisy%29) · [Recording limits](#why-does-video-recording-stop)
+## What changes from R8?
 
-## How fingerprint unlock works
+| Area | R8 | R9 |
+|---|---|---|
+| Camera | Software capture with rear autofocus and front camera support | Software capture remains the default. Optional ISP processing for the main rear and front cameras, plus experimental secondary rear support. Mode changes show progress. |
+| Video and light | Front and rear recording | Sound enabled by default on first use, system microphone profiles, ten torch levels and a short light pulse for photos. 1080p60 remains disabled. |
+| Navigation | No bundled Daisy Compass | Calibrated magnetic heading, tilt compensation and gyro smoothing. |
+| Fingerprint | Local Goodix enrollment and unlock | Improved handoff after wake and clearer enrollment confirmation. Matching still runs in Linux outside a trusted execution environment. |
+| Wireless | Earlier wcn36xx driver | Changes to receive aggregation and HT20 transmission. Wake by Magic Packet is experimental. |
+| Desktop | GTK and Phoc redraw optimizations | Console uses Cairo to address corrupted text after switching windows. Other apps keep the desktop renderer. |
+| Kernel and power | 7.3.9 | 7.3.11, rebuilt modules and a corrected fuel gauge release timeout. HS400 remains enabled. |
 
-A kernel driver reads the Goodix sensor over SPI. To enroll a finger, make 30 touches and one confirmation touch. The unlock service compares new touches against enabled profiles. On my handset, normal finger placement worked reliably. Touching only the edge of the finger was less consistent.
+## How does it compare with stock Nura?
 
-Matching runs **locally in Linux, outside a Trusted Execution Environment (TEE)**. Linux permissions restrict access to the sensor and enrollment data, but a process with root access can read or change them. A clean install starts with no enrolled fingers. The PIN you choose at first boot also unlocks the screen and is required for administrator access. I’d welcome help adding TEE-based matching.
+The reference is the **Nura v26.06 Daisy** baseline documented for [R8](https://github.com/maximiliandr/daisy-linux/blob/f4eba61cf06f2d9899e1a0431823daa59aab5cf5/README.md#what-changes-from-stock-nura). These are feature comparisons. They do not measure speed or battery life. Later Nura builds may differ.
 
-## Installing this build
+| Component | Stock Nura v26.06 reference | Daisy Linux R9 |
+|---|---|---|
+| Main rear camera, Sony IMX486 | Unsupported in the recorded baseline | Photos, video, focus controls and optional ISP capture |
+| Front camera, OmniVision OV5675 | Basic capture | Photos, fixed-focus video with sound and optional ISP capture |
+| Goodix fingerprint reader | No Phosh fingerprint unlock in the recorded baseline | Enrollment and lock-screen matching on the tested sensor variant |
+| Kernel | 7.0.9-r0 in the v26.06 package index checked on 31 December 2026 | 7.3.11-msm8953-daisy-rc1 with board-specific changes |
 
-The full image installs to internal storage and needs the Daisy 36 MiB build of lk2nd in the active boot slot. **Installation erases user data.** The guide covers Windows and Linux. [GitHub downloads](https://github.com/maximiliandr/daisy-linux/releases) · [Files to download](RELEASE.md#download-and-install) · [Already using lk2nd](INSTALL.md#start-with-an-existing-lk2nd) · [Starting from factory Android](INSTALL.md#start-with-factory-android)
+## First use
 
-I share this build as is, without warranty. Test reports and suggestions are welcome in **Issues**. Include the build, your phone’s RAM and storage sizes, what you tried and what happened.
+1. Set a new PIN on the phone. Register fingerprints again if needed. The PIN is also required for administration. Root access on this system can expose fingerprint data.
+2. In **Daisy Camera**, start with the standard path. Try ISP in good light. Autofocus may hunt during video. For smoother portrait recording, try 720p30 or 720p60. See [the results for 1080p30](VERIFICATION.md#portrait-video-on-rc6).
+3. In **Daisy Microphone**, try the upper microphone with EANS for speech. Restart the phone after changing the profile and check which profile is active.
+4. For **Daisy Compass**, disconnect USB and follow the one-minute calibration away from large metal objects. Calibrate each handset separately.
 
-To find your build number, open **Console** on the phone and run `apk list --installed daisy-full-test`. For r8 the package version is `1.0_rc2-r8`.
+Keep backups. One test phone has experienced storage timeouts at startup and after suspend. See [known issues](RELEASE.md#known-issues) before using USB OTG.
 
-## Photos from the test handset
+## Project
 
-| Daisy Camera | Fingerprint | Scanner |
-| --- | --- | --- |
-| <img src="docs/photos/rear-camera.jpg" width="300" alt="Daisy Camera showing the rear camera viewfinder and 12 MP photo mode"> | <img src="docs/photos/fingerprint-settings.jpg" width="300" alt="Fingerprint settings with one enrolled finger enabled for unlock"> | <img src="docs/photos/fingerprint-scanner.jpg" width="300" alt="Scanner showing a grayscale sensor frame above the Freeze frame control"> |
-| Rear camera in 12 MP photo mode. | One finger enrolled for screen unlock. | Live view from the Goodix reader during a touch. |
+This is an independent project. I use OpenAI Codex to help develop and document changes and test them on my phone. Please report issues in this repository with the build identifier and steps to reproduce. Remove personal data, network identifiers, keys and biometric information.
 
-| Phosh app drawer | Daisy Lab |
-| --- | --- |
-| <img src="docs/photos/phosh-apps.jpg" width="300" alt="Phosh app drawer with Daisy Camera, Daisy Video, Daisy Lab and Fingerprint"> | <img src="docs/photos/daisy-lab.jpg" width="300" alt="Daisy Lab with a 650 MHz GPU limit and 2.016 GHz CPU limit selected"> |
-| The project apps alongside the standard Nura apps. | The standard CPU and GPU limits are selected. Higher limits are optional. |
-
-## Cameras and sensors on my Daisy
-
-| Other hardware | Result on the test handset |
-| --- | --- |
-| Auxiliary rear camera | ❔ Xiaomi lists the Samsung S5K5E8. Its chip ID and image capture still need verification on this handset. |
-| Rear LED | ❌ I plan to add flash for photos in Daisy Camera and a flashlight toggle in Phosh quick settings. |
-| Touchscreen | ✅ Linux registered a Goodix touchscreen. The active device tree identifies it as GT917D. |
-| Motion and ambient light | ✅ Earlier tests on this handset recorded accelerometer and gyroscope readings from the ST LSM6DSL and light readings from the Lite-On LTRF216A. |
-
-The 32 GB models and phones with other camera or fingerprint sensors still need testing. [Xiaomi board description for the auxiliary camera](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/blob/46a57878aa01f4e7bfc7ba0efd4a4ea02e7de557/arch/arm/boot/dts/qcom/msm8953-camera-sensor-qrd.dtsi#L144) · [Xiaomi specifications](https://www.mi.com/it/mi-a2-lite/specs/)
-
-## Connectivity and charging on the test handset
-
-| Feature | What I observed |
-| --- | --- |
-| USB networking and SSH | ✅ USB networking to my PC and SSH sessions over it have been stable so far. SSH is off by default. |
-| SIM, mobile data, Wi-Fi and incoming SMS | 🟡 The phone recognized the SIM, connected over mobile data and Wi-Fi, and received text messages in ordinary use. |
-| Voice calls and outgoing SMS | ❔ Untested. |
-| Charging | ✅ The low charging current I saw earlier did not recur on r8 with a new 1 m Baseus Cafule Micro-USB cable. With the screen on, net battery current averaged about 970 mA on either wall charger and 759–865 mA across three power bank tests. |
-
-## Why does video recording stop?
-
-Daisy Camera r8 stops **720p and 1080p recordings after 60 seconds** and **4:3 recordings after 120 seconds**. These fixed limits keep test clips short. The settings screen shows the limit for the selected mode. Changing or disabling the timer requires editing the [camera source](camera/daisy_camera.cpp#L1424) and rebuilding Daisy Camera. Longer recordings still need testing on the phone.
-
-The camera launcher also limits each file it writes to **96 MiB**. A recording that reaches this limit may end without a playable MP4, even if the phone has free storage. The rear-camera 720p60 finalization step and the recovery tool also check the size of the temporary file. Recovery needs free storage for a second copy. [Camera launcher](system/files/opt/daisy-photo-app-v1/supervisor.py#L130) · [Camera source](camera/daisy_camera.cpp) · [Recovery code](system/files/opt/daisy-photo-app-v1/media.py)
-
-## Development and AI assistance
-
-I worked with OpenAI Codex on the Daisy drivers, apps, builds and documentation, and tested the result on my phone. I maintain these changes independently. Nura prohibits submitting contributions created wholly or partly with generative AI and recommending these tools to solve problems in its community spaces. [Nura AI policy](https://docs.nura.eco/policies-and-processes/development/ai-policy.html)
-
-## Find the sources
-
-You can build individual components without assembling the system image. For example, Daisy Camera builds in an ARM64 development environment, and the IMX486 drivers build against the matching configured kernel.
-
-| Area | Entry points |
-| --- | --- |
-| Kernel, board, clocks, camera modules and vibration | [Kernel recipe](kernel/rc7/build.sh), [DTS](kernel/board), [external module build](kernel/modules.sh), [haptics fix](kernel/haptics/README.md) |
-| Bootloader | [lk2nd 22.0 build with the 36 MiB kernel layout](bootloader/build.sh) |
-| Camera, media player and UI | [Camera](camera/README.md), [camera supervisor](system/files/opt/daisy-photo-app-v1), [player](system/files/usr/lib/daisy-video), [application payload](system/files) |
-| Fingerprints and login | [Goodix capture](fingerprint/driver), [wake driver](fingerprint/driver-wake), [libfprint backend](fingerprint/libfprint), [matching code](fingerprint/native), [service](system/files/usr/lib/daisy-fingerprint), [PIN setup](first-login) |
-| Desktop rendering | [GTK patches](gtk), [Phoc patches](phoc) |
-| Image and packages | [Build instructions](BUILDING.md), [input manifest](system/payload.json), [installation and recovery](INSTALL.md) |
-
-Both rear-camera drivers include the complete register programs. The driver notes identify Xiaomi's source firmware and explain how to verify each table. The Goodix profile generator uses a segment of the matching vendor firmware as a local build input. [Camera register tables](kernel/imx486/README.md) · [Build inputs](BUILDING.md) · [Component notices](NOTICES.md)
-
-[Build and image verification](VERIFICATION.md)
+[Component licenses](LICENSE.md) · [Source notices](NOTICES.md) · [Previous R8 documentation](https://github.com/maximiliandr/daisy-linux/tree/f4eba61cf06f2d9899e1a0431823daa59aab5cf5)

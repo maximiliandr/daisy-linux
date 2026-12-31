@@ -1,0 +1,78 @@
+iio: magnetometer: ak8975: use the AK09918 nominal sensitivity
+
+An AK09918 on Daisy (WIA 48 0c) reports 0.002244 G/LSB through the
+AK09912 adjustment path. The AK09918C register table and CNTL2 mode
+list do not include an ASA bank or a fuse ROM mode. Use its documented
+nominal 0.001500 G/LSB. Keep the common power-down and IRQ setup.
+
+Reference: AKM AK09918C, sections 11.1 and 11.3.8, and magnetic sensor
+sensitivity BSE in the electrical characteristics.
+https://files.waveshare.com/upload/c/cf/AKM-AK09918C.pdf
+
+---
+diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
+--- a/drivers/iio/magnetometer/ak8975.c
++++ b/drivers/iio/magnetometer/ak8975.c
+@@ -598,14 +598,22 @@
+ 	return 0;
+ }
+ 
+-/*
+- * Perform some start-of-day setup, including reading the asa calibration
+- * values and caching them.
+- */
+-static int ak8975_setup(struct ak8975_data *data)
++static int ak8975_setup_scale(struct ak8975_data *data)
+ {
+ 	struct i2c_client *client = data->client;
+-	int ret;
++	unsigned int i;
++	int ret;
++
++	/*
++	 * The AK09918 has neither an ASA fuse bank nor a fuse access mode.
++	 * Its fixed nominal scale is 0.15 uT/LSB, or 1500 microgauss/LSB.
++	 * Do not send the AK09912 mode 0x1f or read its registers at 0x60.
++	 */
++	if (data->def->type == AK09918) {
++		for (i = 0; i < ARRAY_SIZE(data->raw_to_gauss); i++)
++			data->raw_to_gauss[i] = 1500;
++		return 0;
++	}
+ 
+ 	/* Write the fused rom access mode. */
+ 	ret = ak8975_set_mode(data, FUSE_ROM);
+@@ -628,7 +636,21 @@
+ 		return -EIO;
+ 	}
+ 
+-	/* After reading fuse ROM data set power-down mode */
++	for (i = 0; i < ARRAY_SIZE(data->raw_to_gauss); i++)
++		data->raw_to_gauss[i] = data->def->raw_to_gauss(data->asa[i]);
++
++	return 0;
++}
++
++static int ak8975_setup(struct ak8975_data *data)
++{
++	struct i2c_client *client = data->client;
++	int ret;
++
++	ret = ak8975_setup_scale(data);
++	if (ret)
++		return ret;
++
+ 	ret = ak8975_set_mode(data, POWER_DOWN);
+ 	if (ret < 0) {
+ 		dev_err(&client->dev, "Error in setting power-down mode\n");
+@@ -643,10 +665,6 @@
+ 			return ret;
+ 		}
+ 	}
+-
+-	data->raw_to_gauss[0] = data->def->raw_to_gauss(data->asa[0]);
+-	data->raw_to_gauss[1] = data->def->raw_to_gauss(data->asa[1]);
+-	data->raw_to_gauss[2] = data->def->raw_to_gauss(data->asa[2]);
+ 
+ 	return 0;
+ }

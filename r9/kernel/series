@@ -1,0 +1,14 @@
+device-stable.patch
+psci-7.3.11.patch
+0001-scm.patch
+0002-smbchg.patch
+0001-csiphy.patch
+0003-camss.patch
+0001-keep-ncm-requests.patch
+0001-daisy-gpu-default.patch
+pmi8994-fg-timeout.patch
+ak09918-scale.patch
+ak09918-buffer.patch
+0001-wcn36xx-rx-ba.patch
+0002-wcn36xx-ht20.patch
+pmic.patch

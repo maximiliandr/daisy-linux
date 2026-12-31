@@ -1,0 +1,42 @@
+# Daisy Compass IIO field v1
+[Unit]
+Description=Daisy Compass native magnetic field for a single local client
+Requires=daisy-compass-iio-setup.service
+After=daisy-compass-iio-setup.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B /usr/lib/daisy-compass/field_reader.py
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+TimeoutStopSec=3
+CapabilityBoundingSet=
+ProtectKernelModules=yes
+ReadWritePaths=/run/daisy-compass-field/sensor/buffer/enable \
+    /run/daisy-compass-field/sensor/trigger/current_trigger \
+    /run/daisy-compass-field/sensor/buffer/length \
+    /run/daisy-compass-field/sensor/current_timestamp_clock \
+    /run/daisy-compass-field/timer/sampling_frequency \
+    /run/daisy-compass-iio/accel/sampling_frequency \
+    /run/daisy-compass-field/sensor/scan_elements/in_magn_x_en \
+    /run/daisy-compass-field/sensor/scan_elements/in_magn_y_en \
+    /run/daisy-compass-field/sensor/scan_elements/in_magn_z_en \
+    /run/daisy-compass-field/sensor/scan_elements/in_timestamp_en
+PrivateDevices=yes
+BindReadOnlyPaths=/run/daisy-compass-field/sensor-node:/dev/daisy-compass-field
+DeviceAllow=char-iio r
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+DevicePolicy=closed
+UMask=0077

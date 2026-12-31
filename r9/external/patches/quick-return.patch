@@ -1,0 +1,135 @@
+--- a/components/isp/kernel/visibility.h
++++ b/components/isp/kernel/visibility.h
+@@ -12,9 +12,14 @@
+ #define AF_NSTEP (fast ? 14u : 7u)
+ #define AF_WARM 20u
+ 
++/* 6 x 4 blocks of 4 x 4 samples each, only in this live session. */
++#define AF_CELLS 24
+ struct focus_gate {
+ 	unsigned int next, attempts, moves, good, bad, dim, faded, locks, dropped;
+-	unsigned int keep, y0;
++	unsigned int keep, y0, failures;
++	unsigned int dark_frames, retry_at, similar, saved_exp, saved_gain;
++	u16 cells[AF_CELLS], saved[AF_CELLS];
++	bool dark, can_retry;
+ 	bool scanning, locked;
+ };
+ static struct focus_gate gate_af = { .next = AF_WARM, .keep = 393 };
+@@ -25,6 +30,9 @@
+ {
+ 	int sum=0, sq=0, diff=0, blacks=0, whites=0;
+ 	int xx, yy, n=0;
++	struct focus_gate *g=&gate_af;
++
++	memset(g->cells, 0, sizeof(g->cells));
+ 
+ 	for (yy=180; yy<304; yy+=8)
+ 		for (xx=228; xx<416; xx+=8) {
+@@ -32,6 +40,7 @@
+ 			const unsigned char *tile = p + (yy * OW + xx) * (OW / 640u) + offset;
+ 			int y = tile[0];
+ 
++			g->cells[((yy-180)/32)*6 + (xx-228)/32] += y;
+ 			blacks += y <= 22;
+ 			whites += y >= 229;
+ 			sum += y;
+@@ -39,11 +48,39 @@
+ 			diff += m_abs(y-tile[3]) + m_abs(y-tile[3*OW]);
+ 			n++;
+ 		}
+-	if (sum < 33*n || sum > 222*n || 4*blacks > 3*n || 4*whites > 3*n)
++	g->dark = sum < 33*n;
++	if (g->dark || sum > 222*n || 4*blacks > 3*n || 4*whites > 3*n)
+ 		return 0;
+ 	if ((u64)sq*n < (u64)sum*sum + (u64)20*n*n || diff < 2*n)
+ 		return 0;
+ 	return (sum+n/2)/n;
++}
++
++/* Revalidate only a previously measured peak at an unmoved lens. A new
++ * object, unstable light or unfamiliar texture goes through the full scan.
++ * Cell deltas are sums over 16 pixels. These are trial thresholds. */
++static bool same_view(const struct focus_gate *g, const struct photo_report *r)
++{
++	unsigned int i, delta=0;
++
++	if (r->exp != g->saved_exp || r->gain != g->saved_gain ||
++	    r8af.lens != g->keep || !r8af.measured)
++		return false;
++	for (i=0; i<AF_CELLS; i++) {
++		unsigned int d = m_abs((int)g->cells[i] - (int)g->saved[i]);
++
++		if (d > 6*16)
++			return false;
++		delta += d;
++	}
++	return delta <= 2*16*AF_CELLS;
++}
++
++static bool same_peak(unsigned int end)
++{
++	u64 score = r8_median(end);
++
++	return 100*score >= 92*r8af.measured && 100*score <= 108*r8af.measured;
+ }
+ 
+ static void next_scan(unsigned int frame)
+@@ -79,13 +116,37 @@
+ 	if (g->locked) {
+ 		bool weaker = frame>2 && 100*r8_median(frame) < 55*r8af.measured;
+ 
++		g->dark_frames = g->dark ? g->dark_frames+1 : 0;
+ 		g->faded = (!y || weaker) ? g->faded+1 : 0;
+ 		if (g->faded >= 12) {
+ 			g->locked=false;
+ 			r8af.ok=false;
++			/* At most one retry per full lock. Never reuse a weak
++			 * peak, a clipped scene, or a long-expired reference. */
++			if (g->dark_frames==12 && g->can_retry)
++				g->retry_at=frame;
++			g->can_retry=false;
++			g->similar=0;
+ 			r->flags |= AF_LOST;
+ 			g->dropped++;
+ 			g->good=0;
++		}
++	}
++	if (g->retry_at) {
++		if (frame-g->retry_at > (fast ? 90u : 45u)) {
++			g->retry_at=0;
++		} else {
++			g->similar = stable && same_view(g,r) ? g->similar+1 : 0;
++			if (g->good>=6) {
++				g->retry_at=0;
++				if (g->similar>=6 && same_peak(frame-3) && same_peak(frame)) {
++					/* No new scan or actuator command. Restore only
++					 * AF_LOCKED. Preserve the original scan receipt. */
++					r8af.ok=true;
++					g->locked=true;
++					g->good=g->faded=g->dark_frames=0;
++				}
++			}
+ 		}
+ 	}
+ 	if (!g->scanning && !g->locked && g->good>=6 && frame>=g->next &&
+@@ -120,10 +181,18 @@
+ 				g->scanning=false;
+ 				g->locked=r8af.ok;
+ 				g->good=0;
+-				g->next=frame+(g->locked ? 60 : (g->attempts >= 4 ? 600 : 105));
++				/* Keep total attempts for telemetry. Aborted scans
++				 * do not count as completed failures. */
++				g->failures = g->locked ? 0 : g->failures+1;
++				g->next=frame+(g->locked ? 60 : (g->failures >= 4 ? 600 : 105));
+ 				r->flags |= AF_DECIDED;
+ 				if (g->locked) {
+ 					g->keep=r8af.lens;
++					g->dark_frames=0;
++					g->can_retry=true;
++					g->saved_exp=r->exp;
++					g->saved_gain=r->gain;
++					memcpy(g->saved,g->cells,sizeof(g->saved));
+ 					g->locks++;
+ 				} else if (r8af.lens!=g->keep) {
+ 					rc=r8_lens(path,g->keep,frame);

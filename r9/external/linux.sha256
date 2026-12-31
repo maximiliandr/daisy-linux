@@ -1,0 +1,6 @@
+d28a0b08530c880fad12e2eb01fc0677c1742cb58505d26bae4c5193a44f7460  drivers/iio/industrialio-configfs.c
+df610ffd791bad17a91713ca43705018029f2f7d75bf9c62ef916f3585f1877a  drivers/iio/industrialio-sw-trigger.c
+95593d330e2506197533a96ef2bcbb1bc710ee44d281d39fbc02d01d13398b8e  drivers/iio/trigger/iio-trig-hrtimer.c
+8506f621ceb2461718cd2f23610b6f6317457dfe848483cf0604cea1894529c1  drivers/input/misc/pmi8998-haptics.c
+3dd695c05b5188f6a8ecb027604a0b5334e7e9832b55923bf3eaf5496dcd28c4  sound/soc/qcom/apq8016_sbc.c
+a69121bf90a986c976545737e7b452eb194cd4f18fd74fc2cdc03984ae1eba5f  sound/soc/qcom/qdsp6/q6adm.c

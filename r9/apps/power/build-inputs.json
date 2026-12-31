@@ -1,0 +1,13 @@
+{
+ "gnome-settings-daemon-50.1-r0.apk": "45b47e67d2f401a096fcb17858d821a70961b669a7bafe27c02380df6609fc12",
+ "libcanberra-0.30-r12.apk": "62f9885f6905ed3521de50be4c8daab2acb743874f210116d34c4f757e907fae",
+ "libcanberra-dev-0.30-r12.apk": "8f2a6fdeddcf825ef800f4939a61f9e163334d5371b9b95cdbb5e8e1572794c5",
+ "libgnome-desktop-4-44.5-r0.apk": "ec7e72f829426a84d867b3e27051e68aff49a37cce50f6ac928e707d02911db4",
+ "libnotify-0.8.8-r0.apk": "cd92dcd284a4ce383ec29efb3b1195cbc88b7247c341d4cf54162b39741624e7",
+ "libnotify-dev-0.8.8-r0.apk": "340525f2ec154f956cc2ffba7b9a7517efe2f246f7264a25587d81de6ff33e85",
+ "upower-1.91.0-r2.apk": "192553ba5f4faa51934b2c7e5efaa09c32b6a5013aa51c8cad3fcbfc2ee9f372",
+ "upower-dev-1.91.0-r2.apk": "d1bf8c49fcb3785727b7e21798fc981390c26d19987c64a7a75839d05d44195e",
+ "gnome-settings-daemon-50.1.tar.xz": "dd2c9730914f0ececa0229dd8a8c2940a57ddeb0802434558d4b164d79cfe05c",
+ "zig.exe": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+ "rearm-on-resume.patch": "1f78d0e50fc4f1bfa0906aabf5ea63213f476f07e42dcc0e299a47975bbf1b8d"
+}

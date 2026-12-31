@@ -1,0 +1,19 @@
+arm64: cpuidle: retain the msm8953 forced-domain path on Linux 7.3.11
+
+Keep Qualcomm's opt-out after topology setup. Leave the stable fix
+which only enables OSI when supported in the ordinary path.
+
+diff --git a/drivers/cpuidle/cpuidle-psci-domain.c b/drivers/cpuidle/cpuidle-psci-domain.c
+--- a/drivers/cpuidle/cpuidle-psci-domain.c
++++ b/drivers/cpuidle/cpuidle-psci-domain.c
+@@ -160,6 +160,10 @@ static int psci_cpuidle_domain_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto remove_pd;
+ 
++	/* Firmware handles coordination on platforms that force these domains. */
++	if (of_property_read_bool(np, "force-psci-domains"))
++		return 0;
++
+ 	if (use_osi) {
+ 		/* let's try to enable OSI. */
+ 		ret = psci_set_osi_mode(true);

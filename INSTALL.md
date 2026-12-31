@@ -1,6 +1,6 @@
-# Install Daisy Linux r8 on a Xiaomi Mi A2 Lite
+# Install Daisy Linux R9 on a Xiaomi Mi A2 Lite
 
-This is a clean install to internal storage. **Installing r8 erases the files, accounts and settings in `userdata`. Unlocking a factory phone also erases Android user data.** Copy anything you want to keep to another device and check that you can open it there before you begin.
+This is a clean install to internal storage. **Installing R9 erases the files, accounts and settings in `userdata`. Unlocking a factory phone also erases Android user data.** Copy anything you want to keep to another device and check that you can open it there before you begin.
 
 | What is on the phone now? | Which instructions apply? |
 | --- | --- |
@@ -8,6 +8,10 @@ This is a clean install to internal storage. **Installing r8 erases the files, a
 | Factory Android, locked or already unlocked | [Start with factory Android](#start-with-factory-android). This route combines the Daisy unlock procedure with upstream lk2nd instructions. An end-to-end install from factory Android and a return to stock still need a handset test. |
 
 You can run the commands for either route on Windows or Linux with Android SDK Platform-Tools. The reference handset was a 4 GB / 64 GB Daisy with slot A active. If the active slot is B, the handset has 32 GB of storage or the partitions differ from the values below, stop before unlocking or writing. Those configurations have not been verified. [Handset test results](VERIFICATION.md)
+
+The reference installation used Xiaomi OEM fastboot, an existing 36 MiB lk2nd development build with logs, and a 64 MiB sparse transfer limit. Only `userdata` was written. The separate release loader has the same SHA-256 as the R8 release loader. Never replace a known compatible development loader just to silence its logs.
+
+Use stable power, a charged phone and a reliable USB data connection. Keep the image on the internal drive of the host. Never disconnect during a write. Large chunks can take longer to acknowledge than others.
 
 ## Prepare the files on the PC
 
@@ -17,14 +21,14 @@ Download these files from **Assets** into a new private working directory and op
 
 | Download | Purpose |
 | --- | --- |
-| `daisy-phosh-7.3.9-r8-rootfs1.sparse.img` and its `.sha256` | Ready for fastboot on either OS. This is the Android sparse image used in the handset test. The separate `.img.gz` download contains the compressed raw disk image. |
+| `daisy-phosh-7.3.11-r9-rc6.sparse.img` and its `.sha256` | Ready for fastboot on either OS. This is the Android sparse image used in the handset test. The separate `.img.gz` download contains the compressed raw disk image. |
 | `lk2nd-daisy-36m.img` and its `.sha256` | The second-stage loader with the 36 MiB kernel layout needed by this build. Stock lk2nd 22.0 places the device tree inside the new kernel’s RAM range. |
 
 **Windows PowerShell** — verify both downloads.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-foreach ($file in 'daisy-phosh-7.3.9-r8-rootfs1.sparse.img', 'lk2nd-daisy-36m.img') {
+foreach ($file in 'daisy-phosh-7.3.11-r9-rc6.sparse.img', 'lk2nd-daisy-36m.img') {
     $expected = ((Get-Content -LiteralPath "$file.sha256" -TotalCount 1) -split '\s+')[0]
     if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) {
         throw "SHA-256 mismatch for $file"
@@ -36,11 +40,11 @@ foreach ($file in 'daisy-phosh-7.3.9-r8-rootfs1.sparse.img', 'lk2nd-daisy-36m.im
 **Linux** — verify the same files.
 
 ```sh
-sha256sum -c daisy-phosh-7.3.9-r8-rootfs1.sparse.img.sha256
+sha256sum -c daisy-phosh-7.3.11-r9-rc6.sparse.img.sha256
 sha256sum -c lk2nd-daisy-36m.img.sha256
 ```
 
-Continue when both files report `OK`. The loader is 348,176 bytes and the sparse image is 2,130,086,320 bytes.
+Continue when both files report `OK`. The loader is 348,176 bytes and the sparse image is 2,032,332,496 bytes.
 
 ## Identify the phone in Xiaomi fastboot
 
@@ -54,15 +58,17 @@ fastboot -s "$SERIAL" getvar current-slot
 fastboot -s "$SERIAL" getvar partition-size:boot_a
 fastboot -s "$SERIAL" getvar partition-size:userdata
 fastboot -s "$SERIAL" getvar unlocked
+fastboot -s "$SERIAL" getvar battery-soc-ok
+fastboot -s "$SERIAL" getvar max-download-size
 ```
 
-The reference returned `daisy`, slot `a`, a 64 MiB `boot_a` (`0x4000000`) and `userdata` of `0xcc37fbe00` bytes. A locked Android phone may report `unlocked: no` at this stage. An unexpected or unreadable value is a reason to stop before any write. Follow the branch for your phone next.
+Check for `battery-soc-ok: yes` and a download limit of at least 67,108,864 bytes. The reference returned `daisy`, slot `a`, a 64 MiB `boot_a` (`0x4000000`) and `userdata` of `0xcc37fbe00` bytes. A locked Android phone may report `unlocked: no` at this stage. An unexpected or unreadable value is a reason to stop before any write. Follow the branch for your phone next.
 
 ## Start with an existing lk2nd
 
 1. [Prepare the files on the PC](#prepare-the-files-on-the-pc), [identify the phone in Xiaomi fastboot](#identify-the-phone-in-xiaomi-fastboot) and confirm `unlocked: yes`. [Save the current partitions](#save-the-current-partitions) before replacing the installed system.
 2. [Check the installed loader](#check-the-installed-loader) using the verified backup of this phone’s slot A. Two loaders can both say `22.0` and still have different kernel layouts.
-3. [Write the system image](#write-r8-to-internal-storage). If the loader matched, run `fastboot -s "$SERIAL" reboot` and [check the first boot](#check-the-first-boot). This route writes only `userdata`.
+3. [Write the system image](#write-r9-to-internal-storage). If the loader matched, run `fastboot -s "$SERIAL" reboot` and [check the first boot](#check-the-first-boot). This route writes only `userdata`.
 4. If the loader differed, [boot once from RAM](#boot-once-from-ram). After a successful login, [update the existing lk2nd](#update-an-existing-lk2nd) so the next boot uses the compatible loader.
 
 ## Start with factory Android
@@ -70,8 +76,8 @@ The reference returned `daisy`, slot `a`, a 64 MiB `boot_a` (`0x4000000`) and `u
 1. In Android, export personal files and app-specific backups while you can still unlock the screen. Keep a matching factory fastboot firmware package for the **Mi A2 Lite (daisy)** and record the installed Android build. Encrypted data from before a bootloader unlock cannot be recovered by the steps below.
 2. [Prepare the release files](#prepare-the-files-on-the-pc) and [check the device in Xiaomi fastboot](#identify-the-phone-in-xiaomi-fastboot). If it already reports `unlocked: yes`, skip to step 4.
 3. For a locked Daisy, return to Android, enable Developer options by tapping **Build number** seven times, then turn on **OEM unlocking**. Return to Xiaomi fastboot. **The following command authorizes a factory reset**. Run `fastboot -s "$SERIAL" oem unlock` only after verifying your personal backup. Follow any confirmation prompt on the phone, allow the reset to finish, then re-enter Xiaomi fastboot and confirm `unlocked: yes` and slot `a`. If unlocking is unavailable or refused, stop here. [Daisy-specific unlock procedure](https://github.com/pawelik001/daisy_xda_megathread/blob/master/README.md) · [Android unlock and data reset](https://source.android.com/docs/core/architecture/bootloader/locking_unlocking)
-4. [Save the current partitions](#save-the-current-partitions), including the **original Android boot image**. [Write r8 to internal storage](#write-r8-to-internal-storage), then [boot once from RAM](#boot-once-from-ram). Android's boot slot is still intact at this checkpoint, but its user data has already been replaced.
-5. Only after reaching the r8 desktop from internal storage, return to Xiaomi fastboot and recheck the device, unlock status and slot A. For a **first install over a confirmed factory Android boot slot**, the upstream method writes the second-stage loader to the active boot partition. On the slot A layout covered here, run `fastboot -s "$SERIAL" flash boot_a lk2nd-daisy-36m.img`. Wait for success, then run `fastboot -s "$SERIAL" reboot`. Verify that r8 starts again without a RAM boot command. Keep the saved Android slot for recovery. [Upstream loader installation](https://github.com/msm8916-mainline/lk2nd/blob/22.0/README.md#installation) · [Nura's Daisy bootloader notes](https://nura.eco/edge/2024/01/03/xiaomi-daisy-touchscreen/)
+4. [Save the current partitions](#save-the-current-partitions), including the **original Android boot image**. [Write R9 to internal storage](#write-r9-to-internal-storage), then [boot once from RAM](#boot-once-from-ram). Android's boot slot is still intact at this checkpoint, but its user data has already been replaced.
+5. Only after reaching the R9 desktop from internal storage, return to Xiaomi fastboot and recheck the device, unlock status and slot A. For a **first install over a confirmed factory Android boot slot**, the upstream method writes the second-stage loader to the active boot partition. On the slot A layout covered here, run `fastboot -s "$SERIAL" flash boot_a lk2nd-daisy-36m.img`. Wait for success, then run `fastboot -s "$SERIAL" reboot`. Verify that R9 starts again without a RAM boot command. Keep the saved Android slot for recovery. [Upstream loader installation](https://github.com/msm8916-mainline/lk2nd/blob/22.0/README.md#installation) · [Nura's Daisy bootloader notes](https://nura.eco/edge/2024/01/03/xiaomi-daisy-touchscreen/)
 
 ## Save the current partitions
 
@@ -154,19 +160,19 @@ cmp -n 348176 boot_a.before.img lk2nd-daisy-36m.img
 
 Exit status 0 means the loader matches, 1 means it differs, and a higher value means an error. Continue with the matching branch under [Start with an existing lk2nd](#start-with-an-existing-lk2nd).
 
-## Write r8 to internal storage
+## Write R9 to internal storage
 
-**This is the step that overwrites `userdata` for both routes.** From Xiaomi fastboot on the verified unlocked handset, run the following command and wait for every chunk to succeed. The reference installation wrote 33 chunks. On failure, stay in fastboot and keep the original boot slot intact.
+**This is the step that overwrites `userdata` for both routes.** From Xiaomi fastboot on the verified unlocked handset, run the following command and wait for every chunk to succeed. The reference installation wrote 31 chunks using the 64 MiB transfer limit below. On failure, stay in fastboot and keep the original boot slot intact.
 
 ```text
-fastboot -s "$SERIAL" -S 64M flash userdata daisy-phosh-7.3.9-r8-rootfs1.sparse.img
+fastboot -s "$SERIAL" -S 64M flash userdata daisy-phosh-7.3.11-r9-rc6.sparse.img
 ```
 
 Continue with the reboot or RAM-boot step in the branch you chose.
 
 ## Boot once from RAM
 
-From Xiaomi fastboot, run `fastboot -s "$SERIAL" boot lk2nd-daisy-36m.img`. This runs the loader for one boot. Leave the bootable microSD out, choose a PIN on the phone and confirm that the r8 desktop opens. If boot stalls, return to Xiaomi fastboot and use [Recovery](#recovery). Make a permanent change only after a successful RAM boot.
+From Xiaomi fastboot, run `fastboot -s "$SERIAL" boot lk2nd-daisy-36m.img`. This runs the loader for one boot. Leave the bootable microSD out, choose a PIN on the phone and confirm that the R9 desktop opens. If boot stalls, return to Xiaomi fastboot and use [Recovery](#recovery). Make a permanent change only after a successful RAM boot.
 
 ## Update an existing lk2nd
 
@@ -178,7 +184,7 @@ The reference phone had other data after lk2nd in its 64 MiB boot slot. Flashing
 $savedHash = ((Get-Content before.sha256 -TotalCount 1) -split '\s+')[0]
 if ((Get-FileHash boot_a.before.img -Algorithm SHA256).Hash -ne $savedHash) { throw 'Boot backup changed' }
 $loader = [IO.File]::ReadAllBytes((Resolve-Path lk2nd-daisy-36m.img).Path)
-$replacement = Join-Path (Get-Location).Path 'boot_a.r8.img'
+$replacement = Join-Path (Get-Location).Path 'boot_a.r9.img'
 [IO.File]::Copy((Resolve-Path boot_a.before.img).Path, $replacement, $false)
 $stream = [IO.File]::OpenWrite($replacement)
 try { $stream.Write($loader, 0, $loader.Length) } finally { $stream.Dispose() }
@@ -191,23 +197,24 @@ Get-FileHash -LiteralPath $replacement -Algorithm SHA256
 
 ```sh
 sha256sum -c before.sha256
-cp boot_a.before.img boot_a.r8.img
-dd if=lk2nd-daisy-36m.img of=boot_a.r8.img conv=notrunc status=none
-cmp -n 348176 lk2nd-daisy-36m.img boot_a.r8.img
-cmp -i 348176 boot_a.before.img boot_a.r8.img
-wc -c boot_a.r8.img
-sha256sum boot_a.r8.img
+test ! -e boot_a.r9.img && test ! -L boot_a.r9.img || exit 1
+cp boot_a.before.img boot_a.r9.img || exit 1
+dd if=lk2nd-daisy-36m.img of=boot_a.r9.img conv=notrunc status=none
+cmp -n 348176 lk2nd-daisy-36m.img boot_a.r9.img
+cmp -i 348176 boot_a.before.img boot_a.r9.img
+wc -c boot_a.r9.img
+sha256sum boot_a.r9.img
 ```
 
-Continue only after the new loader prefix and original tail both verify and the file is 67,108,864 bytes. In Xiaomi fastboot recheck the device, unlock status and slot A, then run `fastboot -s "$SERIAL" flash boot_a boot_a.r8.img`. After success, temporarily boot recovery again and compute the SHA-256 of the entire on-device `boot_a`. Compare it with the PC digest printed above. Reboot normally only when they match. On the development phone the full slot readback matched and the saved tail was intact. [Verification](VERIFICATION.md)
+Continue only after the new loader prefix and original tail both verify and the file is 67,108,864 bytes. In Xiaomi fastboot recheck the device, unlock status and slot A, then run `fastboot -s "$SERIAL" flash boot_a boot_a.r9.img`. After success, temporarily boot recovery again and compute the SHA-256 of the entire on-device `boot_a`. Compare it with the PC digest printed above. Reboot normally only when they match. The R8 loader test verified a complete slot readback and the saved tail. The R9-rc6 installation kept the existing compatible logging variant in place. [Verification](VERIFICATION.md)
 
 ## Check the first boot
 
-A clean r8 installation opens the PIN setup screen. Choose the PIN on the phone. A normal reboot after setup should return to the lock screen and accept that PIN. SSH starts disabled. Check pictures and video from both cameras, playback, fingerprint enrollment, accepted and rejected unlocks, and PIN fallback.
+A clean R9 installation opens the PIN setup screen. Choose the PIN on the phone. A normal reboot after setup should return to the lock screen and accept that PIN. SSH starts disabled. Check pictures and video from both cameras, playback, fingerprint enrollment, accepted and rejected unlocks, and PIN fallback.
 
-During normal startup, lk2nd can briefly show the board name and loader version before the Nura splash. The r8 loader omits the optional scrolling framebuffer log, and Linux starts with `quiet splash` and `loglevel=2`. The installation leaves Xiaomi's separate splash partition in place.
+During normal startup, lk2nd can briefly show the board name and loader version before the Nura splash. The separate R9 release loader omits the optional scrolling framebuffer log, and Linux starts with `quiet splash` and `loglevel=2`. The installation leaves Xiaomi's separate splash partition in place.
 
-Open **Console** and run `df -h /`. On the tested 64 GB phone the `Avail` column showed about 44 GiB after first boot and after the next restart. The desktop account is `user`. The maintainer enabled a separate USB administrator, automatic USB login and scrolling bootloader logs on the lab handset after testing the clean image.
+Open **Console** from the app grid. Run `cat /etc/daisy-build` and check for `Daisy Linux R9-rc6`. Run `uname -r` and check for `7.3.11-msm8953-daisy-rc1`. Use `df -h /` to inspect the expanded root filesystem. Switch to Settings, return to Console and check that existing text is still readable and the cursor responds to typing. The desktop account is `user`.
 
 ## Lock-screen wallpaper
 
@@ -221,6 +228,6 @@ gsettings set org.gnome.desktop.screensaver picture-uri 'file:///usr/share/wallp
 
 If a RAM boot failed, power off and use **Volume Down + Power** to return to Xiaomi fastboot. If only `userdata` was changed, restore it from this phone's original raw backup in a trusted recovery with Data unmounted. If the loader was written too, restore the **entire original** `boot_a.before.img` to slot A. Check both raw partition sizes and SHA-256 against `before.sha256` after restoring and before rebooting.
 
-On 11 November 2026 this handset moved from Android to the stock Nura v26.06 Phosh build using Xiaomi fastboot. The system was written to `userdata` and lk2nd 22.0-r0 to `boot_a`. The owner reached the desktop and used the touchscreen. The later r8 test began with Linux already installed in slot A.
+On 11 November 2026 this handset moved from Android to the stock Nura v26.06 Phosh build using Xiaomi fastboot. The system was written to `userdata` and lk2nd 22.0-r0 to `boot_a`. The owner reached the desktop and used the touchscreen. The later R8 and R9 tests began with a working Linux installation and an existing loader in slot A.
 
-For a factory Android phone, the raw copies restore the state **at backup time**, which may be after the unlock reset. If a stock reinstall is needed, use the factory package matching this exact Daisy and restore your personal export after Android boots. Keep the bootloader unlocked while custom partitions are installed. The project verified the original boot backup and the full upgraded slot readback on its Linux handset. A complete stock Android restore has not been tested.
+For a factory Android phone, the raw copies restore the state **at backup time**, which may be after the unlock reset. If a stock reinstall is needed, use the factory package matching this exact Daisy and restore your personal export after Android boots. Keep the bootloader unlocked while custom partitions are installed. The earlier loader test verified the original boot backup and a full upgraded slot readback. A complete stock Android restore has not been tested.

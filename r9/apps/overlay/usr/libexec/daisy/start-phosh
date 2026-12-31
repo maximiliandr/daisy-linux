@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Keep the packaged shell intact. A different distro build wins after an update.
+set -u
+PATH_CHECK=$(command -v sha256sum 2>/dev/null || true)
+base=/usr/libexec/phosh
+local_shell=/usr/libexec/daisy/phosh
+if [ -x "$local_shell" ] && [ -n "$PATH_CHECK" ] &&
+   [ "$(sha256sum "$base" 2>/dev/null)" = "67f339ca6d62a19dacc35bf857570ef2c438e10210f8b2144ca6d4de2bbf36db  $base" ] &&
+   [ "$(sha256sum "$local_shell" 2>/dev/null)" = "69b3789f6d194931338fe50cb8d57810d401994982e786b680d6eccb8d891836  $local_shell" ] &&
+   "$local_shell" --version >/dev/null 2>&1; then
+    exec "$local_shell" "$@"
+fi
+exec "$base" "$@"

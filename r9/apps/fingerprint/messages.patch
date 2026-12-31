@@ -1,0 +1,55 @@
+--- a/system/files/usr/local/lib/daisy-map-plus/app.py
++++ b/system/files/usr/local/lib/daisy-map-plus/app.py
+@@ -34,6 +34,8 @@
+              sensor=_tr('Could not read fingerprint.'), active=_tr('Switch profiles or turn off unlock first.'),
+              incomplete=_tr('Unlock requires 30 samples.'), stale=_tr('The record changed. Reopen it.'),
+              unavailable=_tr('Service unavailable. Reopen the app.'), service=_tr('The unlock service did not confirm the change.'))
++ERROR.update(desktop=_tr('Could not verify the desktop session. Close and reopen Fingerprint.'),
++             activation=_tr('Finger matched. All 30 scans are saved. Unlock could not be enabled. Tap Check again.'))
+ ERROR.update(name=_tr('Enter a name of up to 40 characters.'),full=_tr('All ten slots are in use.'),
+              miss=_tr('Fingerprint not recognized. Try again in your usual position.'),
+              quality=_tr('The scan was unclear. Try again.'))
+@@ -346,6 +348,9 @@
+                 return False
+             self.message(CUE['wait'])
+             def result(reply):
++                # Only the finish request can turn service into a retry here.
++                if final_touch and reply.get('error') == 'service':
++                    return self.pause_enrollment(ERROR['activation'])
+                 if 'error' in reply: return self.failure(reply)
+                 if final_touch:
+                     if reply['matched']:
+--- a/system/files/usr/local/lib/daisy-map-plus/worker.py
++++ b/system/files/usr/local/lib/daisy-map-plus/worker.py
+@@ -279,7 +279,7 @@
+             serve(client)
+         except Exception as exc:
+             known = ('busy','locked','closed','stale','active','partial','blur','duplicate','unstable',
+-                     'timeout','sensor','denied','incomplete','service','request','name','full')
++                     'timeout','sensor','denied','incomplete','service','desktop','request','name','full')
+             try:
+                 client.sendall(json.dumps({'error':str(exc) if str(exc) in known else 'unavailable'}).encode())
+             except OSError:
+--- a/system/files/usr/local/lib/daisy-map-plus/release_runtime.py
++++ b/system/files/usr/local/lib/daisy-map-plus/release_runtime.py
+@@ -82,7 +82,7 @@
+                 matches.append((pid, process_start(pid,local.uid)))
+         except (FileNotFoundError, ProcessLookupError, PermissionError):
+             continue
+-    require(len(matches)==1,'locked')
++    require(len(matches)==1,'desktop')
+     pid,start = matches[0]
+     desk.verify(local,locked=False)
+     return dict(session=local.sid, stamp=local.stamp, pid=pid,start=start,boot=(LIVE/'boot').read_text().strip())
+--- a/po/ru.po
++++ b/po/ru.po
+@@ -1008,3 +1008,9 @@
+ 
+ msgid "● Recording  "
+ msgstr "● Запись  "
++
++msgid "Could not verify the desktop session. Close and reopen Fingerprint."
++msgstr "Не удалось подтвердить сеанс. Закройте и снова откройте «Отпечаток»."
++
++msgid "Finger matched. All 30 scans are saved. Unlock could not be enabled. Tap Check again."
++msgstr "Палец распознан. Все 30 снимков сохранены. Включить вход не удалось. Нажмите «Повторить проверку»."

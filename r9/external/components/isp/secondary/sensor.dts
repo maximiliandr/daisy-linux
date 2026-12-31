@@ -1,0 +1,44 @@
+/dts-v1/;
+/plugin/;
+/* Only the r8 DT whose phandles are checked in isp_backend.py. Fragment paths
+   target existing nodes and create children only. No modification of
+   properties on existing devices, no CAMSS unbind, no flash. */
+/ {
+    fragment@0 {
+        target-path = "/soc@0/pinctrl@1000000";
+        __overlay__ {
+            aux_run: daisy-aux-mclk2-state {
+                pins = "gpio28";
+                function = "cam_mclk";
+                drive-strength = <2>;
+                bias-disable;
+            };
+            aux_idle: daisy-aux-mclk2-idle-state {
+                pins = "gpio28";
+                function = "gpio";
+                drive-strength = <2>;
+                bias-pull-down;
+                input-enable;
+            };
+        };
+    };
+    fragment@1 {
+        target-path = "/soc@0/cci@1b0c000/i2c-bus@1";
+        __overlay__ {
+            daisy-aux@2d {
+                compatible = "daisy,r8-aux";
+                reg = <0x2d>;
+                status = "okay";
+                clocks = <2 109>;
+                clock-names = "xclk";
+                pinctrl-names = "default", "sleep";
+                pinctrl-0 = <&aux_run>;
+                pinctrl-1 = <&aux_idle>;
+                reset-gpios = <56 41 1>;
+                avdd-supply = <90>;
+                dvdd-supply = <222>;
+                dovdd-supply = <69>;
+            };
+        };
+    };
+};

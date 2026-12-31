@@ -1,0 +1,38 @@
+Subject: wifi: wcn36xx: respect an HT20 station channel in BSS and STA setup
+
+An AP can advertise support for 20/40 MHz while operating on 20 MHz.
+Passing its capability as the TX width in CONFIG_BSS and CONFIG_STA
+disagrees with the actual channel and the extension channel field.
+On a Mi A2 Lite the reported TX rate stuck at HT40 MCS3 in that case.
+
+Clear the width bit for a station on an HT20 channel. Leave AP mode,
+HT40 and other channel widths alone.
+---
+ drivers/net/wireless/ath/wcn36xx/smd.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/wcn36xx/smd.c b/drivers/net/wireless/ath/wcn36xx/smd.c
+--- a/drivers/net/wireless/ath/wcn36xx/smd.c
++++ b/drivers/net/wireless/ath/wcn36xx/smd.c
+@@ -410,6 +410,10 @@
+ 		sta_params->max_sp_len = sta->max_sp;
+ 		sta_params->aid = sta_priv->aid;
+ 		wcn36xx_smd_set_sta_ht_params(sta, sta_params);
++		/* A 20/40-capable AP can operate on an HT20 channel. */
++		if (vif->type == NL80211_IFTYPE_STATION &&
++		    wcn->hw->conf.chandef.width == NL80211_CHAN_WIDTH_20)
++			sta_params->tx_channel_width_set = 0;
+ 		memcpy(&sta_params->supported_rates, &sta_priv->supported_rates,
+ 			sizeof(struct wcn36xx_hal_supported_rates));
+ 	} else {
+@@ -1574,7 +1578,10 @@
+ 	bss->dtim_period = vif_priv->dtim_period;
+ 
+ 	wcn36xx_smd_set_bss_ht_params(vif, sta, bss);
++	if (sta && vif->type == NL80211_IFTYPE_STATION &&
++	    wcn->hw->conf.chandef.width == NL80211_CHAN_WIDTH_20)
++		bss->tx_channel_width_set = 0;
+ 
+ 	bss->oper_channel = WCN36XX_HW_CHANNEL(wcn);
+ 
+ 	if (conf_is_ht40_minus(&wcn->hw->conf))

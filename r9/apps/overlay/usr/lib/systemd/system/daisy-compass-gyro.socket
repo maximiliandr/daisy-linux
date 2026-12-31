@@ -1,0 +1,14 @@
+# Daisy Compass R9 motion v1
+[Unit]
+Description=Daisy Compass private motion stream
+
+[Socket]
+ListenStream=/run/daisy-compass-gyro.sock
+SocketUser=user
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

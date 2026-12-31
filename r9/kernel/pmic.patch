@@ -1,0 +1,31 @@
+diff --git a/drivers/power/supply/qcom-smbchg.c b/drivers/power/supply/qcom-smbchg.c
+--- a/drivers/power/supply/qcom-smbchg.c
++++ b/drivers/power/supply/qcom-smbchg.c
+@@ -1115,15 +1115,14 @@ static irqreturn_t smbchg_handle_aicl_done(int irq, void *data)
+ {
+ 	struct smbchg_chip *chip = data;
+ 	int ilim;
+-	int ret;
+ 
+ 	dev_dbg(chip->dev, "AICL done");
+ 
+ 	ilim = smbchg_usb_get_ilim(chip);
+ 	if (ilim < 0)
+ 		dev_warn(chip->dev, "Failed to read AICL result: %pe\n",
+-			 ERR_PTR(ret));
++			 ERR_PTR(ilim));
+ 	else
+ 		dev_dbg(chip->dev, "AICL result: %uuA", ilim);
+ 
+ 	power_supply_changed(chip->usb_psy);
+diff --git a/drivers/soc/qcom/pmic-sec-write.c b/drivers/soc/qcom/pmic-sec-write.c
+--- a/drivers/soc/qcom/pmic-sec-write.c
++++ b/drivers/soc/qcom/pmic-sec-write.c
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/regmap.h>
+ #include <linux/spinlock.h>
++#include <soc/qcom/pmic-sec-write.h>
+ 
+ #define SEC_ACCESS_ADDR		0x00d0
+ #define SEC_ACCESS_VALUE	0x00a5

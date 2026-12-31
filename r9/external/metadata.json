@@ -1,0 +1,87 @@
+{
+  "baseline.ko": {
+    "depends": [
+      "mc",
+      "v4l2-async",
+      "v4l2-cci",
+      "v4l2-fwnode",
+      "videodev"
+    ],
+    "name": "daisy_imx486_capture"
+  },
+  "daisy_camera_vfe.ko": {
+    "depends": [
+      "mc",
+      "videodev"
+    ],
+    "name": "daisy_camera_vfe"
+  },
+  "daisy_depth.ko": {
+    "depends": [
+      "mc",
+      "videodev"
+    ],
+    "name": "daisy_depth"
+  },
+  "daisy_goodix_contact.ko": {
+    "depends": [],
+    "name": "daisy_goodix_contact"
+  },
+  "daisy_goodix_live.ko": {
+    "depends": [],
+    "name": "daisy_goodix_live"
+  },
+  "daisy_lamp.ko": {
+    "depends": [],
+    "name": "daisy_lamp"
+  },
+  "dual-link-profile.ko": {
+    "depends": [],
+    "name": "daisy_imx486_link_profile"
+  },
+  "dual-mode.ko": {
+    "depends": [
+      "mc",
+      "v4l2-async",
+      "v4l2-cci",
+      "v4l2-fwnode",
+      "videodev"
+    ],
+    "name": "daisy_imx486_capture"
+  },
+  "iio-trig-hrtimer.ko": {
+    "depends": [
+      "industrialio-sw-trigger"
+    ],
+    "name": "iio_trig_hrtimer"
+  },
+  "industrialio-configfs.ko": {
+    "depends": [],
+    "name": "industrialio_configfs"
+  },
+  "industrialio-sw-trigger.ko": {
+    "depends": [
+      "industrialio-configfs"
+    ],
+    "name": "industrialio_sw_trigger"
+  },
+  "pmi8998-haptics.ko": {
+    "depends": [],
+    "name": "pmi8998_haptics"
+  },
+  "q6adm.ko": {
+    "depends": [
+      "apr",
+      "q6afe",
+      "q6core",
+      "snd-q6dsp-common"
+    ],
+    "name": "q6adm"
+  },
+  "snd-soc-apq8016-sbc.ko": {
+    "depends": [
+      "snd-soc-qcom-common"
+    ],
+    "name": "snd_soc_apq8016_sbc"
+  }
+}

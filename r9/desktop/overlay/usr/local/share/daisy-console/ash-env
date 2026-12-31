@@ -1,0 +1,3 @@
+# Sourced by interactive ash in GNOME Console.
+export GSK_RENDERER="${DAISY_SHELL_RENDERER:-opengl}"
+unset DAISY_SHELL_RENDERER ENV

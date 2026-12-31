@@ -1,0 +1,74 @@
+Subject: wifi: wcn36xx: invalidate pre-existing RX aggregation after STA setup
+
+On a Mi A2 Lite an AP can open an RX agreement before pairwise key
+installation reconfigures the station. A per-station mask lets mac80211
+end only the affected agreements, without changing the association,
+key programming, transmit state or power policy. The stop runs on the
+wiphy work queue. Track the RX starts that we report to mac80211.
+
+Based on the approach proposed by Odd Anders Hapnes for wcn36xx.
+Link: https://lore.kernel.org/linux-wireless/20261218120325.6601-1-oddi1985@gmail.com/
+---
+ drivers/net/wireless/ath/wcn36xx/main.c    | 13 +++++++++++++
+ drivers/net/wireless/ath/wcn36xx/wcn36xx.h |  2 ++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/wcn36xx/main.c b/drivers/net/wireless/ath/wcn36xx/main.c
+--- a/drivers/net/wireless/ath/wcn36xx/main.c
++++ b/drivers/net/wireless/ath/wcn36xx/main.c
+@@ -572,6 +572,16 @@
+ 				key_conf->keylen,
+ 				key,
+ 				get_sta_index(vif, sta_priv));
++
++			/*
++			 * The AP can start aggregation before the second
++			 * BSS/STA setup. Ask mac80211 to retire those RX
++			 * agreements after programming the pairwise key.
++			 */
++			if (vif->type == NL80211_IFTYPE_STATION &&
++			    sta_priv->rx_ba_active)
++				ieee80211_stop_rx_ba_session(vif, sta_priv->rx_ba_active,
++							     sta->addr);
+ 		} else {
+ 			wcn36xx_smd_set_bsskey(wcn,
+ 				vif_priv->encrypt_type,
+@@ -1035,6 +1045,7 @@
+ 	mutex_lock(&wcn->conf_mutex);
+ 
+ 	spin_lock_init(&sta_priv->ampdu_lock);
++	sta_priv->rx_ba_active = 0;
+ 	sta_priv->vif = vif_priv;
+ 	list_add(&sta_priv->list, &vif_priv->sta_list);
+ 
+@@ -1202,9 +1213,11 @@
+ 			goto out;
+ 		}
+ 		wcn36xx_smd_add_ba(wcn, session);
++		sta_priv->rx_ba_active |= BIT(tid);
+ 		break;
+ 	case IEEE80211_AMPDU_RX_STOP:
++		sta_priv->rx_ba_active &= ~BIT(tid);
+ 		wcn36xx_smd_del_ba(wcn, tid, 0, get_sta_index(vif, sta_priv));
+ 		break;
+ 	case IEEE80211_AMPDU_TX_START:
+ 		spin_lock_bh(&sta_priv->ampdu_lock);
+diff --git a/drivers/net/wireless/ath/wcn36xx/wcn36xx.h b/drivers/net/wireless/ath/wcn36xx/wcn36xx.h
+--- a/drivers/net/wireless/ath/wcn36xx/wcn36xx.h
++++ b/drivers/net/wireless/ath/wcn36xx/wcn36xx.h
+@@ -162,6 +162,7 @@
+  * struct wcn36xx_sta - holds STA related fields
+  *
+  * @tid: traffic ID that is used during AMPDU and in TX BD.
++ * @rx_ba_active: RX agreements known to mac80211, protected by conf_mutex.
+  * @sta_index: STA index is returned from HW after config_sta call and is
+  * used in both SMD channel and TX BD.
+  * @dpu_desc_index: DPU descriptor index is returned from HW after config_sta
+@@ -185,6 +186,7 @@
+ 	struct wcn36xx_vif *vif;
+ 	u16 aid;
+ 	u16 tid;
++	u16 rx_ba_active;
+ 	u8 sta_index;
+ 	u8 dpu_desc_index;
+ 	u8 ucast_dpu_sign;

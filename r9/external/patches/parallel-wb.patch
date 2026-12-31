@@ -1,0 +1,28 @@
+diff --git a/components/isp/kernel/visibility.h b/components/isp/kernel/visibility.h
+--- a/components/isp/kernel/visibility.h
++++ b/components/isp/kernel/visibility.h
+@@ -110,4 +110,7 @@
+ 		g->dim++;
+-	stable = y && !(r->flags & (M_EXPOSURE | M_WHITE));
++	/* Gr sharpness and red/blue correction are independent. A white
++	 * adjustment every fourth frame must not starve a six-frame gate.
++	 * Keep the stricter colour check for recognising a previous scene. */
++	stable = y && !(r->flags & M_EXPOSURE);
+ 	g->good = stable ? g->good+1 : 0;
+ 	if (g->locked) {
+@@ -135,3 +138,3 @@
+ 		} else {
+-			g->similar = stable && same_view(g,r) ? g->similar+1 : 0;
++			g->similar = stable && !(r->flags & M_WHITE) && same_view(g,r) ? g->similar+1 : 0;
+ 			if (g->good>=6) {
+diff --git a/components/isp/kernel/meter.h b/components/isp/kernel/meter.h
+--- a/components/isp/kernel/meter.h
++++ b/components/isp/kernel/meter.h
+@@ -147,4 +147,7 @@
+ 	} else if (freeze) {
+ 		r.flags |= M_FROZEN;
++		/* Keep sensor exposure and gain fixed during AF. Allow colour to settle. */
++		if (!frontcam && number>=3 && number%4==3)
++			neutralize(frontcam,s,&r);
+ 	} else if (number>=3 && number%4==3) {
+ 		expose(frontcam,s,&r);

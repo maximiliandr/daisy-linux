@@ -1,0 +1,17 @@
+--- a/plugins/power/gsd-power-manager.c
++++ b/plugins/power/gsd-power-manager.c
+@@ -2914,5 +2914,14 @@
+ static void
+ handle_resume_actions (GsdPowerManager *manager)
+ {
++        /* A network wake completes SLEEP without local input. Phosh
++         * restarts idle watches on resume, but the active watch still
++         * waits for real input. Do not reject the next idle transition
++         * as a duplicate or pretend that a person used the device. */
++        if (manager->current_idle_mode == GSD_POWER_IDLE_MODE_SLEEP) {
++                manager->current_idle_mode = GSD_POWER_IDLE_MODE_NORMAL;
++                g_debug ("Rearmed idle transitions after automatic sleep");
++        }
++
+         /* ensure we turn the panel back on after resume */
+         enable_monitors (manager);

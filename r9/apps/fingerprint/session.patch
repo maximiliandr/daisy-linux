@@ -1,0 +1,49 @@
+--- a/release_runtime.py
++++ b/release_runtime.py
+@@ -5,6 +5,7 @@
+ import os
+ from pathlib import Path
+ import runpy
++import stat
+ import struct
+ import sys
+ import tempfile
+@@ -47,17 +48,36 @@
+     atomic(LIVE/'boot', Path('/proc/sys/kernel/random/boot_id').read_bytes())
+ 
+ 
++def shell_binaries():
++    """Keep the distro fallback and trust the local LED build only by identity."""
++    yield Path('/usr/libexec/phosh').stat()
++    local = Path('/usr/libexec/daisy/phosh')
++    try:
++        with local.open('rb') as stream:
++            info = os.fstat(stream.fileno())
++            if (stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022
++                    and os.path.samestat(info, local.lstat())
++                    and hashlib.sha256(stream.read()).hexdigest() ==
++                    '69b3789f6d194931338fe50cb8d57810d401994982e786b680d6eccb8d891836'):
++                yield info
++    except OSError:
++        return
++
++
+ def session():
+     from desktop import Desktop, process_start
+     from enrollment import require
+     desk = Desktop()
+     local, locked = desk.active()
+     require(not locked and local.uid == 10000 and local.name == 'user','locked')
+-    binary = Path('/usr/libexec/phosh').stat()
++    binaries = tuple(shell_binaries())
+     matches = []
+     for proc in Path('/proc').glob('[0-9]*'):
+         try:
+-            if proc.stat().st_uid == local.uid and os.path.samestat((proc/'exe').stat(), binary):
++            if proc.stat().st_uid != local.uid:
++                continue
++            exe = (proc/'exe').stat()
++            if any(os.path.samestat(exe, binary) for binary in binaries):
+                 pid = int(proc.name)
+                 matches.append((pid, process_start(pid,local.uid)))
+         except (FileNotFoundError, ProcessLookupError, PermissionError):

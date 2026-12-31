@@ -1,0 +1,12 @@
+#!/bin/sh
+# Select Cairo for the GTK terminal. Preserve the session renderer for ash.
+if [ "$1" = "--" ] && [ "$#" -gt 1 ]; then
+    shift
+    exec /usr/bin/env GSK_RENDERER=cairo /usr/bin/kgx -- /usr/bin/env GSK_RENDERER="${GSK_RENDERER:-opengl}" "$@"
+fi
+if [ -z "$ENV" ]; then
+    export ENV=/usr/local/share/daisy-console/ash-env
+    export DAISY_SHELL_RENDERER="${GSK_RENDERER:-opengl}"
+fi
+export GSK_RENDERER=cairo
+exec /usr/bin/kgx "$@"

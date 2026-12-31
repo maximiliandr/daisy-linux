@@ -1,0 +1,463 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-2.0-only
+"""Standalone offline management tool for Xiaomi daisy Nura R9."""
+
+"""Local extraction for one verified factory file. Never fetch firmware."""
+import hashlib
+import struct
+from pathlib import Path
+
+ORIGINAL = '52d4635f4e068b2e3d8c0c33a99ee4d106b4537d2541399d6087123ad5778518'
+PROFILE = 'adf3f2fbd669b722f71a0d514c4fc3a7d170746d5335475d635eca416ce29ae9'
+
+
+def extract(path):
+    """MTP device 4, 48 kHz, app 0x11132. Offsets only valid for ORIGINAL."""
+    p = Path(path)
+    if p.stat().st_size != 345396:
+        raise ValueError('Unexpected handset calibration length')
+    data = p.read_bytes()
+    if hashlib.sha256(data).hexdigest() != ORIGINAL:
+        raise ValueError('Unknown factory calibration. Use the stock profile.')
+
+    def record(module, param, offset, length=4):
+        body = bytes(length) if offset is None else data[offset:offset + length]
+        return struct.pack('<IIHH', module, param, length, 0) + body
+
+    # Order and grouping match the listened-to mode 2. No compressor.
+    packet = b''.join([
+        record(0x10c35, 0x10c36, 264792),      # Q13 gain
+        record(0x10c3d, 0x10c3f, 264800),      # HPF pre-gain
+        record(0x10c3d, 0x10c40, 264808, 76),  # HPF coefficients
+        record(0x10c3d, 0x10c3e, 262360),      # enable HPF
+        record(0x10c06, 0x10c07, None),        # disable MBDRC
+        record(0x10c4a, 0x10c4c, 264968, 76),  # EANS
+        record(0x10c4a, 0x10c4b, 262360),      # enable EANS
+    ])
+    if len(packet) != 256 or hashlib.sha256(packet).hexdigest() != PROFILE:
+        raise ValueError('Unexpected output profile')
+    return packet
+
+
+"""Preserve the existing PulseAudio name used by the r8 camera."""
+import hashlib
+
+BASE_UCM = '59510ded490dd78860761216a6db6a7f0d225af042c6d10132bdcb156eb1bcf8'
+PRIMARY = '''	Include.pmes.File "/codecs/msm8953-wcd/PrimaryMicEnableSeq.conf"
+	Include.pmds.File "/codecs/msm8953-wcd/PrimaryMicDisableSeq.conf"'''
+SECONDARY = '''	Include.smes.File "/codecs/msm8953-wcd/SecondaryMicEnableSeq.conf"
+	Include.smds.File "/codecs/msm8953-wcd/SecondaryMicDisableSeq.conf"'''
+TOP_SEQ = '''	EnableSequence [
+		cset "name='ADC3 Volume' 6"
+		cset "name='ADC2 MUX' INP3"
+		cset "name='CIC1 MUX' AMIC"
+		cset "name='DEC1 MUX' ADC2"
+		cset "name='TX1 Digital Volume' 96"
+	]
+	DisableSequence [
+		cset "name='TX1 Digital Volume' 84"
+		cset "name='DEC1 MUX' ZERO"
+		cset "name='ADC2 MUX' ZERO"
+	]'''
+
+
+def ucm(data, profile):
+    if hashlib.sha256(data).hexdigest() != BASE_UCM:
+        raise ValueError('Unsupported or customized HiFi.conf')
+    if profile == 'stock':
+        return data
+    if profile not in ('top', 'eans'):
+        raise ValueError('Unknown configuration')
+    s = data.decode('utf-8')
+    for old, new in [
+        ('Comment "Primary Microphone"', 'Comment "Built-in microphone (top)"'),
+        ('Comment "Secondary Microphone"', 'Comment "Built-in microphone (bottom)"'),
+        (PRIMARY, TOP_SEQ),
+        (SECONDARY, PRIMARY)
+    ]:
+        if s.count(old) != 1:
+            raise ValueError('Unexpected UCM section')
+        s = s.replace(old, new)
+    return s.encode('utf-8')
+
+
+"""Nura R9 only. Install a local UCM profile and optional kernel overrides."""
+import hashlib
+import os
+import re
+import shutil
+import stat
+import subprocess as sp
+import sys
+import tempfile
+from pathlib import Path as P
+
+KREL = '7.3.11-msm8953-daisy-rc1'
+MODULES = P('/usr/lib/modules') / KREL
+OVERRIDES = P('updates/daisy-mic-r8')
+UCM = P('/usr/share/alsa/ucm2/Xiaomi/daisy/HiFi.conf')
+SAVE = P('/var/lib/daisy-mic-r8/HiFi.conf.orig')
+FW = P('/usr/lib/firmware/daisy-mic-r8/top-eans-v1.bin')
+TABLE = 'etc/acdbdata/MTP/MTP_Handset_cal.acdb'
+TOP_UCM = 'c8db7964ff923fc86d9eaa76089d42fa75297b81172c6422cfdbbde6aeec93e7'
+INITRAMFS = '7c3fcf49954fb1668d660906cbe312148ca928900f7fb62ca88e3c2f64627e66'
+# Pinned R9 modules. Rebuild with the matching kernel output and LLVM 22.1.3.
+DRIVERS = {
+    'q6adm': (
+        P('kernel/sound/soc/qcom/qdsp6/q6adm.ko'),
+        '94d6864c49e3576d88812627c93f9b6ae1b1b778550084637d9ce5df24a908b7',
+        '9199d6b3a2e91cdacfde35598ae6f5d8da5ddf339d5b9f754f684286ff18e10f'),
+    'snd_soc_apq8016_sbc': (
+        P('kernel/sound/soc/qcom/snd-soc-apq8016-sbc.ko'),
+        'a58319268cd4d94645f2b07850d9f5eaa8d44ef517ed13e99ee9471164d2ff67',
+        'f958fb757b35cd62b3f2cd9f7ec63e03f854a7179f403e40884aac233108c1c9')
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def run(*args, limit=15):
+    return sp.check_output([str(a) for a in args], text=True, timeout=limit).strip()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def regular(f):
+    return (f.resolve() == f and f.is_file() and f.stat().st_uid == 0 and
+            not (f.stat().st_mode & 0o022) and f.stat().st_nlink == 1)
+
+
+def check_file(f, hashes):
+    require(regular(f) and digest(f.read_bytes()) in hashes, 'Unexpected file: ' + str(f))
+
+
+def safe_parent(d):
+    require(d.resolve() == d, 'Unexpected link: ' + str(d))
+    while not d.exists():
+        d = d.parent
+    st = d.stat()
+    require(stat.S_ISDIR(st.st_mode) and st.st_uid == 0 and not st.st_mode & 0o022,
+            'Unsafe directory: ' + str(d))
+
+
+def platform_check():
+    require(P('/etc/daisy-release').read_text().strip() == 'Daisy Linux R9', 'Requires Daisy R9')
+    require(os.getuid() == 0 and os.uname().release == KREL, 'Requires Daisy R9 as root')
+    require(P('/proc/device-tree/model').read_bytes().rstrip(b'\x00') == b'Xiaomi Mi A2 Lite'
+            and b'xiaomi,daisy\x00' in P('/proc/device-tree/compatible').read_bytes(), 'Unsupported board')
+    require(P('/lib/modules').resolve() == MODULES.parent and P('/lib/firmware').resolve() == FW.parent.parent,
+            'Unsupported filesystem layout')
+    for d in (UCM.parent, SAVE.parent, MODULES / OVERRIDES, FW.parent):
+        safe_parent(d)
+    for p, old, _ in DRIVERS.values():
+        check_file(MODULES / p, {old})
+    check_file(UCM, {BASE_UCM, TOP_UCM})
+    if SAVE.exists() or SAVE.is_symlink():
+        check_file(SAVE, {BASE_UCM})
+    require(digest(UCM.read_bytes()) == BASE_UCM or SAVE.exists(), 'Missing original profile backup')
+
+
+def original_ucm():
+    data = (SAVE if SAVE.exists() else UCM).read_bytes()
+    require(digest(data) == BASE_UCM, 'Original profile changed')
+    return data
+
+
+def overrides():
+    out = {MODULES / OVERRIDES / p.name: sha for p, _, sha in DRIVERS.values()}
+    out[FW] = PROFILE
+    for f, sha in out.items():
+        if f.exists() or f.is_symlink():
+            check_file(f, {sha})
+    return out
+
+
+def current():
+    files = overrides()
+    present = sum(f.exists() for f in files)
+    top = digest(UCM.read_bytes()) == TOP_UCM
+    if present == 0:
+        return 'top' if top else 'stock'
+    if present == len(files) and top:
+        return 'eans'
+    return 'incomplete'
+
+
+def require_idle():
+    require(int(P('/sys/class/power_supply/qcom-battery/capacity').read_text()) > 30, 'Low battery')
+    pcms = list(P('/proc/asound/card0').glob('pcm*/sub*/status'))
+    require(len(pcms) >= 5 and all(f.read_text().strip() == 'closed' for f in pcms),
+            'Audio busy. Close players and recording apps and allow the card to suspend.')
+
+
+def local_calibration():
+    vroot = P('/run/msm-firmware-loader/mnt')
+    files = [p / TABLE for p in (vroot / 'vendor_a', vroot / 'vendor_b') if (p / TABLE).is_file()]
+    require(len(files) == 1 and files[0].resolve() == files[0], 'Need one mounted Daisy vendor partition')
+    return extract(files[0])
+
+
+def depmap(folder):
+    """Compare all resolved dependencies. Normalize exactly two permitted substitutions."""
+    names = {str(OVERRIDES / p.name): str(p) for p, _, _ in DRIVERS.values()}
+
+    def norm(s):
+        return names.get(s, s)
+
+    table = {}
+    for line in (folder / 'modules.dep').read_text().splitlines():
+        name, deps = line.split(':', 1)
+        key = norm(name)
+        require(key not in table, 'Duplicate definition: ' + key)
+        table[key] = frozenset(norm(x) for x in deps.split())
+    require(all(str(p) in table for p, _, _ in DRIVERS.values()), 'Missing audio drivers in dependency index')
+    return table
+
+
+def verify_resolution(folder, enabled, basedir=None):
+    opts = ['-b', str(basedir)] if basedir else []
+    for name, (p, old, new) in DRIVERS.items():
+        actual = P(run('modinfo', *opts, '-k', KREL, '-n', name))
+        expected = folder / (OVERRIDES / p.name if enabled else p)
+        require(actual.resolve() == expected, 'Unexpected lookup: ' + str(actual))
+        check_file(expected, {new if enabled else old})
+        deps = run('modprobe', *(['-d', basedir] if basedir else []),
+                   '-S', KREL, '--show-depends', '--dry-run', name)
+        require(any(line.startswith('insmod ') and P(line.split()[1]).resolve() == expected
+                    for line in deps.splitlines()), 'Module load path mismatch: ' + name)
+
+
+def reindex(folder, before, enabled, basedir=None):
+    opts = ['-b', str(basedir)] if basedir else []
+    run('depmod', *opts, '-a', KREL, limit=40)
+    after = depmap(folder)
+    delta = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    require(not delta, 'Unrelated dependencies changed: ' + str(delta[:4]))
+    verify_resolution(folder, enabled, basedir)
+
+
+def trial(blobs):
+    require(digest(P('/boot/initramfs').read_bytes()) == INITRAMFS, 'Unexpected initramfs')
+    require(any(x.split()[1:3] == ['/run', 'tmpfs'] for x in P('/proc/mounts').read_text().splitlines()),
+            'No temporary RAM filesystem')
+    require(shutil.disk_usage('/run').free > 180 * 1024**2, 'Not enough memory for validation')
+    for p, _, sha in DRIVERS.values():
+        require(digest(blobs[p.name]) == sha, 'Unverified module ' + p.name)
+    packet = local_calibration()
+    before = depmap(MODULES)
+    with tempfile.TemporaryDirectory(dir='/run', prefix='daisy-r8-validate-') as temp:
+        base = P(temp)
+        folder = base / MODULES.relative_to('/')
+        folder.parent.mkdir(parents=True)
+        (base / 'lib').symlink_to('usr/lib', target_is_directory=True)
+        shutil.copytree(MODULES, folder, symlinks=True)
+        require(not any(p.is_symlink() for p in folder.rglob('*')), 'Cannot simulate a linked module tree')
+        target = folder / OVERRIDES
+        target.mkdir(parents=True, exist_ok=True)
+        for p, _, _ in DRIVERS.values():
+            f = target / p.name
+            f.write_bytes(blobs[p.name])
+            for attr in ('vermagic', 'name', 'depends', 'alias', 'license'):
+                require(run('modinfo', '-F', attr, f) == run('modinfo', '-F', attr, MODULES / p),
+                        'Metadata mismatch: ' + p.name + ' ' + attr)
+        reindex(folder, before, True, base)
+        for p, _, _ in DRIVERS.values():
+            (target / p.name).unlink()
+        reindex(folder, before, False, base)
+    print('RAM trial passed: both overrides selected and restored, dependency graph unchanged:',
+          len(before), 'modules. Calibration matched:', len(packet), 'bytes.', flush=True)
+    return packet
+
+def daisy_audio_state():
+    """Use the ADSP's platform device. Numbering depends on probe order."""
+    platform = P('/sys/devices/platform/soc@0/c200000.remoteproc')
+    tree = P('/sys/firmware/devicetree/base/soc@0/remoteproc@c200000')
+    try:
+        found = [r for r in (platform / 'remoteproc').glob('remoteproc[0-9]*')
+                 if r.name[10:].isdigit() and (r / 'name').read_text().strip() == 'adsp']
+        if len(found) == 1:
+            node = P('/sys/class/remoteproc') / found[0].name
+            if (node.resolve(strict=True) == found[0]
+                    and (node / 'device/of_node').resolve(strict=True) == tree
+                    and (node / 'device').resolve(strict=True) == platform):
+                return (node / 'state').read_text().strip()
+    except (OSError, RuntimeError, UnicodeError):
+        pass
+    return 'unavailable'
+
+
+def status():
+    print('Profile on disk:', current())
+    for name, (p, _, _) in DRIVERS.items():
+        print('Next boot:', run('modinfo', '-n', name))
+        for f in sorted((P('/sys/module') / name / 'parameters').glob('daisy_*')):
+            print(f.name, f.read_text().strip())
+    print('Original profile backup:', SAVE.exists())
+    print('DSP:', daisy_audio_state())
+    print('Battery:', P('/sys/class/power_supply/qcom-battery/capacity').read_text().strip())
+    print('Active PCMs:', sum(p.read_text().strip() != 'closed'
+                              for p in P('/proc/asound/card0').glob('pcm*/sub*/status')))
+
+
+def sync_folder(d):
+    fd = os.open(str(d), os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def save_file(f, data, mode):
+    safe_parent(f.parent)
+    f.parent.mkdir(parents=True, exist_ok=True, mode=0o700 if f == SAVE else 0o755)
+    safe_parent(f.parent)
+    require(not f.is_symlink(), 'Refusing symlink')
+    fd, tmp = tempfile.mkstemp(dir=f.parent, prefix='.daisy-')
+    try:
+        with os.fdopen(fd, 'wb') as handle:
+            handle.write(data)
+            handle.flush()
+            os.fchmod(handle.fileno(), mode)
+            os.fsync(handle.fileno())
+        os.replace(tmp, f)
+        sync_folder(f.parent)
+    finally:
+        if P(tmp).exists():
+            P(tmp).unlink()
+    check_file(f, {digest(data)})
+
+
+def unstage():
+    for f, sha in overrides().items():
+        if f.exists():
+            check_file(f, {sha})
+            f.unlink()
+            sync_folder(f.parent)
+    for d in (MODULES / OVERRIDES, FW.parent):
+        if d.exists() and not any(d.iterdir()):
+            d.rmdir()
+
+
+def select_profile(kind, blobs):
+    require(kind in ('stock', 'top', 'eans'), 'Unknown profile')
+    existing = current()
+    if existing == 'incomplete':
+        require(kind == 'stock', 'Run stock to recover first')
+    original = original_ucm()
+    target = ucm(original, kind)
+    require(digest(target) == (BASE_UCM if kind == 'stock' else TOP_UCM), 'UCM mismatch')
+    if existing == kind:
+        try:
+            verify_resolution(MODULES, kind == 'eans')
+        except (RuntimeError, sp.CalledProcessError):
+            if kind != 'stock':
+                raise
+            # A previous shutdown may have interrupted depmod after removal.
+            reindex(MODULES, depmap(MODULES), False)
+        print('Already selected:', kind)
+        return
+    if kind != 'stock':
+        require_idle()
+    before = depmap(MODULES)
+    stale = False
+    if existing != 'incomplete':
+        try:
+            verify_resolution(MODULES, existing == 'eans')
+        except (RuntimeError, sp.CalledProcessError):
+            if kind != 'stock':
+                raise
+            stale = True
+    needs_modules = stale or kind == 'eans' or existing in ('eans', 'incomplete')
+    if kind == 'eans':
+        packet = trial(blobs)
+    if kind != 'stock':
+        require_idle()
+    if not SAVE.exists():
+        save_file(SAVE, original, 0o600)
+    check_file(SAVE, {BASE_UCM})
+    require(existing == current(), 'Profile changed during validation')
+    previous = UCM.read_bytes()
+    prior = {f: f.read_bytes() for f in overrides() if f.exists()}
+    try:
+        if kind == 'eans':
+            save_file(FW, packet, 0o600)
+            for p, _, _ in DRIVERS.values():
+                save_file(MODULES / OVERRIDES / p.name, blobs[p.name], 0o644)
+        elif needs_modules:
+            unstage()
+        if needs_modules:
+            reindex(MODULES, before, kind == 'eans')
+        if previous != target:
+            save_file(UCM, target, 0o644)
+        require(current() == kind, 'Verification failed')
+        if kind == 'stock' and existing in ('top', 'eans') and shutil.which('amixer'):
+            # r8 can persist mixer gain across reboot. Drop only our known value when idle.
+            ctl = 'name=TX1 Digital Volume'
+            pcms = list(P('/proc/asound/card0').glob('pcm*/sub*/status'))
+            if pcms and all(f.read_text().strip() == 'closed' for f in pcms):
+                try:
+                    if re.search(r': values=96$', run('amixer', '-c', '0', 'cget', ctl), re.M):
+                        run('amixer', '-c', '0', 'cset', ctl, '84')
+                except (OSError, sp.SubprocessError):
+                    print('Mixer unavailable. Check the TX1 gain after reboot.', file=sys.stderr)
+        os.sync()
+    except BaseException:
+        if previous != UCM.read_bytes():
+            check_file(UCM, {TOP_UCM, BASE_UCM})
+            save_file(UCM, previous, 0o644)
+        if needs_modules:
+            unstage()
+            for f, data in prior.items():
+                save_file(f, data, 0o600 if f == FW else 0o644)
+            if existing == 'incomplete' or stale:
+                run('depmod', '-a', KREL, limit=40)
+            else:
+                reindex(MODULES, before, existing == 'eans')
+        os.sync()
+        raise
+    print('Next boot:', kind, '| Backup:', SAVE, '| No running driver unloaded.', flush=True)
+
+
+def main(action, blobs):
+    os.environ.update(LC_ALL='C', PATH='/usr/sbin:/usr/bin:/sbin:/bin')
+    os.umask(0o022)
+    require(action in ('check', 'status', 'eans', 'top', 'stock'), 'Invalid action')
+    platform_check()
+    if action == 'status':
+        return status()
+    if action == 'check':
+        return trial(blobs)
+    import fcntl
+    # Serialize changes across CLI and USB clients without a persistent lock file.
+    fd = os.open(str(UCM.parent), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        platform_check()
+        # Keep disk settings and the current boot distinguishable until restart.
+        # Do not leak calibration data or expose a privileged command service.
+        started = P('/run/daisy-microphone-started-as')
+        if not os.path.lexists(started):
+            previous = current()
+            if previous not in ('stock', 'top', 'eans'):
+                previous = 'unknown'
+            save_file(started, (previous + '\n').encode('ascii'), 0o644)
+        return select_profile(action, blobs)
+    finally:
+        os.close(fd)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2 or sys.argv[1] not in ('check', 'status', 'top', 'eans', 'stock'):
+        raise SystemExit('Usage: select-profile check|status|top|eans|stock')
+    files = {}
+    if sys.argv[1] in ('check', 'eans'):
+        for rel, _, expected in DRIVERS.values():
+            f = P(__file__).resolve().parent / rel.name
+            check_file(f,{expected})
+            files[rel.name] = f.read_bytes()
+    main(sys.argv[1], files)

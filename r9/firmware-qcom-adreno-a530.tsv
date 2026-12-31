@@ -1,0 +1,4 @@
+package	version	commit	license	path	size	sha256
+firmware-qcom-adreno-a530	20260110-r1	-dirty	custom	/usr/lib/firmware/qcom/a530_pfp.fw	16144	7ab3cd917e1f875f6a8387f8bc5efcf11ce9c88542ef2fc3cbda7d4b7b163286
+firmware-qcom-adreno-a530	20260110-r1	-dirty	custom	/usr/lib/firmware/qcom/a530_pm4.fw	19572	6419f35956ec7307af83723fedfba752520bacd8389eda0d0120e185e4cb1d3f
+firmware-qcom-adreno-a530	20260110-r1	-dirty	custom	/usr/lib/firmware/qcom/a530v3_gpmu.fw2	8184	3124b0c8cf84fd6db5cb063b37c51386dc64b5416c4ba2713e12106d9ffa5daf

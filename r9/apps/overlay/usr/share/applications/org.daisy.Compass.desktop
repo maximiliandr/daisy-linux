@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Daisy Compass
+GenericName=Magnetometer
+Comment=Check magnetic north and record two minutes of sensor readings
+Type=Application
+Exec=/usr/bin/python3 -I -B /usr/lib/daisy-compass/compass.py
+Icon=/usr/share/icons/hicolor/scalable/apps/daisy-compass.svg
+StartupWMClass=org.daisy.Compass
+Terminal=false
+Categories=Utility;Science;
+StartupNotify=false
+X-Purism-FormFactor=Mobile;

@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m += daisy_camera_vfe.o
+ccflags-y += -I$(srctree)/drivers/media/platform/qcom/camss

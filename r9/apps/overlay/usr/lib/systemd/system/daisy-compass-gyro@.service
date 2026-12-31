@@ -1,0 +1,41 @@
+# Daisy Compass R9 motion v1
+[Unit]
+Description=Daisy Compass gyro stream for a single local client
+Requires=daisy-compass-gyro-setup.service
+After=daisy-compass-gyro-setup.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/daisy-compass/gyro/gyro_reader.py
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+TimeoutStopSec=3
+CapabilityBoundingSet=
+ProtectKernelModules=yes
+ReadWritePaths=/run/daisy-compass-iio/gyro/buffer/enable \
+    /run/daisy-compass-iio/gyro/trigger/current_trigger \
+    /run/daisy-compass-iio/gyro/buffer/length \
+    /run/daisy-compass-iio/gyro/current_timestamp_clock \
+    /run/daisy-compass-iio/gyro/sampling_frequency \
+    /run/daisy-compass-iio/gyro/scan_elements/in_anglvel_x_en \
+    /run/daisy-compass-iio/gyro/scan_elements/in_anglvel_y_en \
+    /run/daisy-compass-iio/gyro/scan_elements/in_anglvel_z_en \
+    /run/daisy-compass-iio/gyro/scan_elements/in_timestamp_en
+PrivateDevices=yes
+BindReadOnlyPaths=/run/daisy-compass-iio/gyro-node:/dev/daisy-compass-gyro
+DeviceAllow=char-iio r
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+DevicePolicy=closed
+UMask=0077

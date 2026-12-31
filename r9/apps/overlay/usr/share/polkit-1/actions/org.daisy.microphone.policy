@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<policyconfig>
+  <vendor>Daisy Linux</vendor>
+  <action id="org.daisy.microphone.choose">
+    <description>Change the built-in microphone on Daisy</description>
+    <description xml:lang="ru">Выбрать микрофон Daisy</description>
+    <message>Authenticate to save the system microphone profile. The change takes effect after restarting Daisy.</message>
+    <message xml:lang="ru">Подтвердите выбор системного микрофона. Профиль начнёт работать после перезагрузки Daisy.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/daisy-microphone/select-profile</annotate>
+  </action>
+</policyconfig>

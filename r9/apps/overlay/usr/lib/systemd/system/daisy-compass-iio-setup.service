@@ -1,0 +1,31 @@
+# Daisy Compass IIO field v1
+[Unit]
+Description=Prepare the AK09918 for Daisy Compass
+Requires=daisy-compass-gyro-setup.service
+After=daisy-compass-gyro-setup.service
+RequiresMountsFor=/sys/kernel/config
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=5
+ExecStart=/usr/bin/python3 -I -B /usr/lib/daisy-compass/field_setup.py
+RuntimeDirectory=daisy-compass-field
+ReadWritePaths=/sys/kernel/config/iio/triggers/hrtimer
+RuntimeDirectoryMode=0755
+CapabilityBoundingSet=
+ProtectKernelModules=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+DevicePolicy=closed
+UMask=0077

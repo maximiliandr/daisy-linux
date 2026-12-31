@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Daisy Microphone
+Name[ru]=Микрофон Daisy
+Name[uk]=Мікрофон Daisy
+Comment=Choose the built-in microphone and compare a short recording
+Comment[ru]=Выбор микрофона и пробная запись
+Comment[uk]=Вибір мікрофона й пробний запис
+Exec=/usr/bin/python3 -I -B /usr/libexec/daisy-microphone/app.py
+Icon=/usr/share/icons/hicolor/scalable/apps/org.daisy.Microphone.svg
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.daisy.Microphone
+Categories=AudioVideo;Audio;Settings;
+Keywords=mic;sound;noise;EANS;record;
+X-Purism-FormFactor=Workstation;Mobile;

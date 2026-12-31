@@ -1,0 +1,27 @@
+# Daisy Compass R9 motion v1
+[Unit]
+Requires=daisy-compass-sensors.service
+After=daisy-compass-sensors.service
+Description=Daisy Compass R9 timer modules on first use
+RequiresMountsFor=/sys/kernel/config
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=12
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/daisy-compass/gyro/gyro_setup.py modules
+CapabilityBoundingSet=CAP_SYS_MODULE
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+DevicePolicy=closed
+UMask=0077

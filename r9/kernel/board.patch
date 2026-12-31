@@ -1,0 +1,20 @@
+--- a/daisy-combined.dts
++++ b/daisy-combined.dts
+@@ -3,16 +3,12 @@
+  * Derived from msm8953-xiaomi-daisy.dts
+  * Copyright (c) 2022, Alejandro Tafalla
+  *
+- * Reference hardware only. Build against msm8953-mainline/linux v7.0.9-r0.
++ * Reference hardware only. Build against the Daisy MSM8953 Linux 7.3.9 candidate.
+  * The explicit handles preserve existing IDs used by the camera guard.
+  */
+ #include "msm8953-xiaomi-daisy.dts"
+ #include <dt-bindings/media/video-interfaces.h>
+ 
+-&{/reserved-memory/ramoops@9ff00000} {
+-	ecc-size = <32>;
+-};
+-
+ &tlmm {
+ 	/* Release GPIO 16 through 19 without enabling SPI5 or I2C5. */
+ 	gpio-reserved-ranges = <0 4>, <135 4>;

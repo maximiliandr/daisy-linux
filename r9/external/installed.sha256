@@ -1,0 +1,14 @@
+157eec47afd14e9aac6c482ff98eb19afffabe7c2dfdd2fc31cd366269178dd5  opt/daisy-photo-app-v1/baseline.ko
+01b1b7ef77c19dd41a62c45b1ea10c76a09fedc77339e7340cda30c7639f73bb  opt/daisy-photo-app-v1/dual-link-profile.ko
+055b5d6ab3e90128b3b4311603eecdf84fc3affb48238625522e0903768e1cb8  opt/daisy-photo-app-v1/dual-mode.ko
+af315c8b8560fcb46eeda4788353d3a77c0eb2f6970865b6be9d7f7998964412  usr/lib/daisy-kernel/7.3.11-msm8953-daisy-rc1/daisy_goodix_contact.ko
+920bbb82da258134fb84cec60132484211bf43ea12301d32a365b2af9a70a618  usr/lib/daisy-kernel/7.3.11-msm8953-daisy-rc1/daisy_goodix_live.ko
+88c40e7d140a10b993bd3910ab4f27842f0decc9f209e75f44fa9ff0e351d875  usr/lib/modules/7.3.11-msm8953-daisy-rc1/extra/pmi8998-haptics.ko
+9199d6b3a2e91cdacfde35598ae6f5d8da5ddf339d5b9f754f684286ff18e10f  usr/libexec/daisy-microphone/q6adm.ko
+f958fb757b35cd62b3f2cd9f7ec63e03f854a7179f403e40884aac233108c1c9  usr/libexec/daisy-microphone/snd-soc-apq8016-sbc.ko
+2d7fdf620ca4a2266e1d9e646e3332fddc46872c5ca69a862d579e3979f6dc73  usr/local/lib/daisy-compass/gyro/iio-trig-hrtimer.ko
+2a8937cffa3243f5747c54b1d739e9db51168c73cb2ae3eb0e9e175420d23618  usr/local/lib/daisy-compass/gyro/industrialio-configfs.ko
+5e57594b0a44f8bcb0026a4c236795044d559861444628025ca173f4ff323a80  usr/local/lib/daisy-compass/gyro/industrialio-sw-trigger.ko
+458ff1eb562056f7c47377871d2b6963095925782fe817f710ba6e9bff5574f4  usr/local/lib/daisy-lamp/daisy_lamp.ko
+3fb5853f0e10774dc2f469f12ffe22fd219af3cfb1743dc0b819a3c32e80bf66  usr/local/lib/daisy-optics/f71172916fc85719acae61df2a0aabdcea9e7fbb64f406e2d1fcf2a05a885965/daisy_camera_vfe.ko
+d83a1016e653bdfbe28816f8e2de9d63d17d64dab8b1af2844321fd7a02fd308  usr/local/lib/daisy-optics/f71172916fc85719acae61df2a0aabdcea9e7fbb64f406e2d1fcf2a05a885965/daisy_depth.ko
